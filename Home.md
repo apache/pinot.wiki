@@ -9,7 +9,10 @@ In many analytical applications, having a low latency between events occurring a
 Pinot is queried through the Pinot Query Language (PQL), which is a query language similar to SQL. For example, the following query behaves as one would normally expect:
 
 ```sql
-SELECT SUM(saleValue) FROM sales WHERE year BETWEEN 2012 AND 2015 AND quarter = 'Q4' GROUP BY region, department
+SELECT SUM(saleValue) FROM sales
+  WHERE year BETWEEN 2012 AND 2015
+    AND quarter = 'Q4'
+  GROUP BY region, department
 ```
 
 ### What is it for (and not)?
