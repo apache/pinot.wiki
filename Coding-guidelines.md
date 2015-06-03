@@ -1,6 +1,5 @@
-<div>**Code formatting**</div>
+**Code formatting**
 
-<div>
 
 *   Use standard LinkedIn code style in eclipse/idea to format the code. TODO: commit the checkstyle plugin into code.
 
