@@ -37,9 +37,28 @@ Pinot is well suited for analytical use cases on immutable append-only data that
 - Individual row update and deletion
 
 ## Getting Started
-
-TODO: Insert Mayank's quick start here
-
+Steps to launch the Pinot cluster, upload and query data are outlined below. For detailed description refer to documentation:
+- Start the cluster: This includes starting Zookeeper, Pinot-Controller, Pinot-Broker, PinotServer:
+```
+pinot-admin.sh StartZookeeper
+pinot-admin.sh StartController -clusterName <clusterName> -controllerPort <port> -zkAddress <zooKeeperAddr> -dataDir <dataDir>
+pinot-admin.sh StartBroker -clusterName <clusterName> -zkAddress <zooKeeperAddress>
+pinot-admin.sh StartServer -clusterName <clusterName> -dataDir <dataDir> -segmentDir <segDir> -zkAddress<zooKeeperAddress>
+```
+- Create Pinot segments from JSON/AVRO/CSV
+```
+pinot-admin.sh CreateSegment -schemaFile <schema> -dataDir <inputData> -tableName <tableName> -segmentName <segName> -outDir <outputDir>
+```
+- Add table, upload and query data
+```
+pinot-admin.sh AddTable -filePath <jsonRequesFile> -controllerPort <port>
+pinot-admin.sh UploadData -controllerPort <port> -segmentDir <segDir>
+pinot-admin.sh PostQuery -brokerUrl <brokerUrl> "query"
+```
+- Stop all processes:
+```
+pinot-admin.sh StopProcess -controller -server -broker -zooKeeper
+```
 ## Documentation
 
 ### Pinot Documentation
