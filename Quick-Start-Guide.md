@@ -126,7 +126,7 @@ Usage: StartController
 
 **Schema format examples**
 ```
-*   Example Schema file (JSON format):  
+Example Schema file (JSON format):  
 {
   "fieldSpecMap" : {
     "name" : {
