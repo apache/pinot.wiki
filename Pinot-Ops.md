@@ -2,37 +2,23 @@
 
 This is the setup for first deploy Pinot 2.0.
 
+TODO: Write properties files for pinot 2
+
 1.  Ensure that zookeeper has the appropriate paths for deployment (ie. if your zookeeper URL is something like zk-ela4-pinot.prod.linkedin.com:12913/pinot-cluster, that you create pinot-cluster). Check pinot-controller/config/app/pinot-controller-war/PROD-ELA4/fabric.src to know the zookeeper URL.
+
+TODO: Remove reference to cfg2 stuff
 
 2.  Start Pinot-Controller with configurations.
 
-    <div class="code panel pdl" style="border-width: 1px;">
-
-    <div class="codeHeader panelHeader pdl hide-border-bottom" style="border-bottom-width: 1px;">**sample pinot-controller config** <span class="collapse-source expand-control"><span class="expand-control-icon icon"> </span><span class="expand-control-text">Expand source</span></span></div>
-
-    <div class="codeContent panelContent pdl hide-toolbar"><script type="syntaxhighlighter" class="theme: Confluence; brush: xml; collapse: true; gutter: true"><![CDATA[&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt; &lt;application xmlns=&quot;urn:com:linkedin:ns:configuration:source:1.0&quot; xmlns:w=&quot;urn:com:linkedin:ns:configuration:wildcard:1.0&quot;&gt; &lt;configuration-source&gt; &lt;property name=&quot;pinot.controller.host&quot; value=&quot;${com.linkedin.app.localhost}&quot;/&gt; &lt;property name=&quot;pinot.controller.vipHost&quot; value=&quot;${pinot.controller.host}&quot;/&gt; &lt;property name=&quot;pinot.controller.port&quot; value=&quot;8862&quot;/&gt; &lt;property name=&quot;pinot.controller.dataDir&quot; value=&quot;/tmp/linkedin/PinotController&quot;/&gt; &lt;property name=&quot;pinot.controller.zkStr&quot; value=&quot;localhost:2181&quot;/&gt; &lt;property name=&quot;pinot.controller.helixClusterName&quot; value=&quot;pinotDemoCluster&quot;/&gt; &lt;/configuration-source&gt; &lt;/application&gt;]]></script></div>
-
-    </div>
+TODO: Properties file
 
 3.  Start Pinot-Broker instances with same zookeeper path and helixClusterName. Those instances should join the cluster automatically with tag: broker_untagged.
 
-    <div class="code panel pdl" style="border-width: 1px;">
-
-    <div class="codeHeader panelHeader pdl hide-border-bottom" style="border-bottom-width: 1px;">**sample pinot-broker config** <span class="collapse-source expand-control"><span class="expand-control-icon icon"> </span><span class="expand-control-text">Expand source</span></span></div>
-
-    <div class="codeContent panelContent pdl hide-toolbar"><script type="syntaxhighlighter" class="theme: Confluence; brush: xml; collapse: true; gutter: true"><![CDATA[&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt; &lt;application xmlns=&quot;urn:com:linkedin:ns:configuration:source:1.0&quot; xmlns:w=&quot;urn:com:linkedin:ns:configuration:wildcard:1.0&quot;&gt; &lt;configuration-source&gt; &lt;property name=&quot;pinot.broker.zkStr&quot; value=&quot;localhost:2181&quot;/&gt; &lt;property name=&quot;pinot.broker.helixClusterName&quot; value=&quot;pinotDemoCluster&quot;/&gt; &lt;property name=&quot;pinot.broker.host&quot; value=&quot;${com.linkedin.app.localhost}&quot; /&gt; &lt;property name=&quot;pinot.broker.port&quot; value=&quot;6508&quot; /&gt; &lt;property name=&quot;pinot.broker.clientPort&quot; value=&quot;${pinot.broker.port}&quot; /&gt; &lt;property name=&quot;pinot.broker.instanceId&quot; value=&quot;Broker_${pinot.broker.host}_${pinot.broker.port}&quot; /&gt; &lt;/configuration-source&gt; &lt;/application&gt;]]></script></div>
-
-    </div>
+TODO: Properties file
 
 4.  Start Pinot-Server instances with same zookeeper path and helixClusterName. Those instances should join the cluster automatically with tag: server_untagged.
 
-    <div class="code panel pdl" style="border-width: 1px;">
-
-    <div class="codeHeader panelHeader pdl hide-border-bottom" style="border-bottom-width: 1px;">**sample pinot-server config** <span class="collapse-source expand-control"><span class="expand-control-icon icon"> </span><span class="expand-control-text">Expand source</span></span></div>
-
-    <div class="codeContent panelContent pdl hide-toolbar"><script type="syntaxhighlighter" class="theme: Confluence; brush: xml; collapse: true; gutter: true"><![CDATA[&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt; &lt;application xmlns=&quot;urn:com:linkedin:ns:configuration:source:1.0&quot; xmlns:w=&quot;urn:com:linkedin:ns:configuration:wildcard:1.0&quot;&gt; &lt;configuration-source&gt; &lt;property name=&quot;pinot.server.dataDir&quot; value=&quot;/tmp/linkedin/data/pinotServer/dataDir&quot; /&gt; &lt;property name=&quot;pinot.server.segmentTarDir&quot; value=&quot;/tmp/linkedin/data/pinotServer/segmentTarDir&quot; /&gt; &lt;property name=&quot;pinot.server.indexReadMode&quot; value=&quot;heap&quot; /&gt; &lt;property name=&quot;pinot.server.host&quot; value=&quot;${com.linkedin.app.localhost}&quot; /&gt; &lt;property name=&quot;pinot.server.port&quot; value=&quot;3800&quot; /&gt; &lt;property name=&quot;pinot.server.zkStr&quot; value=&quot;localhost:2181&quot;/&gt; &lt;property name=&quot;pinot.server.helixClusterName&quot; value=&quot;pinotDemoCluster&quot;/&gt; &lt;property name=&quot;pinot.server.instanceId&quot; value=&quot;Server_${pinot.server.host}_${pinot.server.port}&quot; /&gt; &lt;/configuration-source&gt; &lt;/application&gt;]]></script></div>
-
-    </div>
+TODO: Properties file
 
 ## Cluster Management
 
@@ -44,57 +30,119 @@ Creating new resources require to do the following
 
 Below is a sample curl command to create a broker tenant.
 
-<div class="code panel pdl" style="border-width: 1px;">
-
-<div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;">**create broker tenant**</div>
-
-<div class="codeContent panelContent pdl"><script type="syntaxhighlighter" class="theme: Confluence; brush: bash; gutter: false"><![CDATA[curl -i -X POST -H &#39;Content-Type: application/json&#39; -d &#39;{ &quot;tenantType&quot; : &quot;broker&quot;, &quot;numberOfInstances : &quot;5&quot;, &quot;tenantName&quot; : &quot;brokerOne&quot; }&#39; http://lva1-pinot-controller-vip-1.corp.linkedin.com:11984/tenants ]]></script></div>
-
-</div>
+```bash
+curl -i -X POST -H 'Content-Type: application/json' -d 
+'{
+    "tenantType" : "broker",
+    "numberOfInstances : "5",
+    "tenantName" : "brokerOne"     
+}' http://lva1-pinot-controller-vip-1.corp.linkedin.com:11984/tenants
+```
 
 Below is a sample curl command to create a server tenant.
 
-<div class="code panel pdl" style="border-width: 1px;">
-
-<div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;">**create server tenant**</div>
-
-<div class="codeContent panelContent pdl"><script type="syntaxhighlighter" class="theme: Confluence; brush: bash; gutter: false"><![CDATA[curl -i -X POST -H &#39;Content-Type: application/json&#39; -d &#39;{ &quot;tenantType&quot; : &quot;server&quot;, &quot;numberOfInstances : &quot;5&quot;, &quot;tenantName&quot; : &quot;serverOne&quot;, &quot;offlineInstances&quot; : &quot;3&quot;, &quot;realtimeInstances&quot; : &quot;2&quot; }&#39; http://lva1-pinot-controller-vip-1.corp.linkedin.com:11984/tenants]]></script></div>
-
-</div>
+```bash
+curl -i -X POST -H 'Content-Type: application/json' -d
+'{
+    "tenantType" : "server",
+    "numberOfInstances : "5",
+    "tenantName" : "serverOne",
+    "offlineInstances" : "3",
+    "realtimeInstances" : "2"
+}' http://lva1-pinot-controller-vip-1.corp.linkedin.com:11984/tenants
+```
 
 *   Add the schema for the new table
 
 Sample request for adding a new schema
 
-<div class="code panel pdl" style="border-width: 1px;">
-
-<div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;">**add schema**</div>
-
-<div class="codeContent panelContent pdl"><script type="syntaxhighlighter" class="theme: Confluence; brush: bash; gutter: false"><![CDATA[curl -F xlntBetaEventSchema=@xlntBetaEventSchema.schema http://lva1-pinot-controller-vip-1.corp.linkedin.com:11984/schema]]></script></div>
-
-</div>
+```bash
+curl -F xlntBetaEventSchema=@xlntBetaEventSchema.schema http://lva1-pinot-controller-vip-1.corp.linkedin.com:11984/schema
+```
 
 Here is a sample schema file
 
-<div class="code panel pdl" style="border-width: 1px;">
-
-<div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;">**pinot schema file**</div>
-
-<div class="codeContent panelContent pdl"><script type="syntaxhighlighter" class="theme: Confluence; brush: js; gutter: false"><![CDATA[{ &quot;name&quot;: &quot;SamplePinotSchema&quot;, &quot;version&quot;: &quot;1.0&quot;, // should be incrementing number, will be rejected if there is a schema present with a number greater than or equal to this &quot;fieldSpecs&quot;: [ { &quot;name&quot;: &quot;column1&quot;, &quot;fieldType&quot;:&quot;dimension&quot;, // dimension, metric and time are the three types, you can only have one column as type time, other time columns should be treated as dimension &quot;dataType&quot;:&quot;INT&quot;, &quot;isSingleValueField&quot; : &quot;true&quot;, &quot;delimiter&quot; : &quot;&quot; // only applicable for multi value columns, &quot;defaultNullValue&quot; : &quot;0&quot; // number columns will default to 0 and string columns will default to &quot;null&quot; values unless overridden. }, { &quot;name&quot;: &quot;column2&quot;, &quot;fieldType&quot;:&quot;dimension&quot;, &quot;dataType&quot;:&quot;STRING&quot;, &quot;isSingleValueField&quot; : &quot;false&quot;, &quot;delimiter&quot; : &quot;,&quot; &quot;defaultNullValue&quot; : &quot;null&quot; }, { &quot;name&quot;: &quot;column3&quot;, &quot;fieldType&quot;:&quot;dimension&quot;, &quot;dataType&quot;:&quot;LONG&quot;, &quot;isSingleValueField&quot; : &quot;false&quot;, &quot;delimiter&quot; : &quot;&quot; &quot;defaultNullValue&quot; : &quot;-1&quot; }, { &quot;name&quot;: &quot;column2&quot;, &quot;fieldType&quot;:&quot;dimension&quot;, &quot;dataType&quot;:&quot;FLOAT&quot;, &quot;isSingleValueField&quot; : &quot;false&quot;, &quot;delimiter&quot; : &quot;&quot; &quot;defaultNullValue&quot; : &quot;0.0&quot; }, { &quot;name&quot;: &quot;column2&quot;, &quot;fieldType&quot;:&quot;dimension&quot;, &quot;dataType&quot;:&quot;DOUBLE&quot;, &quot;isSingleValueField&quot; : &quot;false&quot;, &quot;delimiter&quot; : &quot;&quot; &quot;defaultNullValue&quot; : &quot;0.0&quot; } ] }]]></script></div>
-
-</div>
+```json
+{
+  "name": "SamplePinotSchema",
+  "version": "1.0", // should be incrementing number, will be rejected if there is a schema present with a number greater than or equal to this
+  "fieldSpecs": [
+    {
+      "name": "column1",
+      "fieldType":"dimension", // dimension, metric and time are the three types, you can only have one column as type time, other time columns should be treated as dimension
+      "dataType":"INT",
+      "isSingleValueField" : "true",
+      "delimiter" : "" // only applicable for multi value columns,
+      "defaultNullValue" : "0" // number columns will default to 0 and string columns will default to "null" values unless overridden.
+    },
+    {
+      "name": "column2",
+      "fieldType":"dimension",
+      "dataType":"STRING",
+      "isSingleValueField" : "false",
+      "delimiter" : ","
+      "defaultNullValue" : "null"
+    },
+    {
+      "name": "column3",
+      "fieldType":"dimension",
+      "dataType":"LONG",
+      "isSingleValueField" : "false",
+      "delimiter" : ""
+      "defaultNullValue" : "-1"
+    },
+    {
+      "name": "column2",
+      "fieldType":"dimension",
+      "dataType":"FLOAT",
+      "isSingleValueField" : "false",
+      "delimiter" : ""
+      "defaultNullValue" : "0.0"
+    },
+    {
+      "name": "column2",
+      "fieldType":"dimension",
+      "dataType":"DOUBLE",
+      "isSingleValueField" : "false",
+      "delimiter" : ""
+      "defaultNullValue" : "0.0"
+    }
+ ]
+}
+```
 
 *   Create a new table in the cluster.
 
 Below is a sample command to create
 
-<div class="code panel pdl" style="border-width: 1px;">
+```bash
+curl -i -X POST -H 'Content-Type: application/json' -d
+'{
+    "tableName":"xlntBeta",
+    "tableConfig" : {
+        "retention.TimeUnit":"DAYS",
+        "retention.TimeValue":"700",
+        "segment.pushFrequency":"daily",
+        "segment.pushType":"APPEND",
+        "replication" : "3",
+        "schemaName" : "tableSchema"
+    },
+    "tableIndexConfig" : {
+        "invertedIndexColumns" : "column1,column2",
+        "loadMode"  : "MMAP || HEAP"
+        "lazyLoad"  : "true || false"
+    },
+    "tenants" : {
+        "broker":"brokerOne",
+        "server":"serverOne",
+    },
+    "tableType":"OFFLINE",
+    "metadata": {
+        "d2.name":"xlntBetaPinot"
+    }
+}' http://lva1-pinot-controller-vip-1.corp.linkedin.com:11984/tables
+```
 
-<div class="codeHeader panelHeader pdl" style="border-bottom-width: 1px;">**create table**</div>
-
-<div class="codeContent panelContent pdl"><script type="syntaxhighlighter" class="theme: Confluence; brush: bash; gutter: false"><![CDATA[curl -i -X POST -H &#39;Content-Type: application/json&#39; -d &#39;{ &quot;tableName&quot;:&quot;xlntBeta&quot;, &quot;tableConfig&quot; : { &quot;retention.TimeUnit&quot;:&quot;DAYS&quot;, &quot;retention.TimeValue&quot;:&quot;700&quot;, &quot;segment.pushFrequency&quot;:&quot;daily&quot;, &quot;segment.pushType&quot;:&quot;APPEND&quot;, &quot;replication&quot; : &quot;3&quot;, &quot;schemaName&quot; : &quot;tableSchema&quot; }, &quot;tableIndexConfig&quot; : { &quot;invertedIndexColumns&quot; : &quot;column1,column2&quot;, &quot;loadMode&quot; : &quot;MMAP || HEAP&quot; &quot;lazyLoad&quot; : &quot;true || false&quot; }, &quot;tenants&quot; : { &quot;broker&quot;:&quot;brokerOne&quot;, &quot;server&quot;:&quot;serverOne&quot;, }, &quot;tableType&quot;:&quot;OFFLINE&quot;, &quot;metadata&quot;: { &quot;d2.name&quot;:&quot;xlntBetaPinot&quot; } }&#39; http://lva1-pinot-controller-vip-1.corp.linkedin.com:11984/tables]]></script></div>
-
-</div>
 
 ### Update Data Resource & Broker Resource
 
@@ -102,109 +150,47 @@ All the update requests are PUT requests:
 
 #### Add a table to data resource
 
-<div class="aui-message hint shadowed information-macro">
-
-Sample Curl request
-
-<span class="aui-icon icon-hint">Icon</span>
-
-<div class="message-content">
-
-curl -i -X PUT -H 'Content-Type: application/json' -d '{"requestType":"addTableToResource","resourceName":"xlntBeta","tableName":"default", <span>"resourceType":"OFFLINE",</span> "metadata":{}}' <span class="nolink">http://lva1-pinot-controller-vip-1.corp.linkedin.com:11984/dataresources</span>
-
-</div>
-
-</div>
+```bash
+curl -i -X PUT -H 'Content-Type: application/json' -d '{"requestType":"addTableToResource","resourceName":"xlntBeta","tableName":"default", "resourceType":"OFFLINE", "metadata":{}}' http://lva1-pinot-controller-vip-1.corp.linkedin.com:11984/dataresources
+```
 
 #### Remove a table to data resource
 
-<div class="aui-message hint shadowed information-macro">
-
-Sample Curl request
-
-<span class="aui-icon icon-hint">Icon</span>
-
-<div class="message-content">
-
-curl -i -X PUT -H 'Content-Type: application/json' -d '{"requestType":"removeTableFromResource","resourceName":"xlntBeta","tableName":"default","metadata":{}}' <span class="nolink">http://lva1-pinot-controller-vip-1.corp.linkedin.com:11984/dataresources</span>
-
-</div>
-
-</div>
+```bash
+curl -i -X PUT -H 'Content-Type: application/json' -d '{"requestType":"removeTableFromResource","resourceName":"xlntBeta","tableName":"default","metadata":{}}' http://lva1-pinot-controller-vip-1.corp.linkedin.com:11984/dataresources
+```
 
 #### Update data resource
 
 This request is used to resize hardware resources for a given data resource.
 
-<div class="aui-message hint shadowed information-macro">
-
-Sample Curl request
-
-<span class="aui-icon icon-hint">Icon</span>
-
-<div class="message-content">
-
-curl -i -X PUT -H 'Content-Type: application/json' -d '{"requestType":"updateDataResource","resourceName":"xlntBeta","numberOfDataInstances":6,"numberOfCopies":3,"metadata":{}}' <span class="nolink">http://lva1-pinot-controller-vip-1.corp.linkedin.com:11984/dataresources</span>
-
-</div>
-
-</div>
+```bash
+curl -i -X PUT -H 'Content-Type: application/json' -d '{"requestType":"updateDataResource","resourceName":"xlntBeta","numberOfDataInstances":6,"numberOfCopies":3,"metadata":{}}' http://lva1-pinot-controller-vip-1.corp.linkedin.com:11984/dataresources
+```
 
 #### Update data resource config
 
 This request is used to set config for a given data resource.
 
-<div class="aui-message hint shadowed information-macro">
-
-Sample Curl request
-
-<span class="aui-icon icon-hint">Icon</span>
-
-<div class="message-content">
-
-curl -i -X PUT -H 'Content-Type: application/json' -d '{"requestType":"updateDataResourceConfig","resourceName":"xlntBeta","retentionTimeValue":"2000","pushFrequency":"hourly", "metadata":{"d2.name":"xlntBetaPinot"}}' <span class="nolink">http://lva1-pinot-controller-vip-1.corp.linkedin.com:11984/dataresources</span>
-
-</div>
-
-</div>
+```bash
+curl -i -X PUT -H 'Content-Type: application/json' -d '{"requestType":"updateDataResourceConfig","resourceName":"xlntBeta","retentionTimeValue":"2000","pushFrequency":"hourly", "metadata":{"d2.name":"xlntBetaPinot"}}' http://lva1-pinot-controller-vip-1.corp.linkedin.com:11984/dataresources
+```
 
 #### Update Broker Resource
 
 This request is used to resize hardware resources for a given broker resource.
 
-<div class="aui-message hint shadowed information-macro">
-
-Sample Curl request
-
-<span class="aui-icon icon-hint">Icon</span>
-
-<div class="message-content">
-
-curl -i -X PUT -H 'Content-Type: application/json' -d '{"requestType":"updateBrokerResource","resourceName":"xlntBeta","brokerTagName":"xlntBeta", "numberOfBrokerInstances":2,"metadata":{}}' <span class="nolink">http://lva1-pinot-controller-vip-1.corp.linkedin.com:11984/dataresources</span>
-
-</div>
-
-</div>
+```bash
+curl -i -X PUT -H 'Content-Type: application/json' -d '{"requestType":"updateBrokerResource","resourceName":"xlntBeta","brokerTagName":"xlntBeta", "numberOfBrokerInstances":2,"metadata":{}}' http://lva1-pinot-controller-vip-1.corp.linkedin.com:11984/dataresources
+```
 
 ### Delete Data Resource & Broker Resource
 
 This request is used to delete a data resource and return the tagged instance to machine pool.
 
-[ControllerHost:ControllerPort]/datafiles/[DataResource]
-
-<div class="aui-message hint shadowed information-macro">
-
-Sample Curl request
-
-<span class="aui-icon icon-hint">Icon</span>
-
-<div class="message-content">
-
-curl -i -X DELETE <span>http://lva1-app0086.corp.linkedin.com:11984/dataresources/xlntBeta</span>
-
-</div>
-
-</div>
+```bash
+curl -i -X DELETE  http://lva1-app0086.corp.linkedin.com:11984/dataresources/xlntBeta
+```
 
 ## Segment Management
 
@@ -214,19 +200,9 @@ Send post request to:
 
 [ControllerHost:ControllerPort]/datafiles
 
-<div class="aui-message hint shadowed information-macro">
-
-Sample Curl request
-
-<span class="aui-icon icon-hint">Icon</span>
-
-<div class="message-content">
-
-curl -F xlntBeta_default_116=@xlntBeta_default_116 <span class="nolink">http://lva1-pinot-controller-vip-1.corp.linkedin.com:11984/datafiles</span>
-
-</div>
-
-</div>
+```bash
+curl -F xlntBeta_default_116=@xlntBeta_default_116 http://lva1-pinot-controller-vip-1.corp.linkedin.com:11984/datafiles
+```
 
 ### Delete segment
 
@@ -234,16 +210,6 @@ Send delete request to:
 
 [ControllerHost:ControllerPort]/datafiles/[DataResource]/[SegmentName]
 
-<div class="aui-message hint shadowed information-macro">
-
-Sample Curl request
-
-<span class="aui-icon icon-hint">Icon</span>
-
-<div class="message-content">
-
-curl -i -X DELETE <span class="nolink">http://<span class="nolink">lva1-pinot-controller-vip-1.corp.linkedin.com</span>:11984/datafiles/xlntBeta/xlntBeta_product_email_38</span>
-
-</div>
-
-</div>
+```bash
+curl -i -X DELETE  http://lva1-pinot-controller-vip-1.corp.linkedin.com:11984/datafiles/xlntBeta/xlntBeta_product_email_38
+```
