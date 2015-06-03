@@ -1,5 +1,5 @@
 Home
-# Pinot Documentation
-# Pinot Administration
-# Contributor
+### Pinot Documentation
+### Pinot Administration
+### Contributor
 
