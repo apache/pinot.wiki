@@ -72,7 +72,7 @@ Here is a sample schema file
       "fieldType":"dimension", // dimension, metric and time are the three types, you can only have one column as type time, other time columns should be treated as dimension
       "dataType":"INT",
       "isSingleValueField" : "true",
-      "delimiter" : "" // only applicable for multi value columns,
+      "delimiter" : "", // only applicable for multi value columns,
       "defaultNullValue" : "0" // number columns will default to 0 and string columns will default to "null" values unless overridden.
     },
     {
@@ -88,7 +88,7 @@ Here is a sample schema file
       "fieldType":"dimension",
       "dataType":"LONG",
       "isSingleValueField" : "false",
-      "delimiter" : ""
+      "delimiter" : "",
       "defaultNullValue" : "-1"
     },
     {
@@ -96,7 +96,7 @@ Here is a sample schema file
       "fieldType":"dimension",
       "dataType":"FLOAT",
       "isSingleValueField" : "false",
-      "delimiter" : ""
+      "delimiter" : "",
       "defaultNullValue" : "0.0"
     },
     {
@@ -104,7 +104,7 @@ Here is a sample schema file
       "fieldType":"dimension",
       "dataType":"DOUBLE",
       "isSingleValueField" : "false",
-      "delimiter" : ""
+      "delimiter" : "",
       "defaultNullValue" : "0.0"
     }
  ]
