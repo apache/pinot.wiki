@@ -4,17 +4,17 @@ The Pinot Quickstart console provides a shell interface (pinot-admin) to perform
 
 The quick-start console only supports localhost currently. Help on using the pinot-admin.sh script is listed towards the end of this article.
 
-1.  **Starting the processes:**
+**Starting the processes:**
+* **Start Zookeeper****:** The _StartZookeeper_ command below will start the Zookeeper process on localhost at port 2181\. Use the -zkPort (and other options) to start the process on a different port (and of other customizations). It is not mandatory to use the pinot-admin script to launch Zookeeper, it can be launched via other available options (eg zkServer.sh in Zookeeper installation). Regardless of the way of launching Zookeeper, it is important to note the port number at which it is being launched, as it is needed in the steps below.
 
-    a.  **Start Zookeeper****:** The _StartZookeeper_ command below will start the Zookeeper process on localhost at port 2181\. Use the -zkPort (and other options) to start the process on a different port (and of other customizations). It is not mandatory to use the pinot-admin script to launch Zookeeper, it can be launched via other available options (eg zkServer.sh in Zookeeper installation). Regardless of the way of launching Zookeeper, it is important to note the port number at which it is being launched, as it is needed in the steps below.
-```
+```java
 pinot-admin.sh StartZookeeper
 ```
 
-    b.  **Start Pinot-Controller:** The _StartController_ command below will start the Pinot-Controller on port 9000 on localhost, which will connect to the Zookeeper server at the provided address and create the provided cluster.
+* **Start Pinot-Controller:** The _StartController_ command below will start the Pinot-Controller on port 9000 on localhost, which will connect to the Zookeeper server at the provided address and create the provided cluster.
 
 
-```
+```java
 pinot-admin.sh StartController \
  -clusterName "myCluster" \
  -controllerPort 9000 \
@@ -22,12 +22,12 @@ pinot-admin.sh StartController \
  -dataDir "/tmp/PinotController"
 ```
 
-    c.  **Start Pinot-Broker:** The _StartBroker_ command below will start the Pinot-Broker process on localhost at default port (8099), connect to the provided Zookeeper sever and cluster. Use the _<span class="confluence-link">-brokerPort</span>_ option to specify a non-default port.
+* **Start Pinot-Broker:** The _StartBroker_ command below will start the Pinot-Broker process on localhost at default port (8099), connect to the provided Zookeeper sever and cluster. Use the _<span class="confluence-link">-brokerPort</span>_ option to specify a non-default port.
 ```
 pinot-admin.sh StartBroker-clusterName "myCluster" -zkAddress "localhost:2181"
 ```
 
-    4.  **Start Pinot-Server:** The _StartServer_ command below will start the Pinot-Server process on localhost at default port (8098), and will connect to the specified Zookeeper process. The specified data/segment directories are used for temporary storage by the Pinot-Server.
+* **Start Pinot-Server:** The _StartServer_ command below will start the Pinot-Server process on localhost at default port (8098), and will connect to the specified Zookeeper process. The specified data/segment directories are used for temporary storage by the Pinot-Server.
 ```
 pinot-admin.sh StartServer \
     -clusterName "myCluster" \
@@ -35,9 +35,9 @@ pinot-admin.sh StartServer \
     -segmentDir /tmp/segment \
     -zkAddress "localhost:2181"
 ```
-2.  **Generating data and creating Pinot-segments:**
+**Generating data and creating Pinot-segments:**
 
-    1.  **Generate Data:** The _GenerateData_ command takes as input the number of records/files to generate, and the Pinot2_0 schema in JSON format. It then generates random data in AVRO format as per the specified options. Use the _<span class="confluence-link">-schemaAnnotation</span>_ (annotations in JSON) option to customize cardinality for dimensions and range for metric & time columns. Examples of schema file and annotation file are provided at the end of this article. If output directory exists, the command will error out. Provide a new directory name that does not exist, or use the _<span class="confluence-link">-overwrite</span>_ option to overwrite the existing data.
+* **Generate Data:** The _GenerateData_ command takes as input the number of records/files to generate, and the Pinot2_0 schema in JSON format. It then generates random data in AVRO format as per the specified options. Use the _<span class="confluence-link">-schemaAnnotation</span>_ (annotations in JSON) option to customize cardinality for dimensions and range for metric & time columns. Examples of schema file and annotation file are provided at the end of this article. If output directory exists, the command will error out. Provide a new directory name that does not exist, or use the _<span class="confluence-link">-overwrite</span>_ option to overwrite the existing data.
 ```
 pinot-admin.sh GenerateData \
     -numRecords 1000 \
@@ -45,7 +45,8 @@ pinot-admin.sh GenerateData \
     -schemaFile example.sch \
     -outDir PinotData
 ```
-    2.  **Create Segments:** The _CreateSegment_ command below takes the AVRO data generated by the _GenerateData_ command, along with the schema file, table name and generates Pinot2_0 segments. If the output directory already exists, the command will error out. Provide a new directory name that does not exist, or use the _<span class="confluence-link">-overwrite</span>_ option to overwrite the existing directory.
+
+* **Create Segments:** The _CreateSegment_ command below takes the AVRO data generated by the _GenerateData_ command, along with the schema file, table name and generates Pinot2_0 segments. If the output directory already exists, the command will error out. Provide a new directory name that does not exist, or use the _<span class="confluence-link">-overwrite</span>_ option to overwrite the existing directory.
 ```
 pinot-admin.sh CreateSegment \
     -schemaFile /tmp/schema.sch \
@@ -55,10 +56,9 @@ pinot-admin.sh CreateSegment \
     -outDir /tmp/PinotSeg
 ```
 
-3.  **Add Tenants and Table  
-    **
+**Add Tenants and Table**
 
-    1.  **Add Tenants:** The AddTenant command below adds a broker/server as a tenant in the controller. The controller port must be the same as where StartController command started the Pinot-controller process. _This is an optional step._
+* **Add Tenants:** The AddTenant command below adds a broker/server as a tenant in the controller. The controller port must be the same as where StartController command started the Pinot-controller process. _This is an optional step._
 
 ```
 pinot-admin.sh AddTenant   
@@ -71,7 +71,7 @@ pinot-admin.sh AddTenant
     -help                                : Print this message. (required=false)
 ```
 
-    2.  **Add Table:** The _AddTable_ command below creates a table of specified name at the specified controller. Use the -filePath option to specify the table configuration file in Json format. A sample table configuration file is provided towards the end of this article. The controller port must be the same as where _StartController_ command started the Pinot-Controller process.
+*  **Add Table:** The _AddTable_ command below creates a table of specified name at the specified controller. Use the -filePath option to specify the table configuration file in Json format. A sample table configuration file is provided towards the end of this article. The controller port must be the same as where _StartController_ command started the Pinot-Controller process.
 ```
 pinot-admin.sh AddTable
     -filePath       <string>        : Path to the request.json file (required=true)
@@ -79,19 +79,19 @@ pinot-admin.sh AddTable
     -help                           : Print this message. (required=false)
 ```
 
-4.  **Upload and query:**
+**Upload and query:**
 
-    1.  **Upload Data:** The _UploadData_ command below specifies the Pinot-Controller to upload data (pinot-segments), which in turn uploads the data into Pinot-Server. The controller port must be the same where _StartController_ command started the Pinot-Controller process. The segment directory must be the same where the _CreateSegment_ command created the data segments.
+* **Upload Data:** The _UploadData_ command below specifies the Pinot-Controller to upload data (pinot-segments), which in turn uploads the data into Pinot-Server. The controller port must be the same where _StartController_ command started the Pinot-Controller process. The segment directory must be the same where the _CreateSegment_ command created the data segments.
 ```
 pinot-admin.sh UploadData -controllerPort 9000 -segmentDir PinotSegment
 ```
 
-    2.  **Query Data:** After performing the steps above. The data is now loaded into Pinot2_0 and is ready to be queried. The following example queries the number of records where the _age_ column has value > 20:
+* **Query Data:** After performing the steps above. The data is now loaded into Pinot2_0 and is ready to be queried. The following example queries the number of records where the _age_ column has value > 20:
 ```
 pinot-admin.sh PostQuery -brokerUrl http://localhost:8099 -query "select count(*) from 'myCluster.myTable where age > 20'"
 ```
 
-5.  **Stop process:** The _StopProcess_ command can be used to stop one or more processes started in step 1a-d. In the following example, the controller, server and broker are all being stopped at once.
+* **Stop process:** The _StopProcess_ command can be used to stop one or more processes started in step 1a-d. In the following example, the controller, server and broker are all being stopped at once.
 ```
 pinot-admin.sh StopProcess -controller -server -broker
 ```
