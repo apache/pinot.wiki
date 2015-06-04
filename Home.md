@@ -36,6 +36,8 @@ Pinot is well suited for analytical use cases on immutable append-only data that
 - Transactions
 - Individual row update and deletion
 
+TODO: Add examples of good use cases and bad use cases here
+
 ## Getting Started
 Steps to launch the Pinot cluster, upload and query data are outlined below. For detailed description refer to documentation:
 - Start the cluster: This includes starting Zookeeper, Pinot-Controller, Pinot-Broker, PinotServer:
