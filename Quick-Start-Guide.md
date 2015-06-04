@@ -269,7 +269,6 @@ Example Schema file (JSON format):
     }
   ],
   "schemaName" : "OnTime",
-  "schemaVersion" : 1009
 }
 
 ```
