@@ -56,27 +56,11 @@ pinot-admin.sh CreateSegment \
     -outDir /tmp/PinotSeg
 ```
 
-**Add Tenants and Table**
-
-* **Add Tenants:** The AddTenant command below adds a broker/server as a tenant in the controller. The controller port must be the same as where StartController command started the Pinot-controller process. _This is an optional step._
-
-```bash
-pinot-admin.sh AddTenant   
-    -controllerPort <http>                 : Http port for Controller. (required=true)
-    -name           <string>             : Name of the tenant to be created (required=true)
-    -role           <BROKER/SERVER>      : Tenant role (broker/server). (required=true)
-    -instanceCount  <int>                : Number of instances. (required=true)
-    -offlineInstanceCount <int>          : Number of offline instances. (required=true)
-    -realTimeInstanceCount <int>         : Number of realtime instances. (required=true)
-    -help                                : Print this message. (required=false)
-```
+**Add Table**
 
 *  **Add Table:** The _AddTable_ command below creates a table of specified name at the specified controller. Use the -filePath option to specify the table configuration file in Json format. A sample table configuration file is provided towards the end of this article. The controller port must be the same as where _StartController_ command started the Pinot-Controller process.
 ```bash
-pinot-admin.sh AddTable
-    -filePath       <string>        : Path to the request.json file (required=true)
-    -controllerPort <http>            : Http port for Controller. (required=true)
-    -help                           : Print this message. (required=false)
+pinot-admin.sh AddTable -filePath ./data/table.json -controllerPort 9000=
 ```
 
 **Upload and query:**
@@ -88,7 +72,7 @@ pinot-admin.sh UploadData -controllerPort 9000 -segmentDir PinotSegment
 
 * **Query Data:** After performing the steps above. The data is now loaded into Pinot2_0 and is ready to be queried. The following example queries the number of records where the _age_ column has value > 20:
 ```bash
-pinot-admin.sh PostQuery -brokerUrl http://localhost:8099 -query "select count(*) from 'myCluster.myTable where age > 20'"
+pinot-admin.sh PostQuery -brokerPort 8099 -query "select count(*) from 'myTable where age > 20'"
 ```
 
 * **Stop process:** The _StopProcess_ command can be used to stop one or more processes started in step 1a-d. In the following example, the controller, server and broker are all being stopped at once.
