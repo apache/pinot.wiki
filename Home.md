@@ -43,23 +43,25 @@ Steps to launch the Pinot cluster, upload and query data are outlined below. For
 - Start the cluster: This includes starting Zookeeper, Pinot-Controller, Pinot-Broker, PinotServer:
 ```
 pinot-admin.sh StartZookeeper
-pinot-admin.sh StartController -clusterName <clusterName> -controllerPort <port> -zkAddress <zooKeeperAddr> -dataDir <dataDir>
-pinot-admin.sh StartBroker -clusterName <clusterName> -zkAddress <zooKeeperAddress>
-pinot-admin.sh StartServer -clusterName <clusterName> -dataDir <dataDir> -segmentDir <segDir> -zkAddress<zooKeeperAddress>
+pinot-admin.sh StartController -clusterName "myCluster" -zkAddress "localhost:2181" -controllerPort 9000 -dataDir "/tmp/PinotController"
+pinot-admin.sh StartBroker -clusterName "myCluster" -zkAddress "localhost:2181"
+pinot-admin.sh StartServer -clusterName "myCluster" -zkAddress "localhost:2181" -dataDir /tmp/data -segmentDir /tmp/segment
+
 ```
 - Create Pinot segments from JSON/AVRO/CSV
 ```
-pinot-admin.sh CreateSegment -schemaFile <schema> -dataDir <inputData> -tableName <tableName> -segmentName <segName> -outDir <outputDir>
+pinot-admin.sh CreateSegment -dataDir ./data -format CSV -tableName myTable -segmentName mySegment -schemaFile ./data/schema.json -outDir ./data/pinotSegments -overwrite
+
 ```
 - Add table, upload and query data
 ```
-pinot-admin.sh AddTable -filePath <jsonRequesFile> -controllerPort <port>
-pinot-admin.sh UploadData -controllerPort <port> -segmentDir <segDir>
-pinot-admin.sh PostQuery -brokerUrl <brokerUrl> "query"
+pinot-admin.sh AddTable -filePath ./data/table.json -controllerPort 9000
+pinot-admin.sh UploadData -controllerPort 9000 -segmentDir ./data/pinotSegments
+pinot-admin.sh PostQuery -brokerUrl http://localhost:8099 -query "select count(*) from 'myTable'"
 ```
 - Stop all processes:
 ```
-pinot-admin.sh StopProcess -controller -server -broker -zooKeeper
+pinot-admin.sh StopProcess -server -broker -controller -zooKeeper
 ```
 ## Documentation
 
