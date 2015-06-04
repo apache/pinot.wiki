@@ -112,55 +112,166 @@ Usage: StartController
 Example Schema file (JSON format):  
 ```json
 {
-  "fieldSpecMap" : {
-    "name" : {
-      "type" : "com.linkedin.pinot.common.data.DimensionFieldSpec",
-      "dataType" : "STRING",
+  "dimensionFieldSpecs" : [
+    {
       "delimiter" : null,
-      "fieldType" : "DIMENSION",
-      "singleValueField" : true,
-      "name" : "name"
-    },
-    "days" : {
-      "type" : "com.linkedin.pinot.common.data.TimeFieldSpec",
-      "outgoingGranularitySpec" : {
-        "timeType" : "DAYS",
-        "dataType" : "LONG"
-      },
-      "same" : true,
-      "incomingTimeColumnName" : "days",
-      "outGoingTimeColumnName" : "days",
-      "incomingGranularitySpec" : {
-        "timeType" : "DAYS",
-        "dataType" : "LONG"
-      },
-      "dataType" : "LONG",
-      "delimiter" : null,
-      "fieldType" : "TIME",
-      "singleValueField" : true,
-      "name" : "days"
-    },
-    "percent" : {
-      "type" : "com.linkedin.pinot.common.data.MetricFieldSpec",
-      "dataType" : "FLOAT",
-      "delimiter" : null,
-      "fieldType" : "METRIC",
-      "singleValueField" : true,
-      "name" : "percent"
-    },
-    "age" : {
-      "type" : "com.linkedin.pinot.common.data.DimensionFieldSpec",
       "dataType" : "INT",
-      "delimiter" : null,
-      "fieldType" : "DIMENSION",
+      "defaultNullValue" : -2147483648,
       "singleValueField" : true,
-      "name" : "age"
+      "name" : "Year"
+     },
+     {
+      "delimiter" : null,
+      "dataType" : "INT",
+      "defaultNullValue" : -2147483648,
+      "singleValueField" : true,
+      "name" : "Quarter"
+     },
+     {
+      "delimiter" : null,
+      "dataType" : "INT",
+      "defaultNullValue" : -2147483648,
+      "singleValueField" : true,
+      "name" : "Month"
+     },
+     {
+      "delimiter" : null,
+      "dataType" : "INT",
+      "defaultNullValue" : -2147483648,
+      "singleValueField" : true,
+      "name" : "DayofMonth"
+     },
+     {
+      "delimiter" : null,
+      "dataType" : "INT",
+      "defaultNullValue" : -2147483648,
+      "singleValueField" : true,
+      "name" : "DayOfWeek"
+     },
+     {
+      "delimiter" : null,
+      "dataType" : "STRING",
+      "defaultNullValue" : "null",
+      "singleValueField" : true,
+      "name" : "FlightDate"
+     },
+     {
+      "delimiter" : null,
+      "dataType" : "STRING",
+      "defaultNullValue" : "null",
+      "singleValueField" : true,
+      "name" : "Carrier"
+     },
+     {
+      "delimiter" : null,
+      "dataType" : "STRING",
+      "defaultNullValue" : "null",
+      "singleValueField" : true,
+      "name" : "Origin"
+     },
+     {
+      "delimiter" : null,
+      "dataType" : "STRING",
+      "defaultNullValue" : "null",
+      "singleValueField" : true,
+      "name" : "OriginCityName"
+     },
+     {
+      "delimiter" : null,
+      "dataType" : "STRING",
+      "defaultNullValue" : "null",
+      "singleValueField" : true,
+      "name" : "OriginState"
+     },
+     {
+      "delimiter" : null,
+      "dataType" : "STRING",
+      "defaultNullValue" : "null",
+      "singleValueField" : true,
+      "name" : "Dest"
+     },
+     {
+      "delimiter" : null,
+      "dataType" : "STRING",
+      "defaultNullValue" : "null",
+      "singleValueField" : true,
+      "name" : "DestCityName"
+     },
+     {
+      "delimiter" : null,
+      "dataType" : "STRING",
+      "defaultNullValue" : "null",
+      "singleValueField" : true,
+      "name" : "DestState"
+     },
+     {
+      "delimiter" : null,
+      "dataType" : "INT",
+      "defaultNullValue" : -2147483648,
+      "singleValueField" : true,
+      "name" : "CRSDepTime"
+     },
+     {
+      "delimiter" : null,
+      "dataType" : "INT",
+      "defaultNullValue" : -2147483648,
+      "singleValueField" : true,
+      "name" : "DepTime"
+     },
+     {
+      "delimiter" : null,
+      "dataType" : "INT",
+      "defaultNullValue" : -2147483648,
+      "singleValueField" : true,
+      "name" : "DepDelay"
+     },
+     {
+      "delimiter" : null,
+      "dataType" : "INT",
+      "defaultNullValue" : -2147483648,
+      "singleValueField" : true,
+      "name" : "TaxiOut"
+     },
+     {
+      "delimiter" : null,
+      "dataType" : "INT",
+      "defaultNullValue" : -2147483648,
+      "singleValueField" : true,
+      "name" : "TaxiIn"
+     },
+     {
+      "delimiter" : null,
+      "dataType" : "INT",
+      "defaultNullValue" : -2147483648,
+      "singleValueField" : true,
+      "name" : "CRSArrTime"
+     },
+     {
+      "delimiter" : null,
+      "dataType" : "INT",
+      "defaultNullValue" : -2147483648,
+      "singleValueField" : true,
+      "name" : "ArrTime"
+     },
+     {
+      "delimiter" : null,
+      "dataType" : "INT",
+      "defaultNullValue" : -2147483648,
+      "singleValueField" : true,
+      "name" : "ArrDelay"
+     },
+     {
+      "delimiter" : null,
+      "dataType" : "INT",
+      "defaultNullValue" : -2147483648,
+      "singleValueField" : true,
+      "name" : "Cancelled"
     }
-  },
-  "timeColumnName" : "days",
-  "dimensions" : [ "age", "name" ],
-  "metrics" : [ "percent" ]
+  ],
+  "schemaName" : "OnTime",
+  "schemaVersion" : 1009
 }
+
 ```
 
 *   Example Schema Annotation file:
