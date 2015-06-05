@@ -39,6 +39,12 @@ Pinot is well suited for analytical use cases on immutable append-only data that
 Some of the use cases where Pinot worked well for us is makings events queryable (profile views, ad campaign performance, etc.) in an analytical fashion (who viewed this profile in the last weeks, how many ads were clicked per campaign). It would not be appropriate for storing data that is expected to be updated (user profiles, messages) or can be stored more efficiently in other systems (such as key-value stores like Voldemort or Redis).
 
 ## Getting Started
+
+### Requirements
+
+- Java 7 or later
+- Zookeeper
+
 Steps to launch the Pinot cluster, upload and query data are outlined below. For detailed description refer to documentation:
 - Start the cluster: This includes starting Zookeeper, Pinot-Controller, Pinot-Broker, PinotServer:
 ```bash
