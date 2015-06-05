@@ -5,7 +5,7 @@
 - [Client API](Pinot-Client-API)
 - [PQL](Pinot-Query-Language-Examples) :star:
 - [Hadoop](Pinot-Hadoop-Workflow)
-- [Converting Data](Creating-Pinot-Segments-from-CSV-JSON)
+- [Converting Data](Creating-Pinot-Segments-from-CSV-JSON) :star:
 - [Realtime](Pinot-Realtime-Workflow)
 
 #### Pinot Administration
