@@ -47,75 +47,41 @@ Below is a sample config file.
 5\. Sample JSON schema file:
 ```
 {
-  "fieldSpecMap" : {
-    "SUPPKEY" : {
-      "type" : "com.linkedin.pinot.common.data.DimensionFieldSpec",
-      "name" : "SUPPKEY",
-      "fieldType" : "DIMENSION",
-      "dataType" : "INT",
-      "delimiter" : null,
-      "singleValueField" : true,
-      "defaultNullValue" : -2147483648
-    },
-    "SHIPMODE" : {
-      "type" : "com.linkedin.pinot.common.data.DimensionFieldSpec",
-      "name" : "SHIPMODE",
-      "fieldType" : "DIMENSION",
+  "dimensionFieldSpecs" : [
+    {			   
       "dataType" : "STRING",
       "delimiter" : null,
       "singleValueField" : true,
-      "defaultNullValue" : "null"
+      "name" : "name"
     },
-    "QUANTITY" : {
-      "type" : "com.linkedin.pinot.common.data.DimensionFieldSpec",
-      "name" : "QUANTITY",
-      "fieldType" : "DIMENSION",
-      "dataType" : "FLOAT",
-      "delimiter" : null,
-      "singleValueField" : true,
-      "defaultNullValue" : "-Infinity"
-    },
-    "COMMITDATE" : {
-      "type" : "com.linkedin.pinot.common.data.DimensionFieldSpec",
-      "name" : "COMMITDATE",
-      "fieldType" : "DIMENSION",
-      "dataType" : "LONG",
-      "delimiter" : 0,
-      "singleValueField" : true,
-      "defaultNullValue" : "null"
-    },
-    "ORDERKEY" : {
-      "type" : "com.linkedin.pinot.common.data.DimensionFieldSpec",
-      "name" : "ORDERKEY",
-      "fieldType" : "DIMENSION",
+    {
       "dataType" : "INT",
       "delimiter" : null,
       "singleValueField" : true,
-      "defaultNullValue" : -2147483648
+      "name" : "age"
+    }
+  ],
+  "timeFieldSpec" : {
+    "incomingGranularitySpec" : {
+      "timeType" : "DAYS",
+      "dataType" : "LONG",
+      "name" : "incomingName1"
     },
-    "TAX" : {
-      "type" : "com.linkedin.pinot.common.data.DimensionFieldSpec",
-      "name" : "TAX",
-      "fieldType" : "DIMENSION",
-      "dataType" : "FLOAT",
-      "delimiter" : null,
-      "singleValueField" : true,
-      "defaultNullValue" : "-Infinity"
-    },
-    "DISCOUNT" : {
-      "type" : "com.linkedin.pinot.common.data.DimensionFieldSpec",
-      "name" : "DISCOUNT",
-      "fieldType" : "DIMENSION",
-      "dataType" : "FLOAT",
-      "delimiter" : null,
-      "singleValueField" : true,
-      "defaultNullValue" : "-Infinity"
+    "outgoingGranularitySpec" : {
+      "timeType" : "DAYS",
+      "dataType" : "LONG",
+      "name" : "outgoingName1"
     }
   },
-  "timeColumnName" : null,
-  "dimensions" : [ "COMMENT", "COMMITDATE", "DISCOUNT", "EXTENDEDPRICE", "LINENUMBER", "LINESTATUS", "ORDERKEY", "PARTKEY", "QUANTITY", "RECEIPTDATE", "RETURNFLAG", "SHIPDATE", "SHIPINSTRUCT", "SHIPMODE", "SUPPKEY", "TAX" ],
-  "metrics" : [ ],
-  "schemaName" : null,
-  "jsonschema" : null
+  "metricFieldSpecs" : [
+    {
+      "dataType" : "FLOAT",
+      "delimiter" : null,
+      "singleValueField" : true,
+      "name" : "percent"
+    }
+   ]
+  },
+  "schemaName" : "mySchema",
 }
 ```
