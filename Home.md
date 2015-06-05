@@ -41,23 +41,41 @@ TODO: Add examples of good use cases and bad use cases here
 ## Getting Started
 Steps to launch the Pinot cluster, upload and query data are outlined below. For detailed description refer to documentation:
 - Start the cluster: This includes starting Zookeeper, Pinot-Controller, Pinot-Broker, PinotServer:
-```
-pinot-admin.sh StartZookeeper
-pinot-admin.sh StartController -clusterName "myCluster" -zkAddress "localhost:2181" -controllerPort 9000 -dataDir "/tmp/PinotController"
-pinot-admin.sh StartBroker -clusterName "myCluster" -zkAddress "localhost:2181"
-pinot-admin.sh StartServer -clusterName "myCluster" -zkAddress "localhost:2181" -dataDir /tmp/data -segmentDir /tmp/segment
+```bash
+pinot-admin.sh StartZookeeper &
 
+pinot-admin.sh StartController -clusterName "myCluster" \
+  -zkAddress "localhost:2181" -controllerPort 9000 \
+  -dataDir "/tmp/PinotController" &
+
+pinot-admin.sh StartBroker -clusterName "myCluster" \
+  -zkAddress "localhost:2181" &
+
+pinot-admin.sh StartServer -clusterName "myCluster" \
+  -zkAddress "localhost:2181" -dataDir /tmp/data \
+  -segmentDir /tmp/segment &
 ```
+
 - Create Pinot segments from JSON/AVRO/CSV
-```
-pinot-admin.sh CreateSegment -dataDir ./data -format CSV -tableName myTable -segmentName mySegment -schemaFile ./data/schema.json -outDir ./data/pinotSegments -overwrite
 
+```bash
+pinot-admin.sh CreateSegment -dataDir ./data -format CSV \
+  -tableName myTable -segmentName mySegment \
+  -schemaFile ./data/schema.json \
+  -outDir ./data/pinotSegments -overwrite
 ```
+
 - Add table, upload and query data
-```
-pinot-admin.sh AddTable -filePath ./data/table.json -controllerPort 9000
-pinot-admin.sh UploadData -controllerPort 9000 -segmentDir ./data/pinotSegments
-pinot-admin.sh PostQuery -brokerUrl http://localhost:8099 -query "select count(*) from 'myTable'"
+
+```bash
+pinot-admin.sh AddTable -filePath ./data/table.json \
+  -controllerPort 9000
+
+pinot-admin.sh UploadData -controllerPort 9000 \
+  -segmentDir ./data/pinotSegments
+
+pinot-admin.sh PostQuery -brokerUrl http://localhost:8099 \
+  -query "select count(*) from 'myTable'"
 ```
 - Stop all processes:
 ```
