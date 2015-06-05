@@ -1,4 +1,10 @@
- Connections to Pinot are created using the ConnectionFactory class' utility methods to create connections to a Pinot cluster given a Zookeeper URL, a Java Properties object or a list of broker addresses to connect to.
+Pinot has a Java API as well as a REST API, for other languages.
+
+## Java
+
+The Pinot client API is similar to JDBC, although there are some differences, due to how Pinot behaves. For example, a query with multiple aggregation function will return one result set per aggregation function, as they are computed in parallel.
+
+Connections to Pinot are created using the ConnectionFactory class' utility methods to create connections to a Pinot cluster given a Zookeeper URL, a Java Properties object or a list of broker addresses to connect to.
 
 ```java
  Connection connection = ConnectionFactory.fromZookeeper
@@ -75,3 +81,7 @@ There can be more than one ResultSet, each of which can contain multiple results
 
  resultSet.close();
 ```
+
+## REST API
+
+TODO: Document this
