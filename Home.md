@@ -90,27 +90,27 @@ pinot-admin.sh StopProcess -server -broker -controller -zooKeeper
 ## Documentation
 
 ### Pinot Documentation
-- [Getting Started](Quick-Start-Guide)
-- [Client API](Pinot-Client-API)
-- [PQL](Pinot-Query-Language-Examples)
-- [Hadoop](Pinot-Hadoop-Workflow)
-- [Converting Data](Creating-Pinot-Segments-from-CSV-JSON)
-- [Realtime](Pinot-Realtime-Workflow)
+- [Getting Started](https://github.com/linkedin/pinot/wiki/Quick-Start-Guide)
+- [Client API](https://github.com/linkedin/pinot/wiki/Pinot-Client-API)
+- [PQL](https://github.com/linkedin/pinot/wiki/Pinot-Query-Language-Examples)
+- [Hadoop](https://github.com/linkedin/pinot/wiki/Pinot-Hadoop-Workflow)
+- [Converting Data](https://github.com/linkedin/pinot/wiki/Creating-Pinot-Segments-from-CSV-JSON)
+- [Realtime](https://github.com/linkedin/pinot/wiki/Pinot-Realtime-Workflow)
 
 ### Pinot Administration
-- [Pinot Ops](Pinot-Ops)
+- [Pinot Ops](https://github.com/linkedin/pinot/wiki/Pinot-Ops)
 
 ### Contributor
 
-- [Coding Guidelines](Coding-guidelines)
-- [Local instance setup](Local-Instance-Setup)
-- [Testing](Testing)
+- [Coding Guidelines](https://github.com/linkedin/pinot/wiki/Coding-guidelines)
+- [Local instance setup](https://github.com/linkedin/pinot/wiki/Local-Instance-Setup)
+- [Testing](https://github.com/linkedin/pinot/wiki/Testing)
 
 ### Design Docs
 
-- [Multitenancy](Multitenancy)
-- [Architecture](Architecture)
-- [Query Execution](Query-Execution)
+- [Multitenancy](https://github.com/linkedin/pinot/wiki/Multitenancy)
+- [Architecture](https://github.com/linkedin/pinot/wiki/Architecture)
+- [Query Execution](https://github.com/linkedin/pinot/wiki/Query-Execution)
 
 ## License
 
