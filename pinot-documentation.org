@@ -19,7 +19,11 @@
 - How do I do common operations (add tenants, create tables, start/stop nodes, etc.)
 - Capacity planning
 ** Pages
-*** Home page
+*** DONE Home page
+CLOSED: [2015-06-03 Wed 13:31]
+:LOGBOOK:  
+- State "DONE"       from ""           [2015-06-03 Wed 13:31]
+:END:      
 - What is Pinot?
 - When should I use it/not use it?
 - Quick start (download, start cluster, upload data, send queries)
