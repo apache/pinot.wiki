@@ -1,1 +1,0 @@
-![Offline Pinot workflow](Pinot - Offline-only flow.png)
