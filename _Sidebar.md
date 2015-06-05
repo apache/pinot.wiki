@@ -1,9 +1,9 @@
-[Home](Home)
+[Home](Home) :star:
 
 #### Pinot Documentation
-- [Getting Started](Quick-Start-Guide)
+- [Getting Started](Quick-Start-Guide) :star:
 - [Client API](Pinot-Client-API)
-- [PQL](Pinot-Query-Language-Examples)
+- [PQL](Pinot-Query-Language-Examples) :star:
 - [Hadoop](Pinot-Hadoop-Workflow)
 - [Converting Data](Creating-Pinot-Segments-from-CSV-JSON)
 - [Realtime](Pinot-Realtime-Workflow)
