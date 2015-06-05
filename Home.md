@@ -93,7 +93,7 @@ pinot-admin.sh StopProcess -server -broker -controller -zooKeeper
 - [Getting Started](https://github.com/linkedin/pinot/wiki/Quick-Start-Guide)
 - [Client API](https://github.com/linkedin/pinot/wiki/Pinot-Client-API)
 - [PQL](https://github.com/linkedin/pinot/wiki/Pinot-Query-Language-Examples)
-- [Hadoop](https://github.com/linkedin/pinot/wiki/Pinot-Hadoop-Workflow)
+- [Hadoop](https://github.com/linkedin/pinot/wiki/Offline-Index-Creation)
 - [Converting Data](https://github.com/linkedin/pinot/wiki/Creating-Pinot-Segments-from-CSV-JSON)
 - [Realtime](https://github.com/linkedin/pinot/wiki/Pinot-Realtime-Workflow)
 
