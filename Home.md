@@ -1,6 +1,6 @@
 # Pinot
 
-Pinot is a realtime distributed OLAP datastore, which is used at LinkedIn to deliver scalable real time analytics with low latency. It can ingest data from offline data sources (such as Hadoop and flat files) as well as online sources (such as Kafka). At LinkedIn, it powers dozens of both internal and customer-facing analytical applications, such as profile and page views.
+Pinot is a realtime distributed OLAP datastore, which is used at LinkedIn to deliver scalable real time analytics with low latency. It can ingest data from offline data sources (such as Hadoop and flat files) as well as online sources (such as Kafka). At LinkedIn, it powers dozens of both internal and customer-facing analytical applications, such as profile and page views, with interactive-level response times.
 
 ## Introduction
 
@@ -36,7 +36,7 @@ Pinot is well suited for analytical use cases on immutable append-only data that
 - Transactions
 - Individual row update and deletion
 
-TODO: Add examples of good use cases and bad use cases here
+Some of the use cases where Pinot worked well for us is makings events queryable (profile views, ad campaign performance, etc.) in an analytical fashion (who viewed this profile in the last weeks, how many ads were clicked per campaign). It would not be appropriate for storing data that is expected to be updated (user profiles, messages) or can be stored more efficiently in other systems (such as key-value stores like Voldemort or Redis).
 
 ## Getting Started
 Steps to launch the Pinot cluster, upload and query data are outlined below. For detailed description refer to documentation:
