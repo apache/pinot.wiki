@@ -3,7 +3,7 @@ This document describes steps required for creating Pinot2_0 segments from stand
 ## Step-by-step guide
 
 1.  This process requires access to the pinot-admin tool.
-    1.  This can be found within: _pinot-tools/target/pinot-tools-pkg/bin/pinot-admin.sh_  
+    1.  This can be found within: pinot-tools/target/pinot-tools-pkg/bin/pinot-admin.sh_  
 
 2.  Data preparation:
     1.  Create a top level directory containing all the CSV/JSON files that need to be converted.
