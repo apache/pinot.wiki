@@ -11,26 +11,25 @@ The quick-start console only supports localhost currently. Help on using the pin
 pinot-admin.sh StartZookeeper
 ```
 
-* **Start Pinot-Controller:** The _StartController_ command below will start the Pinot-Controller on port 9000 on localhost, which will connect to the Zookeeper server at the provided address and create the provided cluster.
+* **Start Pinot-Controller:** The _StartController_ command below will start the Pinot-Controller on port 9000 on localhost, which will connect to the Zookeeper server at the provided address.
 
 
 ```bash
 pinot-admin.sh StartController \
- -clusterName "myCluster" \
  -controllerPort 9000 \
  -zkAddress "localhost:2181" \
  -dataDir "/tmp/PinotController"
 ```
 
-* **Start Pinot-Broker:** The _StartBroker_ command below will start the Pinot-Broker process on localhost at default port (8099), connect to the provided Zookeeper sever and cluster. Use the _<span class="confluence-link">-brokerPort</span>_ option to specify a non-default port.
+* **Start Pinot-Broker:** The _StartBroker_ command below will start the Pinot-Broker process on localhost at default port (8099), connect to the provided Zookeeper sever and cluster. 
 ```bash
-pinot-admin.sh StartBroker-clusterName "myCluster" -zkAddress "localhost:2181"
+pinot-admin.sh StartBroker -brokerPort 8099 -zkAddress "localhost:2181"
 ```
 
-* **Start Pinot-Server:** The _StartServer_ command below will start the Pinot-Server process on localhost at default port (8098), and will connect to the specified Zookeeper process. The specified data/segment directories are used for temporary storage by the Pinot-Server.
+* **Start Pinot-Server:** The _StartServer_ command below will start the Pinot-Server process on localhost at specified port (8098), and will connect to the specified Zookeeper process. The specified data/segment directories are used for temporary storage by the Pinot-Server.
 ```bash
 pinot-admin.sh StartServer \
-    -clusterName "myCluster" \
+    -serverPort 8098 \
     -dataDir /tmp/data \
     -segmentDir /tmp/segment \
     -zkAddress "localhost:2181"
@@ -65,9 +64,9 @@ pinot-admin.sh AddTable -filePath ./data/table.json -controllerPort 9000=
 
 **Upload and query:**
 
-* **Upload Data:** The _UploadData_ command below specifies the Pinot-Controller to upload data (pinot-segments), which in turn uploads the data into Pinot-Server. The controller port must be the same where _StartController_ command started the Pinot-Controller process. The segment directory must be the same where the _CreateSegment_ command created the data segments.
+* **Upload Segment:** The _UploadSegment_ command below specifies the Pinot-Controller to upload data (pinot-segments), which in turn uploads the data into Pinot-Server. The controller port must be the same where _StartController_ command started the Pinot-Controller process. The segment directory must be the same where the _CreateSegment_ command created the data segments.
 ```bash
-pinot-admin.sh UploadData -controllerPort 9000 -segmentDir PinotSegment
+pinot-admin.sh UploadSegment -controllerPort 9000 -segmentDir PinotSegment
 ```
 
 * **Query Data:** After performing the steps above. The data is now loaded into Pinot2_0 and is ready to be queried. The following example queries the number of records where the _age_ column has value > 20:
@@ -268,7 +267,7 @@ Example Schema file (JSON format):
       "name" : "Cancelled"
     }
   ],
-  "schemaName" : "OnTime",
+  "schemaName" : "OnTime"
 }
 
 ```
