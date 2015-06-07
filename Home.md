@@ -76,7 +76,7 @@ pinot-admin.sh CreateSegment -dataDir ./data -format CSV \
 pinot-admin.sh AddTable -filePath ./data/table.json \
   -controllerPort 9000
 
-pinot-admin.sh UploadData -controllerPort 9000 \
+pinot-admin.sh UploadSegment -controllerPort 9000 \
   -segmentDir ./data/pinotSegments
 
 pinot-admin.sh PostQuery -brokerUrl http://localhost:8099 \
