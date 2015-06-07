@@ -50,14 +50,13 @@ Steps to launch the Pinot cluster, upload and query data are outlined below. For
 ```bash
 pinot-admin.sh StartZookeeper &
 
-pinot-admin.sh StartController -clusterName "myCluster" \
-  -zkAddress "localhost:2181" -controllerPort 9000 \
-  -dataDir "/tmp/PinotController" &
+pinot-admin.sh StartController -controllerPort 9000 \
+  -zkAddress "localhost:2181" -dataDir "/tmp/PinotController &
 
-pinot-admin.sh StartBroker -clusterName "myCluster" \
+pinot-admin.sh StartBroker -brokerPort 8099 \
   -zkAddress "localhost:2181" &
 
-pinot-admin.sh StartServer -clusterName "myCluster" \
+pinot-admin.sh StartServer -serverPort 8098 \
   -zkAddress "localhost:2181" -dataDir /tmp/data \
   -segmentDir /tmp/segment &
 ```
