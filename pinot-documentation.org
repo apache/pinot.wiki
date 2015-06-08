@@ -29,7 +29,10 @@ CLOSED: [2015-06-03 Wed 13:31]
 - Quick start (download, start cluster, upload data, send queries)
 - License
 *** End-user documentation
+**** TODO Generate data set for end-user documentation
+SCHEDULED: <2015-06-08 Mon>
 **** TODO How to use Pinot (walkthrough for creating a dataset)
+SCHEDULED: <2015-06-08 Mon>
 ***** Data
 ****** Define schema
 ****** Create cluster
@@ -37,6 +40,7 @@ CLOSED: [2015-06-03 Wed 13:31]
 ***** Workflow set up
 ****** Offline
 ****** Online
+**** Pinot production checklist
 **** Pinot concepts
 - Tenant, table, etc.
 **** Data structure
