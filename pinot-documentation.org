@@ -1,33 +1,37 @@
+PINOT -*- mode: org; -*-
+#+STARTUP: content
+#+FILETAGS: :work:pinot:
+
 * Client documentation for Pinot
 ** Audience
 *** clients
-- What is Pinot?
-- When should I use it/not use it?
-- How do I put data in it?
-- How do I query it?
-- How do I test it out
-- Offline versus realtime
+- [X] What is Pinot?
+- [X] When should I use it/not use it?
+- [ ] How do I put data in it?
+- [ ] How do I query it?
+- [ ] How do I test it out
+- [ ] Offline versus realtime
 *** Developers
-- How do I check it out
-- What's the license?
-- How do I contribute
-- How does it work (design)
+- [ ] How do I check it out
+- [ ] What's the license?
+- [ ] How do I contribute
+- [ ] How does it work (design)
 *** SRE's (pinot administration)
-- Admin console
-- How do I install it
-- What are the management features (metrics, etc.)
-- How do I do common operations (add tenants, create tables, start/stop nodes, etc.)
-- Capacity planning
+- [ ] Admin console
+- [ ] How do I install it
+- [ ] What are the management features (metrics, etc.)
+- [ ] How do I do common operations (add tenants, create tables, start/stop nodes, etc.)
+- [ ] Capacity planning
 ** Pages
 *** DONE Home page
 CLOSED: [2015-06-03 Wed 13:31]
 :LOGBOOK:  
 - State "DONE"       from ""           [2015-06-03 Wed 13:31]
 :END:      
-- What is Pinot?
-- When should I use it/not use it?
-- Quick start (download, start cluster, upload data, send queries)
-- License
+- [X] What is Pinot?
+- [X] When should I use it/not use it?
+- [X] Quick start (download, start cluster, upload data, send queries)
+- [X] License
 *** End-user documentation
 **** TODO Generate data set for end-user documentation
 SCHEDULED: <2015-06-08 Mon>
@@ -42,41 +46,45 @@ SCHEDULED: <2015-06-08 Mon>
 ****** Online
 **** Pinot production checklist
 **** Pinot concepts
-- Tenant, table, etc.
+- [ ] Tenant, table, etc.
 **** Data structure
-- Data formats for input, what is acceptable data (multivalues, etc.), what's not (dates, complex data types, nested records)
-- One off data conversion
-- Schemas
-**** Query structure
-- General description of PQL, talk about what's not in there
+- [ ] Data formats for input, what is acceptable data (multivalues, etc.), what's not (dates, complex data types, nested records)
+- [ ] One off data conversion
+- [ ] Schemas
+**** DONE Query structure
+CLOSED: [2015-06-03 Wed 18:57]
+:LOGBOOK:  
+- State "DONE"       from ""           [2015-06-03 Wed 18:57]
+:END:      
+- [X] General description of PQL, talk about what's not in there
 **** Offline and realtime
-- Hadoop workflow/lambda arch
-- How to run the segment conversion as part of a Hadoop workflow
-- Hybrid clusters, query rewriting
-- Kafka configuration
+- [ ] Hadoop workflow/lambda arch
+- [ ] How to run the segment conversion as part of a Hadoop workflow
+- [ ] Hybrid clusters, query rewriting
+- [ ] Kafka configuration
 **** Query API
-- Examples for the Java API
-- Document the REST API (maybe?)
+- [ ] Examples for the Java API
+- [ ] Document the REST API (maybe?)
 **** Longer quickstart
 *** Developers
 **** Checking out the project
-- Github repo information
-- Rough explanation of the project's layout and modules
+- [ ] Github repo information
+- [ ] Rough explanation of the project's layout and modules
 **** Contributing to the project
-- Code standards
-- Testing, running tests
-- Release process
+- [ ] Code standards
+- [ ] Testing, running tests
+- [ ] Release process
 ***** TODO Check if we have a workflow for accepting outside contributions
 ***** TODO Check with Kishore if we have a CLA
 **** Design documentation
-- Design and architecture
-- Query execution
-- Cluster management
+- [ ] Design and architecture
+- [ ] Query execution
+- [ ] Cluster management
 *** SRE documentation
 **** Installation/cluster set up
-- Local vs cluster
-- Configuration
+- [ ] Local vs cluster
+- [ ] Configuration
 **** Management features
-- Metrics
+- [ ] Metrics
 **** Capacity planning
 **** Day to day ops stuff
