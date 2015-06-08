@@ -25,7 +25,7 @@ Having separate set of hardware for every client means we cannot use the hardwar
 
 ### Multi tenancy in Pinot 2.0
 
-![](/wiki/cf/download/attachments/121387016/image2015-4-14%2019%3A44%3A51.png?version=1&modificationDate=1429065892000&api=v2)
+![](image2015-4-14%2019%3A44%3A51.png)
 
 In Pinot 2.0, we designed the system assuming that it will be Multi tenant from day 1\. We will have only one cluster for all tenants. Helix will be used to drive the multi tenancy in Pinot. The key ideas here are
 

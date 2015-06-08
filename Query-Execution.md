@@ -41,14 +41,14 @@ Query Executor will take an InstanceRequest and return InstanceResponse along wi
 
 ## Query processing phases
 
-![](/wiki/cf/download/attachments/109883134/image2015-5-19%201%3A47%3A44.png?version=1&modificationDate=1432025264000&api=v2)
+![](image2015-5-19%201%3A47%3A44.png)
 
 *   Query Parsing: Pinot supports a slightly modified version of SQL which we refer to as PQL. PQL only supports a subset of SQL for example Pinot does not support Joins, nested sub queries etc. We use Antlr to parse the query into a parse tree. In this phase, all syntax validations are performed and default values are set for missing elements.
 *   Logical Plan Phase: This phase takes in query parse tree and outputs a Logical Plan Tree. This phase is single threaded and is simple and constructs the appropriate logical plan operator tree based on the query type (selection, aggregation, group by etc) and metadata provided by the data source.
 *   Physical Plan Phase: This phase further optimizes the plan based on individual segment. The optimization applied in this phase can be different across various segments.
 *   Executor Service: Once we have per segment physical operator tree, executor service takes up the responsibility of scheduling the query processing tasks on each and every segment.  
 
-![](/wiki/cf/download/attachments/109883134/image2015-5-19%201%3A59%3A51.png?version=1&modificationDate=1432025991000&api=v2)
+![](image2015-5-19%201%3A59%3A51.png)
 
 # Query Plan
 
@@ -88,11 +88,11 @@ Based on the query type, we create three main query plans for aggregation query,
 
 <tr>
 
-<td class="confluenceTd">![](/wiki/cf/download/attachments/109883134/AggregationPlanMaker.jpg?version=1&modificationDate=1432026377000&api=v2)</td>
+<td class="confluenceTd">![](AggregationPlanMaker.jpg)
 
-<td class="confluenceTd">![](/wiki/cf/download/attachments/109883134/AggregationGroupByPlanMaker.jpg?version=1&modificationDate=1432026450000&api=v2)</td>
+<td class="confluenceTd">![](AggregationGroupByPlanMaker.jpg)
 
-<td class="confluenceTd">![](/wiki/cf/download/attachments/109883134/SelectionPlanMaker.jpg?version=1&modificationDate=1432026457000&api=v2)</td>
+<td class="confluenceTd">![](SelectionPlanMaker.jpg)
 
 </tr>
 

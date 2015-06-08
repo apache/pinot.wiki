@@ -1,4 +1,4 @@
-**![](/wiki/cf/download/attachments/115164931/image2014-11-12%201%3A54%3A56.png?version=1&modificationDate=1415786076000&api=v2)**
+**![](image2014-11-12%201%3A54%3A56.png)
 
 **Document Record**
 
