@@ -4,7 +4,7 @@ Pinot is a distributed Online Analytics datastore, that allows one to slice and 
 
 ## What is it for (and not)?
 
-Pinot is well suited for analytical use cases on immutable append-only data that require low latency between an event being ingested and it being available to be queried. Because of the design choices we made to achieve these goals, there are certain limitations present in Pinot:
+Pinot is well suited for analytical use cases on immutable append-only data that require low latency between an event being ingested and it being available to be queried. 
 
 ### Key Features
 
@@ -16,7 +16,7 @@ Pinot is well suited for analytical use cases on immutable append-only data that
 - Support for multivalued fields
 - Horizontally scalable and Fault tolerant 
 
-### What is not supported
+Because of the design choices we made to achieve these goals, there are certain limitations present in Pinot:
 
 - Pinot is not a replacement for database i.e it cannot be used as source of truth store, cannot mutate data 
 - Not a replacement for search engine i.e Full text search, relevance not supported 
