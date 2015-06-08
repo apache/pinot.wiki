@@ -18,7 +18,7 @@ mvn clean install -DskipTests
 This will create a fat jar for pinot hadoop jar.
 
 Run
-___
+---
 
 Create a job properties configuration file, e.g.:
 
