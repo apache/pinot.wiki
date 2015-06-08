@@ -32,7 +32,7 @@ The `com.linkedin.pinot.hadoop.PinotHadoopJobLauncher` class (the main class of 
 * Segment Creation
 
 ```
-    hadoop jar  pinot-hadoop-1.0-SNAPSHOT.jar SegmentCreation job.properties
+hadoop jar  pinot-hadoop-1.0-SNAPSHOT.jar SegmentCreation job.properties
 ```
 
 After this point, we have built the data segment from the raw data file.
@@ -40,11 +40,11 @@ Next step is to push those data into pinot controller
 
 * Segment tar push
 ```
-   hadoop jar  pinot-hadoop-1.0-SNAPSHOT.jar SegmentTarPush job.properties
+hadoop jar  pinot-hadoop-1.0-SNAPSHOT.jar SegmentTarPush job.properties
 ```
 There is also a job that combines the two jobs together.
 
 * Segment creation and tar push
 ```
-    hadoop jar  pinot-hadoop-1.0-SNAPSHOT.jar SegmentCreationAndTarPush job.properties
+hadoop jar  pinot-hadoop-1.0-SNAPSHOT.jar SegmentCreationAndTarPush job.properties
 ```
