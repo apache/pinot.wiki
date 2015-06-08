@@ -1,16 +1,6 @@
 ## Introduction to Pinot
 
-Pinot is a distributed Online Analytics datastore, which is used at LinkedIn to deliver scalable real time analytics with low latency. It can ingest data from offline data sources (such as Hadoop and flat files) as well as online sources (such as Kafka). At LinkedIn, it powers dozens of both internal and customer-facing analytical applications, such as  Who Viewed My Profile, Who Viewed My Jobs and many more, with interactive-level response times.
-
-In many analytical applications, having a low latency between events occurring and them being queryable opens new possibilities for data analysis. Pinot allows near real time ingestion of events through Kafka as well as batch processing through Hadoop. Because data sizes and query rates can vary a lot between applications, Pinot is designed to scale horizontally and slice and dice data sets with billions of rows with sub second latency.
-
-Pinot is queried through the Pinot Query Language (PQL), which is a query language similar to SQL. For example, the following query behaves as one would normally expect:
-
-```sql
-SELECT SUM(saleValue) FROM sales 
-                      WHERE year BETWEEN 2012 AND 2015 AND quarter = 'Q4'
-                      GROUP BY region, department
-```
+Pinot is a distributed Online Analytics datastore, that allows one to slice and dice data sets with billions of rows with sub second latency. It is used at LinkedIn to deliver scalable real time analytics with low latency. It allows near real time ingestion of events through Kafka as well as batch processing through Hadoop and is designed to scale horizontally.
 
 ## What is it for (and not)?
 
@@ -20,10 +10,10 @@ Pinot is well suited for analytical use cases on immutable append-only data that
 
 - A column-oriented database with various compression schemes such as Run Length Encoding, FixedBit etc
 - Pluggable indexing technologies - Sorted Index, Bitmap Index, Posting List
-- Ability to optimize Query/Execution Plan based on query and segment metadata . 
+- Ability to optimize query/execution plan based on query and segment metadata . 
 - Near real time ingestion from Kafka and batch ingestion from Hadoop
-- SQL like language that supports Selection,Aggregation, Filtering, Group By, Order By, Distinct queries on fact data.
-- Support for Multivalued fields
+- SQL like language that supports _selection, aggregation, filtering, group by, order by, distinct_ queries on fact data.
+- Support for multivalued fields
 - Horizontally scalable and Fault tolerant 
 
 ### What is not supported
@@ -97,35 +87,17 @@ You should see the following output.
 ```
 ### Step 3: Pinot Data Explorer
 
-Pinot comes with a simple web interface to query data in Pinot. Open your browser and go to localhost:[port]
+Pinot comes with a simple web interface to query data in Pinot. Open your browser and go to http://localhost:9000/query
 
 *** 
 
+## Pinot usage
+
+At LinkedIn, it powers dozens of both internal and customer-facing analytical applications, such as  Who Viewed My Profile, Who Viewed My Jobs and many more, with interactive-level response times.
+
 ## Documentation
-
-### Pinot Documentation
-- [Getting Started](https://github.com/linkedin/pinot/wiki/Quick-Start-Guide)
-- [Client API](https://github.com/linkedin/pinot/wiki/Pinot-Client-API)
-- [PQL](https://github.com/linkedin/pinot/wiki/Pinot-Query-Language-Examples)
-- [Hadoop](https://github.com/linkedin/pinot/wiki/Offline-Index-Creation)
-- [Converting Data](https://github.com/linkedin/pinot/wiki/Creating-Pinot-Segments-from-CSV-JSON)
-- [Realtime](https://github.com/linkedin/pinot/wiki/Pinot-Realtime-Workflow)
-
-### Pinot Administration
-- [Pinot Ops](https://github.com/linkedin/pinot/wiki/Pinot-Ops)
-
-### Contributor
-
-- [Coding Guidelines](https://github.com/linkedin/pinot/wiki/Coding-guidelines)
-- [Local instance setup](https://github.com/linkedin/pinot/wiki/Local-Instance-Setup)
-- [Testing](https://github.com/linkedin/pinot/wiki/Testing)
-
-### Design Docs
-
-- [Multitenancy](https://github.com/linkedin/pinot/wiki/Multitenancy)
-- [Architecture](https://github.com/linkedin/pinot/wiki/Architecture)
+- [How to use Pinot](https://github.com/linkedin/pinot/wiki/How-To-Use-Pinot)
+- [Design and Architecture](https://github.com/linkedin/pinot/wiki/Architecture)
 - [Query Execution](https://github.com/linkedin/pinot/wiki/Query-Execution)
-
-## License
-
-[Apache License version 2.0](http://www.apache.org/licenses/LICENSE-2.0)
+- [Multitenancy](https://github.com/linkedin/pinot/wiki/Multitenancy)
+- [Pinot Administration](https://github.com/linkedin/pinot/wiki/Pinot-Administration)
