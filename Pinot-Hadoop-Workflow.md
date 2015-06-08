@@ -3,24 +3,14 @@
 Introduction
 ------------
 
-Pinot supports data segment generation from Hadoop.
+Pinot supports offline index generation on Hadoop and can receive pre-generated index segments via the pinot controller. Pinot ships with a pinot-hadoop jar which has the hadoop job to generate index segments and push these segments to the pinot controller. Please note that we have build and push jobs only for Hadoop2. 
 
 
-Build
------
 
-To build the project:
-
-```
-mvn clean install -DskipTests
-```
-
-This will create a fat jar for pinot hadoop jar.
-
-Run
+Steps to Build and push index segments from Hadoop
 ---
 
-Create a job properties configuration file, e.g.:
+* Create a job properties configuration file, e.g.:
 
 ```
 # Segment creation job configs:
