@@ -56,6 +56,9 @@ Pinot leverages Apache Helix for cluster management.
 
 For more information on Pinot Design and Architecture can be found here [insert link]
 
+
+***
+
 ## Quick Start
 
 In this quick start, we will load BaseBall stats from 1878 to 2013 into Pinot and run queries against it. The baseball data contains 100000 records and 15 columns.
@@ -78,10 +81,9 @@ tar -xzf pinot-*-pkg.tar.gz
 ### Step 2: Run quick start
 
 Execute the quickstart.sh script in bin folder which performs the following:
-
-## Converts the Baseball data in csv into Pinot data format.
-## Starts Pinot components, Zookeeper, Controller, Broker, Server.
-## Uploads the segment to Pinot
+- Converts the Baseball data in csv into Pinot data format.
+- Starts Pinot components, Zookeeper, Controller, Broker, Server.
+- Uploads the segment to Pinot
 
 ```
 cd bin
@@ -96,6 +98,8 @@ You should see the following output.
 ### Step 3: Pinot Data Explorer
 
 Pinot comes with a simple web interface to query data in Pinot. Open your browser and go to localhost:[port]
+
+*** 
 
 ## Documentation
 
