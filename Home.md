@@ -93,7 +93,7 @@ Pinot comes with a simple web interface to query data in Pinot. Open your browse
 
 ## Pinot usage
 
-At LinkedIn, it powers dozens of both internal and customer-facing analytical applications, such as  Who Viewed My Profile, Who Viewed My Jobs and many more, with interactive-level response times.
+At LinkedIn, it powers more than 50+ applications such as  Who Viewed My Profile, Who Viewed My Jobs and many more, with interactive-level response times.
 
 ## Documentation
 - [How to use Pinot](https://github.com/linkedin/pinot/wiki/How-To-Use-Pinot)
