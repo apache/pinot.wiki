@@ -19,73 +19,90 @@ SELECT SUM(saleValue) FROM sales
 
 Pinot is well suited for analytical use cases on immutable append-only data that require low latency between an event being ingested and it being available to be queried. Because of the design choices to achieve these goals, there are certain limitations present in Pinot:
 
-#### What is supported
+#### Key Features
 
-- Fact tables
-- Selection and aggregation on fact tables
-- Near real time fact ingestion and querying
-- Multivalue fields
+- A column-oriented database 
+- Pluggable indexing mechanism - Sorted Index, Bitmap Index, Posting List based Inverted Index 
+- Near real time ingestion from Kafka and batch ingestion from Hadoop
+- SQL like language that supports Selection,Aggregation, Filtering, Group By, Order By, Distinct queries on fact data.
+- Support for Multivalue fields
+- Horizontally scalable and Fault tolerant 
 
 #### What is not supported
 
-- Joins with other tables (joins with small dimension tables are part of the future roadmap)
-- User defined functions
-- Nested data types
-- Being a system of reference (Pinot can contain important data, but it should not be relied upon as a source of truth; for example, it does not have any kind of backup mechanism and it is assumed that data can simply be regenerated from another system, such as Hadoop, and uploaded again in Pinot)
+- Pinot cannot be treated as a regular database i.e Not a source of truth, No support to mutate data
 - Full text search
-- Transactions
-- Individual row update and deletion
+- User defined functions
 
-Some of the use cases where Pinot worked well for us is makings events queryable (profile views, ad campaign performance, etc.) in an analytical fashion (who viewed this profile in the last weeks, how many ads were clicked per campaign). It would not be appropriate for storing data that is expected to be updated (user profiles, messages) or can be stored more efficiently in other systems (such as key-value stores like Voldemort or Redis).
 
-## Getting Started
 
-### Requirements
+Pinot works very well for querying time series data with lots of Dimensions and Metrics. Example - Query (profile views, ad campaign performance, etc.) in an analytical fashion (who viewed this profile in the last weeks, how many ads were clicked per campaign). 
 
-- Java 7 or later
-- Zookeeper
+## Key Terminology
 
-Steps to launch the Pinot cluster, upload and query data are outlined below. For detailed description refer to documentation:
-- Start the cluster: This includes starting Zookeeper, Pinot-Controller, Pinot-Broker, PinotServer:
-```bash
-pinot-admin.sh StartZookeeper &
+Before we get to quickstart, lets go over the terminology. 
 
-pinot-admin.sh StartController -controllerPort 9000 \
-  -zkAddress "localhost:2181" -dataDir "/tmp/PinotController &
+- Table: A table is a logical abstraction to refer to a collection of related data. It consists of columns and rows (Document). Table Schema defines column names and their metadata.
+- Segment: A logical table is divided into multiple physical units refered to as segments.
 
-pinot-admin.sh StartBroker -brokerPort 8099 \
-  -zkAddress "localhost:2181" &
 
-pinot-admin.sh StartServer -serverPort 8098 \
-  -zkAddress "localhost:2181" -dataDir /tmp/data \
-  -segmentDir /tmp/segment &
+### Architecture
+
+Pinot has the following components:
+
+Pinot Controller: Manages the nodes in the cluster. Leverages Apache Helix. Responsibilities :-
+-- Handles all Create, Update, Delete operations on Tables and Segments.
+-- Computes assignment of Table and its segments to Pinot Servers.  
+Pinot Server: Hosts one or more physical segments. Responsibilities: -
+-- When assigned a pre created segment, download it and load it. If assigned a Kafka topic, start consuming from a sub set of partitions in Kafka.
+-- Process queries forwared by Pinot Broker and return the response to Pinot Broker.
+Pinot Broker: Accepts queries from clients and routes them to multiple servers (based of routing strategy) and merges the response from various servers before sending it to the clients
+
+[Insert Image here]
+
+## Quickstart
+
+In this quickstart, we will load BaseBall stats from 1878 to 2013 into Pinot and run queries against it. The baseball data contains 100000 records and 15 columns.
+
+## Step 1: Install Pinot
+
+#### Build from code
+```
+git clone https://github.com/linkedin/pinot.git
+cd pinot
+mvn install package  -DskipTests
 ```
 
-- Create Pinot segments from JSON/AVRO/CSV
-
-```bash
-pinot-admin.sh CreateSegment -dataDir ./data -format CSV \
-  -tableName myTable -segmentName mySegment \
-  -schemaFile ./data/schema.json \
-  -outDir ./data/pinotSegments -overwrite
+#### Download tarball
+```
+wget [insert link here]
+tar -xzf pinot-*-pkg.tar.gz
 ```
 
-- Add table, upload and query data
+## Step 2: Run quickstart
 
-```bash
-pinot-admin.sh AddTable -filePath ./data/table.json \
-  -controllerPort 9000
+Execute the quickstart script in bin folder which performs the following:
 
-pinot-admin.sh UploadSegment -controllerPort 9000 \
-  -segmentDir ./data/pinotSegments
+## Converts the Baseball data in csv into Pinot data format.
+## Starts Pinot components, Zookeeper, Controller, Broker, Server.
+## Uploads the segment to Pinot
 
-pinot-admin.sh PostQuery -brokerUrl http://localhost:8099 \
-  -query "select count(*) from 'myTable'"
 ```
-- Stop all processes:
+cd bin
+./quickstart.sh
 ```
-pinot-admin.sh StopProcess -server -broker -controller -zooKeeper
+
+You should see the following output.
+
 ```
+
+```
+## Step 3: Pinot Data Explorer
+
+Pinot comes with a simple web interface to query data in Pinot.
+
+
+
 ## Documentation
 
 ### Pinot Documentation
