@@ -41,14 +41,14 @@ Query Executor will take an InstanceRequest and return InstanceResponse along wi
 
 ## Query processing phases
 
-![](image2015-5-19%201%3A47%3A44.png)
+![](image2015-5-19 1-47-44.png)
 
 *   Query Parsing: Pinot supports a slightly modified version of SQL which we refer to as PQL. PQL only supports a subset of SQL for example Pinot does not support Joins, nested sub queries etc. We use Antlr to parse the query into a parse tree. In this phase, all syntax validations are performed and default values are set for missing elements.
 *   Logical Plan Phase: This phase takes in query parse tree and outputs a Logical Plan Tree. This phase is single threaded and is simple and constructs the appropriate logical plan operator tree based on the query type (selection, aggregation, group by etc) and metadata provided by the data source.
 *   Physical Plan Phase: This phase further optimizes the plan based on individual segment. The optimization applied in this phase can be different across various segments.
 *   Executor Service: Once we have per segment physical operator tree, executor service takes up the responsibility of scheduling the query processing tasks on each and every segment.  
 
-![](image2015-5-19%201%3A59%3A51.png)
+![](image2015-5-19 1-59-51.png)
 
 # Query Plan
 

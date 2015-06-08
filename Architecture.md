@@ -1,6 +1,6 @@
 ### High Level Architecture
 
-![](image2014-11-12%2019%3A54%3A12.png)
+![](image2014-11-12 19-54-12.png)
 
 Goal of Pinot is to provide analytics on any given data set. The input data set may exists either in Hadoop or Kafka. At LinkedIn, most tracking data is published into Kafka and it eventually moves to Hadoop via ETL process. In order to provides fast analytics, Pinot organizes the data into columnar format and make use of various indexing technologies such as bitmap, inverted index etc. Data on Hadoop is converted into Index Segment via Map reduce jobs. Index segments are then pushed to Pinot cluster. Pinot servers load these index segments and serve user queries. The freshness of data depends on the frequency at which Map Reduce jobs are run on Hadoop. This typically takes few hours. Most applications are not sensitive to the freshness of the data and live with few hours to a days lag. However, some use cases such as Who Viewed My Profile(WVMP) require analytics in near real time. In order to support such use cases, Pinot has the ability to directly consume from Kafka and generate index segments on the fly.
 
@@ -8,13 +8,13 @@ Goal of Pinot is to provide analytics on any given data set. The input data set 
 
 #### Hadoop (Historical)
 
-![](image2014-11-12%2020%3A59%3A50.png)
+![](image2014-11-12 20-59-50.png)
 
 Input data on HDFS can be in any format such as AVRO, CSV, JSON etc. Pinot supports query within a single table schema. If the fields to be queried are distributed across multiple data sets, clients have to join the data sets into one prior to creating Pinot Index Segments. Pinot Index Segments will be created on the joined data set. After the indexes are generated on Hadoop, we push the data to online serving cluster. Pinot Server nodes load the indexes and are ready to serve queries. Index segments are automatically deleted after a pre-configured retention period.
 
 #### Realtime
 
-![](image2014-11-13%2011%3A22%3A57.png)
+![](image2014-11-13 11-22-57.png)
 
 Real time flow is slightly different from the Hadoop flow. Real time nodes directly listens to Kafka stream and generate the index segments in memory and flushes them to disk periodically. Queries go over the inflight data in memory as well the segments persisted to disk. The realtime nodes are configured with a much shorter retention period such as 3 days. The idea is that data from Kafka is pushed to Hadoop where the Index Segments are generated and pushed to Historical nodes before the retention period.
 
@@ -24,11 +24,11 @@ From a user point of view all queries are sent at Pinot Broker. User does not ha
 
 ### Pinot Components Architecture
 
-![](image2014-11-13%2011%3A21%3A7.png)
+![](image2014-11-13 11-21-7.png)
 
 #### Historical Node
 
-![](image2015-5-12%207%3A24%3A58.png)
+![](image2015-5-12 7-24-58.png)
 
 ##### Data Preparation
 
@@ -58,7 +58,7 @@ The untarred segments consists of metadata along with forward index and inverted
 
 #### Real time Node
 
-![](image2015-5-13%2015%3A2%3A9.png)
+![](image2015-5-13 15-2-9.png)
 
 ##### Kafka consumption
 
@@ -89,7 +89,7 @@ Helix divides nodes into 3 logical components based on their responsibilities:
 *   **Pinot Server**: This is modeled as a _**Helix Participant**_. Pinot Server host the segments (Helix Partition) belonging to one or more Pinot Table (Helix Resource).
 *   **Pinot Broker**: This is modeled as a **Helix Spectator** that observes the cluster for changes in the state of segments and Pinot Server. In order support Multi tenancy in Pinot Brokers, Pinot Brokers are also modeled as Helix Participants.
 
-##### ![](image2015-5-17%2013%3A32%3A28.png)
+##### ![](image2015-5-17 13-32-28.png)
 
 <span style="line-height: 1.4285715;">**Zookeeper**: Zookeeper is used to store the state of the cluster. Its also used to store configuration needed for Helix and Pinot. Only dynamic configuration that is specific to a use case such as table schema, number of segments and other metadata is stored in Zookeeper. Zookeeper is also used by Helix Controller to communicate with the PARTICIPANT and SPECTATORS. Zookeeper is strongly consistent and fault tolerant. We typically run 3 or5 Zookeeper in production. Only one Zookeeper ensemble is shared across all Pinot Clusters.</span>
 
@@ -113,7 +113,7 @@ The responsibility of Broker is to route a given query to appropriate Pinot Serv
 
 ### Pinot Index Segment
 
-![](image2015-5-17%2017%3A59%3A10.png)
+![](image2015-5-17 17-59-10.png)
 
 Pinot Index Segment is the columnar representation of the raw data. The raw data is generally represented in a row oriented format which can be AVRO, JSON, CSV etc. Converting row oriented format into columnar can reduce storage space and allow fast scan for specific columns. Row oriented format is efficient when query is either updating or reading a specific row in the data. This is typically the case with OLTP use cases where relational databases such as Oracle, MySQL etc is used. Columnar databases on the other hand is efficient and faster when query needs to go over many rows to produce the result, which is typical in Analytics use cases. The difference is speed is magnified when number of rows goes into thousands and millions.
 
@@ -403,7 +403,7 @@ Currently we generate one dictionary per segment, in future we will explore the 
 
 Its well known that sorting the columnar data on any column will dramatically speed up query execution. Most use cases chose one of the columns as their leading key. During index creation, Pinot sorts the data in every segment based on this leading key. Sorting the data allows us to significantly reduce the number size of the column. Lets say that there are 100 million rows in the segment and number of unique leading keys is only 1 million. Instead of storing 100 million values, we can simply store the start and end doc id for every unique leading key.
 
-![](image2015-5-19%200%3A29%3A34.png)
+![](image2015-5-19 0-29-34.png)
 
 <div>**Single Value unsorted Forward Index (.sv.unsorted.fwd)**</div>
 
@@ -420,11 +420,11 @@ In the current version of Pinot, we only apply dictionary encoding that allows u
 
 In some cases the columns are multi valued such as skill sets of a member. While dictionary encoding can be applied to multi value columns, forward index is as straight forward as in single value use case since the number of values per column can be arbitrary. The challenge here is to retrieve the values corresponding to a given document id without scanning the entire data. In order to achieve that, we create an a<span style="line-height: 1.4285715;">dditional Header section that stores the start, end offset for each document followed by a data section where the encoded values are stored in a linear fashion. This is described in the picture below. The header section needs additional storage space. If the over head becomes significant, we resort to skip list based implementation which is similar to the previous idea but instead of maintaining start and end offset for every doc id, we maintain the start, end offset for every N documents (chunk). Retrieving a value requires us to first locate the chunk and then perform a linear scan within the chunk to locate the values. An additional bitmap is maintained to mark the start offset and end offset for doc id.</span>
 
-<span style="line-height: 1.4285715;">![](image2015-5-19%200%3A58%3A54.png)
+<span style="line-height: 1.4285715;">![](image2015-5-19 0-58-54.png)
 
 ### Query Processing
 
-![](image2015-5-19%201%3A28%3A35.png)
+![](image2015-5-19 1-28-35.png)
 
 Query Execution Phases
 
