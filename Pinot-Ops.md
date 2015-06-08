@@ -4,7 +4,7 @@ This is the setup for first deploy Pinot 2.0.
 
 TODO: Write properties files for pinot 2
 
-1.  Ensure that zookeeper has the appropriate paths for deployment (ie. if your zookeeper URL is something like zk-ela4-pinot.prod.linkedin.com:12913/pinot-cluster, that you create pinot-cluster). Check pinot-controller/config/app/pinot-controller-war/PROD-ELA4/fabric.src to know the zookeeper URL.
+1.  Ensure that zookeeper has the appropriate paths for deployment (ie. if your zookeeper URL is of the format <host>:<port>/pinot-cluster, that you create pinot-cluster). Check pinot-controller/config/app/pinot-controller-war/PROD-ELA4/fabric.src to know the zookeeper URL.
 
 TODO: Remove reference to cfg2 stuff
 
@@ -36,7 +36,7 @@ curl -i -X POST -H 'Content-Type: application/json' -d
     "tenantType" : "broker",
     "numberOfInstances : "5",
     "tenantName" : "brokerOne"     
-}' http://lva1-pinot-controller-vip-1.corp.linkedin.com:11984/tenants
+}' http://localhost:9000/tenants
 ```
 
 Below is a sample curl command to create a server tenant.
@@ -49,7 +49,7 @@ curl -i -X POST -H 'Content-Type: application/json' -d
     "tenantName" : "serverOne",
     "offlineInstances" : "3",
     "realtimeInstances" : "2"
-}' http://lva1-pinot-controller-vip-1.corp.linkedin.com:11984/tenants
+}' http://localhost:9000/tenants
 ```
 
 *   Add the schema for the new table
@@ -57,7 +57,7 @@ curl -i -X POST -H 'Content-Type: application/json' -d
 Sample request for adding a new schema
 
 ```bash
-curl -F xlntBetaEventSchema=@xlntBetaEventSchema.schema http://lva1-pinot-controller-vip-1.corp.linkedin.com:11984/schema
+curl -F <schemaName>=@<SCHEMA_PATH> http://localhost:9000/schema
 ```
 
 Here is a sample schema file
@@ -118,14 +118,14 @@ Below is a sample command to create
 ```bash
 curl -i -X POST -H 'Content-Type: application/json' -d
 '{
-    "tableName":"xlntBeta",
+    "tableName":"cars",
     "tableConfig" : {
         "retention.TimeUnit":"DAYS",
         "retention.TimeValue":"700",
         "segment.pushFrequency":"daily",
         "segment.pushType":"APPEND",
         "replication" : "3",
-        "schemaName" : "tableSchema"
+        "schemaName" : "carsSchema"
     },
     "tableIndexConfig" : {
         "invertedIndexColumns" : "column1,column2",
@@ -138,9 +138,8 @@ curl -i -X POST -H 'Content-Type: application/json' -d
     },
     "tableType":"OFFLINE",
     "metadata": {
-        "d2.name":"xlntBetaPinot"
     }
-}' http://lva1-pinot-controller-vip-1.corp.linkedin.com:11984/tables
+}' http://localhost:9000/tables
 ```
 
 
@@ -151,7 +150,8 @@ All the update requests are PUT requests:
 #### Add a table to data resource
 
 ```bash
-curl -i -X PUT -H 'Content-Type: application/json' -d '{"requestType":"addTableToResource","resourceName":"xlntBeta","tableName":"default", "resourceType":"OFFLINE", "metadata":{}}' http://lva1-pinot-controller-vip-1.corp.linkedin.com:11984/dataresources
+
+curl -i -X PUT -H 'Content-Type: application/json' -d '{"requestType":"addTableToResource","tableName":"default", "resourceType":"OFFLINE", "metadata":{}}' http://lva1-pinot-controller-vip-1.corp.linkedin.com:11984/dataresources
 ```
 
 #### Remove a table to data resource
@@ -165,7 +165,7 @@ curl -i -X PUT -H 'Content-Type: application/json' -d '{"requestType":"removeTab
 This request is used to resize hardware resources for a given data resource.
 
 ```bash
-curl -i -X PUT -H 'Content-Type: application/json' -d '{"requestType":"updateDataResource","resourceName":"xlntBeta","numberOfDataInstances":6,"numberOfCopies":3,"metadata":{}}' http://lva1-pinot-controller-vip-1.corp.linkedin.com:11984/dataresources
+curl -i -X PUT -H 'Content-Type: application/json' -d '{"requestType":"updateDataResource","resourceName":"xlntBeta","numberOfDataInstances":6,"numberOfCopies":3,"metadata":{}}' localhost:9000/tables
 ```
 
 #### Update data resource config
