@@ -14,44 +14,95 @@ the flight got diverted to.
 
 ## Data modeling
 
-First off, we'll define our table schema. Table schemas in Pinot are defined using JSON; for each column, its name, data type and column type (metric, dimension or time column) is specified.
+First off, we'll define our table schema. Table schemas in Pinot are defined
+using JSON; for each column, its name, data type and column type (metric,
+dimension or time column) is specified.
 
-Pinot supports numerical (int, long, float, double) and text columns (string), as well as multivalued columns. Multivalued columns contain multiple values such as skills or tags; in our example, it contains a list of airports if the flight got diverted.
+Pinot supports numerical (int, long, float, double) and text columns (string),
+as well as multivalued columns. Multivalued columns contain multiple values such
+as skills or tags; in our example, it contains a list of airports if the flight
+got diverted.
 
-Metric columns are usually aggregated (for example, clicks, ad views or sales amounts), whereas dimension columns are the columns used to filter or group results (for example, country, browser or product type). There can optionally be a single time column, which is necessary for data expiration and for realtime data consumption.
+Metric columns are usually aggregated (for example, clicks, ad views or sales
+amounts), whereas dimension columns are the columns used to filter or group
+results (for example, country, browser or product type). There can optionally be
+a single time column, which is necessary for data expiration and for realtime
+data consumption.
 
 - Define table schema (TODO insert JSON schema here)
+```json
+{
+  "TODO": "JSON"
+}
+```
 
 ## Cluster setup
 
-To start our cluster, we need a running instance of ZooKeeper. For the purposes of this tutorial, we'll use a standalone instance of ZooKeeper, but for actual production purposes, we'd use a multi-server set up (see the [ZooKeeper Administrator's Guide](http://zookeeper.apache.org/doc/current/zookeeperAdmin.html) for more information). Internally, Pinot uses Apache Helix for managing the cluster and ensuring that the cluster is tolerant to node failures.
+To start our cluster, we need a running instance of ZooKeeper. For the purposes
+of this tutorial, we'll use a standalone instance of ZooKeeper, but for actual
+production purposes, we'd use a multi-server set up (see the
+[ZooKeeper Administrator's Guide](http://zookeeper.apache.org/doc/current/zookeeperAdmin.html)
+for more information). Internally, Pinot uses Apache Helix for managing the
+cluster and ensuring that the cluster is tolerant to node failures.
 
-In a Pinot cluster, there are three types of nodes:
+To start a standalone instance of ZooKeeper, the following command can be issued:
+
+```bash
+pinot-admin.sh StartZookeeper
+```
+
+Once we have a running instance of ZooKeeper, we need to start the Pinot
+cluster. In a Pinot cluster, there are three types of nodes:
+
 - Controller: Monitors the cluster to ensure that there are enough nodes serving a given table and coordinates operations between nodes
 - Broker: Receives queries, manages scatter-gather of query results and returns query results to clients
 - Server: Holds the data that is queried and answers queries from the brokers
 
-First, we'll start a controller. The controller nodes initialize the Helix state in ZooKeeper if it does not already exists, so that the brokers and servers can communicate with the controller. For this reason, the controller needs to be started before the rest of the nodes.
+In this tutorial, we will only start a single instance of each type of node. In
+a production environment, there would be multiple controller, broker and server
+nodes started, for fault tolerance and to allow queries to be processed by
+multiple nodes.
+
+First, we'll start a controller. Controller nodes initialize the Helix state
+in ZooKeeper if it does not already exists, so that brokers and servers can
+communicate with the controller. For this reason, a controller needs to be
+started before the rest of the nodes. This command will start the controller:
 
 ```bash
-TODO start controller
+pinot-admin.sh StartController -controllerPort 9000 \
+    -zkAddress "localhost:2181" -dataDir "/tmp/PinotController"
 ```
 
-- Talk about controller configuration: ports, host, cluster name (then point to controller config page for more details)
+Once started, this controller will create the initial Helix state in ZooKeeper
+then wait for other nodes to join. By default, the controller will create a
+cluster called "Pinot," which can be overridden through the command line.
 
+With the controller started, we need to start at least one broker and one
+server:
 
 ```bash
-TODO start broker
-TODO start server
+pinot-admin.sh StartBroker -brokerPort 8099 \
+    -zkAddress "localhost:2181"
+
+pinot-admin.sh StartServer -serverPort 8098 \
+    -dataDir /tmp/data -segmentDir /tmp/segment \
+    -zkAddress "localhost:2181"
 ```
-- Start broker and server (mention that more than one of each can be started, but they need to have a unique name)
-- Basic broker and server config
+
+Additional servers and brokers can be started, as long as they do not share the
+same ports. Adding more brokers will mean that clients can connect to different
+brokers for fault tolerance, while adding more servers will increase query
+parallelism.
 
 ## Workflow set up
 
-Pinot can ingest data through
+Pinot can ingest data that comes from a real time data source like Kafka or a
+batch processing system like Hadoop.
 
 ![Pinot hybrid workflow](Pinot - Hybrid flow.png)
+
+First, we'll 
+
 - Explain shortly what is the difference between offline and hybrid, with a diagram (modify the hybrid diagram)
 - Mention how queries work in hybrid mode (why do we need a time column?)
 
