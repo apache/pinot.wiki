@@ -24,7 +24,7 @@ Pinot is well suited for analytical use cases on immutable append-only data that
 
 Pinot works very well for querying time series data with lots of Dimensions and Metrics. Example - Query (profile views, ad campaign performance, etc.) in an analytical fashion (who viewed this profile in the last weeks, how many ads were clicked per campaign). 
 
-## Key Terminology
+## Terminology
 
 Before we get to quick start, lets go over the terminology. 
 - Table: A table is a logical abstraction to refer to a collection of related data. It consists of columns and rows (Document). Table Schema defines column names and their metadata.
