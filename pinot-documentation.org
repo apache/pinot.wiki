@@ -29,6 +29,14 @@ CLOSED: [2015-06-03 Wed 13:31]
 - Quick start (download, start cluster, upload data, send queries)
 - License
 *** End-user documentation
+**** TODO How to use Pinot (walkthrough for creating a dataset)
+***** Data
+****** Define schema
+****** Create cluster
+****** Start cluster
+***** Workflow set up
+****** Offline
+****** Online
 **** Pinot concepts
 - Tenant, table, etc.
 **** Data structure
