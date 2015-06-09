@@ -12,8 +12,6 @@ date, which carrier, origin and destination airport, a flag whether the flight
 has been delayed, cancelled or diverted and if diverted, the list of airports
 the flight got diverted to.
 
-- TODO Add dataset
-
 ## Data modeling
 
 First off, we'll define our table schema. Table schemas in Pinot are defined
@@ -193,28 +191,46 @@ First, we'll create our offline table using the schema by uploading our schema
 onto the controller:
 
 ```bash
-TODO pinot-admin.sh AddSchema
+pinot-admin.sh AddSchema -schemaFile flights-schema.json
 ```
 
-Once our schema is uploaded, we need to create a table definition:
-
-- TODO Configure tables (mention expiration of data, replication, assignment strategy, etc.)
+Once our schema is uploaded, we need to create a table definition. The table definition contains all configuration for the table, such as which schema to use, for how long to keep data, how many replicas we want and how to assign segments to servers.
 
 ```json
-TODO
+{
+    "tableName":"flights",
+    "segmentsConfig" : {
+        "retentionTimeUnit":"DAYS",
+        "retentionTimeValue":"700000",
+        "segmentPushFrequency":"daily",
+        "segmentPushType":"APPEND",
+        "replication" : "3",
+        "schemaName" : "flights",
+        "timeColumnName" : "daysSinceEpoch",
+        "timeType" : "DAYS",
+        "segmentAssignmentStrategy" : "BalanceNumSegmentAssignmentStrategy"
+    },
+    "tableIndexConfig" : {
+        "invertedIndexColumns" : ["Carrier"],
+        "loadMode"  : "HEAP",
+        "lazyLoad"  : "false"
+    },
+    "tableType":"OFFLINE"
+}
 ```
 
 After that, can create our table:
 
 ```bash
-pinot-admin.sh AddTable -filePath flights-schema.json \
+pinot-admin.sh AddTable -filePath flights-definition.json \
     -controllerPort 9000
 ```
 
 Once that is done, we can query our table, which should be empty:
 
 ```bash
-TODO select count(*) from flights
+pinot-admin.sh PostQuery -brokerPort 8099 \
+    -query "select count(*) from flights"
 ```
 
 #### Setting up the Hadoop workflow
@@ -229,22 +245,37 @@ You can transform the source data into Avro-formatted data using your favorite
 tool (such as Pig, Hive or Spark), as long as all files are written into a
 single HDFS directory.
 
-Assuming that our data is in ```TODO```, we can convert our data into Pinot
-index segments by running:
+Assuming that our data is in ```/home/pinot/flights-avro```, we can convert our
+data into Pinot index segments by running:
 
 ```bash
-TODO
+hadoop jar pinot-hadoop.jar \
+    com.linkedin.pinot.hadoop.creators.GeneratePinotData
+    -Dpath.to.input=/home/pinot/flights-avro \
+    -Dpath.to.temp.dir=/home/pinot/flights-temp \
+    -Dpath.to.output=/home/pinot/flights-segments \
+    -Dresource.name=flights \
+    -Dresource.push.type=append \
+    -Dsegment.time.column.name=daysSinceEpoch \
+    -Dsegment.time.column.type=DAYS \
+    -Dsegment.sorted.column.list=daysSinceEpoch \
+    -Dsegment.projected.columns=daysSinceEpoch,Year,Month,Carrier,Origin,Dest,DirAirports,Delayed,Cancelled,Diverted
 ```
 
-This will load the data and index it, writing index segments to the ```TODO```
-directory. Because the index files are precomputed on Hadoop, they can be loaded
-by the servers directly, without the servers needing to compute indices.
+This will load the data and index it, writing index segments to the
+```/home/pinot/flights-segments``` directory. Because the index files are
+precomputed on Hadoop, they can be loaded by the servers directly, without the
+servers needing to compute indices.
 
 For our data to be available to be queried, we need to push it onto the
-controller:
+controller. Assuming it is running at ```pinot.example.com```:
 
 ```bash
-TODO
+hadoop jar pinot-hadoop.jar \
+    com.linkedin.pinot.hadoop.jobs.azkaban.PushTarSegmentsJob \
+    -Dpath.to.input=/home/pinot/flights-segments \
+    -Dpush.to.host=pinot.example.com \
+    -Dpush.to.port=9000
 ```
 
 The controller will then take care of receiving the index segments and
