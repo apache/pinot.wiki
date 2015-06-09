@@ -12,6 +12,8 @@ date, which carrier, origin and destination airport, a flag whether the flight
 has been delayed, cancelled or diverted and if diverted, the list of airports
 the flight got diverted to.
 
+- TODO Add dataset
+
 ## Data modeling
 
 First off, we'll define our table schema. Table schemas in Pinot are defined
@@ -182,6 +184,9 @@ the fly from a real time source.
 
 ### Offline workflow
 
+For our data to be visible in Pinot, we'll need to create a table and then set
+up a Hadoop workflow that indexes the data and pushes it onto the Pinot cluster.
+
 #### Uploading a schema and creating a table
 
 First, we'll create our offline table using the schema by uploading our schema
@@ -193,15 +198,23 @@ TODO pinot-admin.sh AddSchema
 
 Once our schema is uploaded, we need to create a table definition:
 
+- TODO Configure tables (mention expiration of data, replication, assignment strategy, etc.)
+
 ```json
 TODO
 ```
 
-After that, we shou
+After that, can create our table:
 
 ```bash
 pinot-admin.sh AddTable -filePath flights-schema.json \
     -controllerPort 9000
+```
+
+Once that is done, we can query our table, which should be empty:
+
+```bash
+TODO select count(*) from flights
 ```
 
 #### Setting up the Hadoop workflow
@@ -212,13 +225,37 @@ The offline workflow for Pinot is comprised of three parts:
 - Creating index segments out of the Avro-formatted data
 - Pushing the index segments to the Pinot cluster
 
-- TODO Configure tables (mention expiration of data, replication, assignment strategy, etc.)
-- TODO Explain that the data has to be on HDFS and must be transformed to Avro
-- TODO Explain that this has to run on a periodic basis
-- TODO Give a short explanation why we do this
-- TODO Use the MR job from the wiki
+You can transform the source data into Avro-formatted data using your favorite
+tool (such as Pig, Hive or Spark), as long as all files are written into a
+single HDFS directory.
 
-### Realtime flow
+Assuming that our data is in ```TODO```, we can convert our data into Pinot
+index segments by running:
+
+```bash
+TODO
+```
+
+This will load the data and index it, writing index segments to the ```TODO```
+directory. Because the index files are precomputed on Hadoop, they can be loaded
+by the servers directly, without the servers needing to compute indices.
+
+For our data to be available to be queried, we need to push it onto the
+controller:
+
+```bash
+TODO
+```
+
+The controller will then take care of receiving the index segments and
+distributing them between the servers and ensuring there are enough replicas for
+the data.
+
+Obviously, running this manually every hour or every day would be tedious. This
+can be automated using your favorite workflow scheduler, such as Azkaban or
+Oozie.
+
+### Realtime flow (optional)
 
 - TODO Configure tables (mention replication, assignment strategy, etc.)
 - TODO Explain that this comes after the offline flow works
