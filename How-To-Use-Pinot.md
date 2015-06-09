@@ -177,16 +177,34 @@ we'll simply use the data as is. Because the index segments are precomputed on
 Hadoop, this means that bulk loading of data is much faster than indexing it on
 the fly from a real time source.
 
-- Explain shortly what is the difference between offline and hybrid, with a diagram (modify the hybrid diagram)
-- Mention how queries work in hybrid mode (why do we need a time column?)
+- TODO Explain shortly what is the difference between offline and hybrid, with a diagram (modify the hybrid diagram)
+- TODO Mention how queries work in hybrid mode (why do we need a time column?)
 
 ### Offline workflow
 
-First, we'll create our offline table using the schema above:
+#### Uploading a schema and creating a table
+
+First, we'll create our offline table using the schema by uploading our schema
+onto the controller:
 
 ```bash
-
+TODO pinot-admin.sh AddSchema
 ```
+
+Once our schema is uploaded, we need to create a table definition:
+
+```json
+TODO
+```
+
+After that, we shou
+
+```bash
+pinot-admin.sh AddTable -filePath flights-schema.json \
+    -controllerPort 9000
+```
+
+#### Setting up the Hadoop workflow
 
 The offline workflow for Pinot is comprised of three parts:
 
@@ -194,20 +212,20 @@ The offline workflow for Pinot is comprised of three parts:
 - Creating index segments out of the Avro-formatted data
 - Pushing the index segments to the Pinot cluster
 
-- Configure tables (mention expiration of data, replication, assignment strategy, etc.)
-- Explain that the data has to be on HDFS and must be transformed to Avro
-- Explain that this has to run on a periodic basis
-- Give a short explanation why we do this
-- Use the MR job from the wiki
+- TODO Configure tables (mention expiration of data, replication, assignment strategy, etc.)
+- TODO Explain that the data has to be on HDFS and must be transformed to Avro
+- TODO Explain that this has to run on a periodic basis
+- TODO Give a short explanation why we do this
+- TODO Use the MR job from the wiki
 
 ### Realtime flow
 
-- Configure tables (mention replication, assignment strategy, etc.)
-- Explain that this comes after the offline flow works
-- Configure kafka consumption
+- TODO Configure tables (mention replication, assignment strategy, etc.)
+- TODO Explain that this comes after the offline flow works
+- TODO Configure kafka consumption
 
 ## Run queries
 
-- Client API
-- CURL REST API
-- Data explorer
+- TODO Client API
+- TODO CURL REST API
+- TODO Data explorer
