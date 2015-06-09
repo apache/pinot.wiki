@@ -29,10 +29,76 @@ results (for example, country, browser or product type). There can optionally be
 a single time column, which is necessary for data expiration and for realtime
 data consumption.
 
-- Define table schema (TODO insert JSON schema here)
+For our table, the schema would be:
+
 ```json
 {
-  "TODO": "JSON"
+  "dimensionFieldSpecs" : [
+    {
+      "name": "Year",
+      "dataType" : "INT",
+      "delimiter" : null,
+      "singleValueField" : true,
+    },
+    {
+      "name": "Month",
+      "dataType" : "INT",
+      "delimiter" : null,
+      "singleValueField" : true,
+    },
+    {
+      "name": "Carrier",
+      "dataType" : "STRING",
+      "delimiter" : null,
+      "singleValueField" : true,
+    },
+    {
+      "name": "Origin",
+      "dataType" : "STRING",
+      "delimiter" : null,
+      "singleValueField" : true,
+    },
+    {
+      "name": "Dest",
+      "dataType" : "STRING",
+      "delimiter" : null,
+      "singleValueField" : true,
+    },
+    {
+      "name": "DivAirports",
+      "dataType" : "STRING",
+      "delimiter" : null,
+      "singleValueField" : false,
+    }
+  ],
+  "timeFieldSpec" : {
+    "incomingGranularitySpec" : {
+      "timeType" : "DAYS",
+      "dataType" : "LONG",
+      "name" : "DaysSinceEpoch"
+    }
+  },
+  "metricFieldSpecs" : [
+    {
+      "name" : "Delayed",
+      "dataType" : "INT",
+      "delimiter" : null,
+      "singleValueField" : true
+    },
+    {
+      "name" : "Cancelled",
+      "dataType" : "INT",
+      "delimiter" : null,
+      "singleValueField" : true
+    },
+    {
+      "name" : "Diverted",
+      "dataType" : "INT",
+      "delimiter" : null,
+      "singleValueField" : true
+    }
+   ],
+  "schemaName" : "flights",
 }
 ```
 
@@ -96,6 +162,8 @@ same ports. Adding more brokers will mean that clients can connect to different
 brokers for fault tolerance, while adding more servers will increase query
 parallelism.
 
+TODO Add the admin console stuff
+
 ## Workflow set up
 
 Pinot can ingest data that comes from a real time data source like Kafka or a
@@ -105,12 +173,26 @@ batch processing system like Hadoop.
 
 First, we'll set up a workflow that uses Hadoop. This allows us to pre-aggregate
 the data, join it with other data sources, tidy it up and so on; in this case,
-we'll simply .
+we'll simply use the data as is. Because the index segments are precomputed on
+Hadoop, this means that bulk loading of data is much faster than indexing it on
+the fly from a real time source.
 
 - Explain shortly what is the difference between offline and hybrid, with a diagram (modify the hybrid diagram)
 - Mention how queries work in hybrid mode (why do we need a time column?)
 
 ### Offline workflow
+
+First, we'll create our offline table using the schema above:
+
+```bash
+
+```
+
+The offline workflow for Pinot is comprised of three parts:
+
+- Transform the source data into the desired Avro-formatted data to be ingested by Pinot
+- Creating index segments out of the Avro-formatted data
+- Pushing the index segments to the Pinot cluster
 
 - Configure tables (mention expiration of data, replication, assignment strategy, etc.)
 - Explain that the data has to be on HDFS and must be transformed to Avro
