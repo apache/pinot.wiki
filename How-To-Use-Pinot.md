@@ -6,6 +6,8 @@ This document gives step-by-step instructions to get started using Pinot by:
 - configuring a Pinot cluster
 - setting up a data ingestion pipeline
 
+<script src="https://gist.github.com/offby1/d7a981ae8a9e2edff837.js"></script>
+
 We'll do this using a sample dataset that contains all flights between San
 Francisco and Los Angeles since 1987. Each flight contains information about its
 date, which carrier, origin and destination airport, a flag whether the flight
