@@ -162,8 +162,6 @@ same ports. Adding more brokers will mean that clients can connect to different
 brokers for fault tolerance, while adding more servers will increase query
 parallelism.
 
-TODO Add the admin console stuff
-
 ## Workflow set up
 
 Pinot can ingest data that comes from a real time data source like Kafka or a
@@ -176,9 +174,6 @@ the data, join it with other data sources, tidy it up and so on; in this case,
 we'll simply use the data as is. Because the index segments are precomputed on
 Hadoop, this means that bulk loading of data is much faster than indexing it on
 the fly from a real time source.
-
-- TODO Explain shortly what is the difference between offline and hybrid, with a diagram (modify the hybrid diagram)
-- TODO Mention how queries work in hybrid mode (why do we need a time column?)
 
 ### Offline workflow
 
