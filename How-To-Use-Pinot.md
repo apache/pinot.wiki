@@ -38,43 +38,43 @@ For our table, the schema would be:
       "name": "Year",
       "dataType" : "INT",
       "delimiter" : null,
-      "singleValueField" : true,
+      "singleValueField" : true
     },
     {
       "name": "Month",
       "dataType" : "INT",
       "delimiter" : null,
-      "singleValueField" : true,
+      "singleValueField" : true
     },
     {
       "name": "Carrier",
       "dataType" : "STRING",
       "delimiter" : null,
-      "singleValueField" : true,
+      "singleValueField" : true
     },
     {
       "name": "Origin",
       "dataType" : "STRING",
       "delimiter" : null,
-      "singleValueField" : true,
+      "singleValueField" : true
     },
     {
       "name": "Dest",
       "dataType" : "STRING",
       "delimiter" : null,
-      "singleValueField" : true,
+      "singleValueField" : true
     },
     {
       "name": "DivAirports",
       "dataType" : "STRING",
       "delimiter" : null,
-      "singleValueField" : false,
+      "singleValueField" : false
     }
   ],
   "timeFieldSpec" : {
     "incomingGranularitySpec" : {
       "timeType" : "DAYS",
-      "dataType" : "LONG",
+      "dataType" : "INT",
       "name" : "DaysSinceEpoch"
     }
   },
@@ -98,7 +98,7 @@ For our table, the schema would be:
       "singleValueField" : true
     }
    ],
-  "schemaName" : "flights",
+  "schemaName" : "flights"
 }
 ```
 
@@ -114,7 +114,7 @@ Pinot cluster and ensuring that the cluster is tolerant to node failures.
 To start a standalone instance of ZooKeeper, the following command can be issued:
 
 ```bash
-pinot-admin.sh StartZookeeper
+bin/pinot-admin.sh StartZookeeper &
 ```
 
 Once we have a running instance of ZooKeeper, we need to start the Pinot
@@ -137,8 +137,8 @@ communicate with the controller. For this reason, a controller needs to be
 started before the rest of the nodes. This command will start the controller:
 
 ```bash
-pinot-admin.sh StartController -controllerPort 9000 \
-    -zkAddress "localhost:2181" -dataDir "/tmp/PinotController"
+bin/pinot-admin.sh StartController -controllerPort 9000 \
+    -zkAddress "localhost:2181" -dataDir "/tmp/PinotController" &
 ```
 
 Once started, this controller will create the initial Helix state in ZooKeeper
@@ -149,12 +149,12 @@ With the controller started, we need to start at least one broker and one
 server:
 
 ```bash
-pinot-admin.sh StartBroker -brokerPort 8099 \
-    -zkAddress "localhost:2181"
+bin/pinot-admin.sh StartBroker -brokerPort 8099 \
+    -zkAddress "localhost:2181" &
 
-pinot-admin.sh StartServer -serverPort 8098 \
+bin/pinot-admin.sh StartServer -serverPort 8098 \
     -dataDir /tmp/data -segmentDir /tmp/segment \
-    -zkAddress "localhost:2181"
+    -zkAddress "localhost:2181" &
 ```
 
 Additional servers and brokers can be started, as long as they do not share the
@@ -186,7 +186,8 @@ First, we'll create our offline table using the schema by uploading our schema
 onto the controller:
 
 ```bash
-pinot-admin.sh AddSchema -schemaFile flights-schema.json
+bin/pinot-admin.sh AddSchema -schemaFile flights-schema.json \
+    -controllerHost localhost -controllerPort 9000
 ```
 
 Once our schema is uploaded, we need to create a table definition. The table definition contains all configuration for the table, such as which schema to use, for how long to keep data, how many replicas we want and how to assign segments to servers.
@@ -205,28 +206,35 @@ Once our schema is uploaded, we need to create a table definition. The table def
         "timeType" : "DAYS",
         "segmentAssignmentStrategy" : "BalanceNumSegmentAssignmentStrategy"
     },
+	"tenants" : {
+        "broker":"brokerOne",
+        "server":"serverOne"
+    },
     "tableIndexConfig" : {
         "invertedIndexColumns" : ["Carrier"],
         "loadMode"  : "HEAP",
         "lazyLoad"  : "false"
     },
-    "tableType":"OFFLINE"
+    "tableType":"OFFLINE",
+	"metadata": {}
 }
 ```
 
 After that, can create our table:
 
 ```bash
-pinot-admin.sh AddTable -filePath flights-definition.json \
+bin/pinot-admin.sh AddTable -filePath flights-definition.json \
     -controllerPort 9000
 ```
 
 Once that is done, we can query our table, which should be empty:
 
 ```bash
-pinot-admin.sh PostQuery -brokerPort 8099 \
+bin/pinot-admin.sh PostQuery -brokerPort 8099 \
     -query "select count(*) from flights"
 ```
+
+This should return an empty result set:
 
 #### Setting up the Hadoop workflow
 
@@ -240,21 +248,26 @@ You can transform the source data into Avro-formatted data using your favorite
 tool (such as Pig, Hive or Spark), as long as all Avro files are written into a
 single HDFS directory.
 
-Assuming that our data is in ```/home/pinot/flights-avro```, we can convert our
-data into Pinot index segments by running:
+Assuming that our data is in ```/user/pinot/flights-avro``` and our controller
+is running at ```pinot.example.com```, we can configure out Hadoop workflow
+given this job properties file:
+
+```properties
+# Segment creation job config:
+path.to.input=/user/pinot/flights-avro
+path.to.output=/user/pinot/flights-segments
+path.to.schema=flights-schema.json
+segment.table.name=flights
+
+# Segment tar push job config:
+push.to.hosts=pinot.example.com
+push.to.port=9000
+```
+
+Then, we need to run :
 
 ```bash
-hadoop jar pinot-hadoop.jar \
-    com.linkedin.pinot.hadoop.creators.GeneratePinotData
-    -Dpath.to.input=/home/pinot/flights-avro \
-    -Dpath.to.temp.dir=/home/pinot/flights-temp \
-    -Dpath.to.output=/home/pinot/flights-segments \
-    -Dresource.name=flights \
-    -Dresource.push.type=append \
-    -Dsegment.time.column.name=daysSinceEpoch \
-    -Dsegment.time.column.type=DAYS \
-    -Dsegment.sorted.column.list=daysSinceEpoch \
-    -Dsegment.projected.columns=daysSinceEpoch,Year,Month,Carrier,Origin,Dest,DirAirports,Delayed,Cancelled,Diverted
+hadoop jar pinot-hadoop-0.016.jar SegmentCreation job.properties 
 ```
 
 This will load the data and index it, writing index segments to the
@@ -263,18 +276,27 @@ precomputed on Hadoop, they can be loaded by the servers directly, without the
 servers needing to compute indices.
 
 For our data to be available to be queried, we need to push it onto the
-controller. Assuming it is running at ```pinot.example.com```:
+controller:
 
 ```bash
-hadoop jar pinot-hadoop.jar \
-    com.linkedin.pinot.hadoop.jobs.azkaban.PushTarSegmentsJob \
-    -Dpath.to.input=/home/pinot/flights-segments \
-    -Dpush.to.host=pinot.example.com \
-    -Dpush.to.port=9000
+hadoop jar pinot-hadoop-0.016.jar SegmentTarPush job.properties 
 ```
 
 The controller will then take care of receiving the index segments, distributing
 them between the servers while ensuring there are enough replicas for the data.
+We can check that our data has been loaded by counting all records in the
+flights table:
+
+```bash
+bin/pinot-admin.sh PostQuery -brokerPort 8099 \
+    -query "select count(*) from flights"
+```
+
+We should see that our data has been loaded:
+
+```
+PostQueryCommand - Result: {"traceInfo":{},"numDocsScanned":848747,"aggregationResults":[{"function":"count_star","value":"848747"}],"timeUsedMs":3,"segmentStatistics":[],"exceptions":[],"totalDocs":848747}
+```
 
 Obviously, running this manually every hour or every day would be tedious. This
 can be automated using your favorite workflow scheduler, such as Azkaban or
