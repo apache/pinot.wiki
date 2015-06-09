@@ -4,7 +4,7 @@ This document gives step-by-step instructions to get started using Pinot by:
 
 - creating a table schema
 - configuring a Pinot cluster
-- setting up ingestion pipeline
+- setting up a data ingestion pipeline
 
 We'll do this using a sample dataset that contains all flights between San
 Francisco and Los Angeles since 1987. Each flight contains information about its
@@ -38,12 +38,12 @@ data consumption.
 
 ## Cluster setup
 
-To start our cluster, we need a running instance of ZooKeeper. For the purposes
+To start our cluster, we first need a running instance of ZooKeeper. For the purposes
 of this tutorial, we'll use a standalone instance of ZooKeeper, but for actual
 production purposes, we'd use a multi-server set up (see the
 [ZooKeeper Administrator's Guide](http://zookeeper.apache.org/doc/current/zookeeperAdmin.html)
 for more information). Internally, Pinot uses Apache Helix for managing the
-cluster and ensuring that the cluster is tolerant to node failures.
+Pinot cluster and ensuring that the cluster is tolerant to node failures.
 
 To start a standalone instance of ZooKeeper, the following command can be issued:
 
@@ -54,8 +54,10 @@ pinot-admin.sh StartZookeeper
 Once we have a running instance of ZooKeeper, we need to start the Pinot
 cluster. In a Pinot cluster, there are three types of nodes:
 
-- Controller: Monitors the cluster to ensure that there are enough nodes serving a given table and coordinates operations between nodes
-- Broker: Receives queries, manages scatter-gather of query results and returns query results to clients
+- Controller: Monitors the cluster to ensure that there are enough nodes serving
+  a given table and coordinates operations between nodes
+- Broker: Receives queries, manages scatter-gather of query results and returns
+  query results to clients
 - Server: Holds the data that is queried and answers queries from the brokers
 
 In this tutorial, we will only start a single instance of each type of node. In
@@ -101,7 +103,9 @@ batch processing system like Hadoop.
 
 ![Pinot hybrid workflow](Pinot - Hybrid flow.png)
 
-First, we'll 
+First, we'll set up a workflow that uses Hadoop. This allows us to pre-aggregate
+the data, join it with other data sources, tidy it up and so on; in this case,
+we'll simply .
 
 - Explain shortly what is the difference between offline and hybrid, with a diagram (modify the hybrid diagram)
 - Mention how queries work in hybrid mode (why do we need a time column?)
