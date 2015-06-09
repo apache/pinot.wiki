@@ -288,9 +288,60 @@ Oozie.
 
 ### Realtime flow (optional)
 
-- TODO Configure tables (mention replication, assignment strategy, etc.)
-- TODO Explain that this comes after the offline flow works
-- TODO Configure kafka consumption
+Sometime, depending on the use for Pinot, fresher data is
+required than what would be acheievable through pushing data
+from Hadoop. It is possible to configure Pinot to consume data
+from Kafka, reducing latency between events to the delay
+between the event being produced and it being consumed by
+Pinot, typically less than a second.
+
+Ingesting data in real time through Kafka does not necessarily
+replace the Hadoop data pipeline, but rather enhances it. If a
+table has both an offline and realtime variant with the same
+name, the query processing for this table switches to hybrid
+mode. In hybrid mode, Pinot keeps a high watermark of the time
+column for the offline data, and when it receives a query, it
+splits it into two queries internally; Pinot sends a query for
+the data prior to the watermark to the offline table and sends
+one to the realtime table for data after the watermark. This
+ensures that events consumed from Kafka are not duplicated
+from the ones coming from Hadoop and that the events coming
+from Hadoop steadily overwrite the ones coming from Kafka.
+
+To consume in realtime, we simply need to create a table that
+uses the same schema and points to the Kafka topic to consume
+from, using a table definition such as this one:
+
+```json
+{
+    "tableName":"flights",
+    "segmentsConfig" : {
+        "retentionTimeUnit":"DAYS",
+        "retentionTimeValue":"7",
+        "segmentPushFrequency":"daily",
+        "segmentPushType":"APPEND",
+        "replication" : "3",
+        "schemaName" : "flights",
+        "timeColumnName" : "daysSinceEpoch",
+        "timeType" : "DAYS",
+        "segmentAssignmentStrategy" : "BalanceNumSegmentAssignmentStrategy"
+    },
+    "tableIndexConfig" : {
+        "invertedIndexColumns" : ["Carrier"],
+        "loadMode"  : "HEAP",
+        "lazyLoad"  : "false"
+    },
+    "tableType":"REALTIME",
+	"metadata": {
+		"streamType": "kafka",
+		"stream.kafka.consumer.type": "highLevel",
+		"stream.kafka.topic.name": "flights-realtime",
+		"stream.kafka.decoder.class.name": "highLevel",
+		"stream.kafka.zk.broker.url": "highLevel",
+		"stream.kafka.hlc.zk.connect.string": "highLevel",
+	}
+}
+```
 
 ## Run queries
 
