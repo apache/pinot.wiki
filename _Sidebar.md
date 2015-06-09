@@ -1,15 +1,15 @@
-[Home](Home) :star:
+[Home](Home)
 
 #### Pinot Documentation
-- [Getting Started](Quick-Start-Guide) :star:
-- [Client API](Pinot-Client-API) :star:
-- [PQL](Pinot-Query-Language-Examples) :star:
-- [Hadoop](Offline-Index-Creation) :star:
-- [Converting Data](Creating-Pinot-Segments-from-CSV-JSON) :star:
+- [How to use Pinot](How-To-Use-Pinot)
+- [Client API](Pinot-Client-API)
+- [PQL](Pinot-Query-Language-Examples)
+- [Hadoop](Offline-Index-Creation)
+- [Converting Data](Creating-Pinot-Segments-from-CSV-JSON)
 - [Realtime](Pinot-Realtime-Workflow)
 
 #### Pinot Administration
-- [Pinot Ops](Pinot-Ops)
+- [Pinot Ops](Quick-Start-Guide)
 
 #### Contributor
 
