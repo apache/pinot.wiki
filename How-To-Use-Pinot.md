@@ -345,6 +345,11 @@ from, using a table definition such as this one:
 
 ## Run queries
 
-- TODO Client API
-- TODO CURL REST API
-- TODO Data explorer
+There are several ways to run queries against Pinot. If you
+are using Java, the Java Pinot Client API is the easiest to
+use. For other languages, there is a REST API and for testing purposes, it is possible to run queries using the command line or the data explorer.
+
+```bash
+pinot-admin.sh PostQuery -brokerPort 8099 \
+    -query "select count(*) from flights"
+```
