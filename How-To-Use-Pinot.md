@@ -237,7 +237,7 @@ The offline workflow for Pinot is comprised of three parts:
 - Pushing the index segments to the Pinot cluster
 
 You can transform the source data into Avro-formatted data using your favorite
-tool (such as Pig, Hive or Spark), as long as all files are written into a
+tool (such as Pig, Hive or Spark), as long as all Avro files are written into a
 single HDFS directory.
 
 Assuming that our data is in ```/home/pinot/flights-avro```, we can convert our
@@ -273,9 +273,8 @@ hadoop jar pinot-hadoop.jar \
     -Dpush.to.port=9000
 ```
 
-The controller will then take care of receiving the index segments and
-distributing them between the servers and ensuring there are enough replicas for
-the data.
+The controller will then take care of receiving the index segments, distributing
+them between the servers while ensuring there are enough replicas for the data.
 
 Obviously, running this manually every hour or every day would be tedious. This
 can be automated using your favorite workflow scheduler, such as Azkaban or
