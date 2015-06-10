@@ -19,71 +19,17 @@ Query plan maker will make the query plan based on the query and data segment.
 
 Based on the query type, we create three main query plans for aggregation query, aggregation group by query and selection query.
 
-<div class="table-wrap">
-
-<table class="confluenceTable">
-
-<tbody>
-
-<tr>
-
-<th class="confluenceTh">
-
 ### Aggregation Query
+Aggregation Plan Node will take a list of AggregationFunctionPlanNode.
+![](AggregationPlanMaker.jpg)
 
-</th>
-
-<th class="confluenceTh">
 
 ### Aggregation Group By Query
-
-</th>
-
-<th class="confluenceTh">
+AggregationGroupByPlan Node will take a list of AggregationFunctionGroupByPlanNode.
+![](AggregationGroupByPlanMaker.jpg)
 
 ### Selection Query
-
-</th>
-
-</tr>
-
-<tr>
-
-<td class="confluenceTd">![](AggregationPlanMaker.jpg)
-
-<td class="confluenceTd">![](AggregationGroupByPlanMaker.jpg)
-
-<td class="confluenceTd">![](SelectionPlanMaker.jpg)
-
-</tr>
-
-<tr>
-
-<td class="confluenceTd">
-
-<span>Aggregation Plan Node will take a list of AggregationFunctionPlanNode.</span>
-
-<div><span>  
-</span></div>
-
-</td>
-
-<td class="confluenceTd">
-
-<span>AggregationGroupByPlan Node will take a list of AggregationFunctionGroupByPlanNode.</span>
-
-<div><span>  
-</span></div>
-
-</td>
-
-</tr>
-
-</tbody>
-
-</table>
-
-</div>
+![](SelectionPlanMaker.jpg)
 
 # Low Level Details
 
