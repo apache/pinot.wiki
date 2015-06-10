@@ -1,6 +1,6 @@
 ## Introduction to Pinot
 
-Pinot is a distributed Online Analytics datastore, that allows one to slice and dice data sets with billions of rows with sub second latency. It is used at LinkedIn to deliver scalable real time analytics with low latency. It allows near real time ingestion of events through Kafka as well as batch processing through Hadoop and is designed to scale horizontally.
+Pinot is a distributed online analytics infrastructure. It provides a fast and efficient way to perform slicing and dicing on large scale multi dimensional time series data. It allows near real time ingestion of events through Kafka as well as batch processing through Hadoop and is designed to scale horizontally.
 
 ## What is it for (and not)?
 
@@ -20,7 +20,6 @@ Because of the design choices we made to achieve these goals, there are certain 
 
 - Pinot is not a replacement for database i.e it cannot be used as source of truth store, cannot mutate data 
 - Not a replacement for search engine i.e Full text search, relevance not supported 
-- User defined functions. We might support this in future.
 
 Pinot works very well for querying time series data with lots of Dimensions and Metrics. Example - Query (profile views, ad campaign performance, etc.) in an analytical fashion (who viewed this profile in the last weeks, how many ads were clicked per campaign). 
 
@@ -40,11 +39,11 @@ Pinot has the following Roles/Components:
   * Process queries forwarded by Pinot Broker and return the response to Pinot Broker.
 - Pinot Broker: Accepts queries from clients and routes them to multiple servers (based of routing strategy) and merges the response from various servers before sending it to the clients
 
-Pinot leverages Apache Helix for cluster management. 
+Pinot leverages [Apache Helix](http://helix.apache.org) for cluster management. 
 
-[Insert Architecture Image here]
+![](image2014-11-12 19-54-12.png)
 
-For more information on Pinot Design and Architecture can be found here [insert link]
+For more information on Pinot Design and Architecture can be found [here](/Architecture)
 
 
 ***
