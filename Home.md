@@ -19,7 +19,8 @@ Pinot is well suited for analytical use cases on immutable append-only data that
 Because of the design choices we made to achieve these goals, there are certain limitations present in Pinot:
 
 - Pinot is not a replacement for database i.e it cannot be used as source of truth store, cannot mutate data 
-- Not a replacement for search engine i.e Full text search, relevance not supported 
+- Not a replacement for search engine i.e Full text search, relevance not supported
+- Query cannot span across multiple tables. 
 
 Pinot works very well for querying time series data with lots of Dimensions and Metrics. Example - Query (profile views, ad campaign performance, etc.) in an analytical fashion (who viewed this profile in the last weeks, how many ads were clicked per campaign). 
 
@@ -29,15 +30,15 @@ Before we get to quick start, lets go over the terminology.
 - Table: A table is a logical abstraction to refer to a collection of related data. It consists of columns and rows (Document). Table Schema defines column names and their metadata.
 - Segment: A logical table is divided into multiple physical units referred to as segments.
 
-Pinot has the following Roles/Components:
+Pinot has following Roles/Components:
 
-- Pinot Controller: Manages the nodes in the cluster. Responsibilities :
+- Pinot Controller: Manages nodes in the cluster. Responsibilities :
   * Handles all Create, Update, Delete operations on Tables and Segments.
   * Computes assignment of Table and its segments to Pinot Servers.  
 - Pinot Server: Hosts one or more physical segments. Responsibilities: -
   * When assigned a pre created segment, download it and load it. If assigned a Kafka topic, start consuming from a sub set of partitions in Kafka.
-  * Process queries forwarded by Pinot Broker and return the response to Pinot Broker.
-- Pinot Broker: Accepts queries from clients and routes them to multiple servers (based of routing strategy) and merges the response from various servers before sending it to the clients
+  * Executes queries and returns the response to Pinot Broker.
+- Pinot Broker: Accepts queries from clients and routes them to multiple servers (based of routing strategy). All responses are merged and sent back to client.
 
 Pinot leverages [Apache Helix](http://helix.apache.org) for cluster management. 
 
@@ -65,11 +66,12 @@ tar -xzf pinot-0.016-pkg.tar.gz
 
 ### Run
 
-We will load BaseBall stats from 1878 to 2013 into Pinot and run queries against it. The baseball data contains 100000 records and 15 columns ([schema](https://github.com/linkedin/pinot/blob/master/pinot-tools/src/main/resources/sample_data/baseball.schema))
+We will load BaseBall stats from 1878 to 2013 into Pinot and run queries against it. There are 100000 records and 15 columns ([schema](https://github.com/linkedin/pinot/blob/master/pinot-tools/src/main/resources/sample_data/baseball.schema)) in this dataset.
+
 Execute the quick-start-offline.sh script in bin folder which performs the following:
-- Converts the Baseball data in CSV format into Pinot Index Segments.
+- Converts Baseball data in CSV format into Pinot Index Segments.
 - Starts Pinot components, Zookeeper, Controller, Broker, Server.
-- Uploads the segment to Pinot
+- Uploads segment to Pinot
 
 ```
 bin/quick-start-offline.sh
@@ -114,14 +116,19 @@ There are 3 ways to [interact](Pinot-Client-API) with Pinot - simple web interfa
 *** 
 ## Realtime quick start
 
-There are two ways to ingest data into Pinot - batch and realtime. Previous baseball stats demonstrated ingestion in batch. Typically these batch jobs are run on Hadoop periodically (e.g every hour/day/week/month). Data freshness depends on the granularity of these jobs. 
+There are two ways to ingest data into Pinot - batch and realtime. Previous baseball stats demonstrated ingestion in batch. Typically these batch jobs are run on Hadoop periodically (e.g every hour/day/week/month). Data freshness depends on job granularity. 
 
 Lets look at an example where we ingest data in realtime. We will subscribe to meetup.com rsvp feed and index the rsvp events in real time. 
-Execute the quick-start-realtime.sh script in bin folder which performs the following:
+Execute quick-start-realtime.sh script in bin folder which performs the following:
 - start a kafka broker 
 - setup a meetup event listener that subscribes to meetup.com stream and publishes it to local kafka broker
 - start zookeeper, pinot controller, pinot broker, pinot-server.
 - configure the realtime source 
+
+```
+bin/quick-start-realtime.sh
+```
+
 
 ```
 Starting Kafka
@@ -132,7 +139,7 @@ Realtime quick start setup complete
 Starting meetup data stream and publishing to kafka
 ```
 
-We can now open the Pinot Query Console at http://localhost:9000/query and run queries. Here are some of the sample queries
+We can now open Pinot Query Console at http://localhost:9000/query and run queries. Here are some sample queries
 
 ```sql
 /*Total number of documents in the table*/
