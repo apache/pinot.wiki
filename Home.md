@@ -50,7 +50,7 @@ For more information on Pinot Design and Architecture can be found [here](Archit
 
 ## Quick Start
 
-In this quick start, we will load BaseBall stats from 1878 to 2013 into Pinot and run queries against it. The baseball data contains 100000 records and 15 columns.
+In this quick start, we will load BaseBall stats from 1878 to 2013 into Pinot and run queries against it. The baseball data contains 100000 records and 15 columns ([schema file](https://github.com/linkedin/pinot/blob/master/pinot-tools/src/main/resources/sample_data/baseball.schema))
 
 ### 1: Install Pinot
 
@@ -59,6 +59,7 @@ In this quick start, we will load BaseBall stats from 1878 to 2013 into Pinot an
 git clone https://github.com/linkedin/pinot.git
 cd pinot
 mvn install package  -DskipTests
+cd pinot-distribution/target/pinot-0.016-pkg
 ```
 
 #### Option B Download tarball
@@ -70,23 +71,50 @@ tar -xzf pinot-*-pkg.tar.gz
 ### Step 2: Run quick start
 
 Execute the quickstart.sh script in bin folder which performs the following:
-- Converts the Baseball data in csv into Pinot data format.
+- Converts the Baseball data in CSV format into Pinot Index Segments.
 - Starts Pinot components, Zookeeper, Controller, Broker, Server.
 - Uploads the segment to Pinot
 
 ```
-cd bin
-./quickstart.sh
+bin/quick-start-offline.sh
 ```
 
 You should see the following output.
 
 ```
+Deployed Zookeeper
+Deployed controller, broker and server
+Added baseballStats schema
+Creating baseballStats table
+Built index segment for baseballStats
+Pushing segments to the controller
+```
+
+At this point we can post queries. Here are some of the sample queries. 
+Sample queries:
 
 ```
+Total number of documents in the table
+Query : select count(*) from baseballStats limit 0
+
+Top 5 run scorers of all time 
+Query : select sum('runs') from baseballStats group by playerName top 5 limit 0
+
+Top 5 run scorers of the year 2000
+Query : select sum('runs') from baseballStats where yearID=2000 group by playerName top 5 limit 0
+
+Top 10 run scorers after 2000
+Query : select sum('runs') from baseballStats where yearID>=2000 group by playerName limit 0
+
+Select playerName,runs,homeRuns for 10 records from the table and order them by yearID
+Query : select playerName,runs,homeRuns from baseballStats order by yearID limit 10
+
+```
+
+
 ### Step 3: Pinot Data Explorer
 
-Pinot comes with a simple web interface to query data in Pinot. Open your browser and go to http://localhost:9000/query
+Pinot comes with a simple web interface to query data in Pinot. Open your browser and go to http://localhost:9000/query and run any of the queries provided above. See [Pinot Query Syntax](Pinot-Query-Language-Examples) for more info
 
 *** 
 
