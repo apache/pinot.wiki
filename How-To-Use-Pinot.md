@@ -281,8 +281,7 @@ We can check that our data has been loaded by counting all records in the
 flights table:
 
 ```bash
-bin/pinot-admin.sh PostQuery -brokerPort 8099 \
-    -query "select count(*) from flights"
+bin/pinot-admin.sh PostQuery -query "select count(*) from flights"
 ```
 
 We should see that our data has been loaded:
@@ -359,6 +358,5 @@ are using Java, the Java Pinot Client API is the easiest to
 use. For other languages, there is a REST API and for testing purposes, it is possible to run queries using the command line or the data explorer.
 
 ```bash
-pinot-admin.sh PostQuery -brokerPort 8099 \
-    -query "select count(*) from flights"
+pinot-admin.sh PostQuery -query "select count(*) from flights"
 ```
