@@ -433,4 +433,4 @@ Query Execution Phases
 *   Physical Plan Phase: This phase further optimizes the plan based on individual segment. The optimization applied in this phase can be different across various segments.
 *   Executor Service: Once we have per segment physical operator tree, executor service takes up the responsibility of scheduling the query processing tasks on each and every segment.
 
-For additional details on Query processing see [Pinot Query Execution](/wiki/cf/display/PRT/Pinot+Query+Execution)
+For additional details on Query processing see [Pinot Query Execution](Query-Execution)
