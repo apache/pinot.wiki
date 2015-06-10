@@ -137,8 +137,7 @@ communicate with the controller. For this reason, a controller needs to be
 started before the rest of the nodes. This command will start the controller:
 
 ```bash
-bin/pinot-admin.sh StartController -controllerPort 9000 \
-    -zkAddress "localhost:2181" -dataDir "/tmp/PinotController" &
+bin/pinot-admin.sh StartController &
 ```
 
 Once started, this controller will create the initial Helix state in ZooKeeper
@@ -149,12 +148,9 @@ With the controller started, we need to start at least one broker and one
 server:
 
 ```bash
-bin/pinot-admin.sh StartBroker -brokerPort 8099 \
-    -zkAddress "localhost:2181" &
+bin/pinot-admin.sh StartBroker &
 
-bin/pinot-admin.sh StartServer -serverPort 8098 \
-    -dataDir /tmp/data -segmentDir /tmp/segment \
-    -zkAddress "localhost:2181" &
+bin/pinot-admin.sh StartServer &
 ```
 
 Additional servers and brokers can be started, as long as they do not share the
