@@ -294,7 +294,7 @@ Obviously, running this manually every hour or every day would be tedious. This
 can be automated using your favorite workflow scheduler, such as Azkaban or
 Oozie.
 
-### Realtime flow (optional)
+### Realtime flow
 
 Sometime, depending on the use for Pinot, fresher data is
 required than what would be acheievable through pushing data
@@ -328,7 +328,7 @@ from, using a table definition such as this one:
         "retentionTimeValue":"7",
         "segmentPushFrequency":"daily",
         "segmentPushType":"APPEND",
-        "replication" : "3",
+        "replication" : "1",
         "schemaName" : "flights",
         "timeColumnName" : "daysSinceEpoch",
         "timeType" : "DAYS",
@@ -337,18 +337,43 @@ from, using a table definition such as this one:
     "tableIndexConfig" : {
         "invertedIndexColumns" : ["Carrier"],
         "loadMode"  : "HEAP",
-        "lazyLoad"  : "false"
+        "lazyLoad"  : "false",
+                "streamConfigs": {
+                        "streamType": "kafka",
+                        "stream.kafka.consumer.type": "highLevel",
+                        "stream.kafka.topic.name": "flights-realtime",
+                        "stream.kafka.decoder.class.name": "com.linkedin.pinot.core.realtime.impl.kafka.KafkaJSONMessageDecoder",
+                        "stream.kafka.zk.broker.url": "localhost:2181",
+                        "stream.kafka.hlc.zk.connect.string": "localhost:2181"
+                }
     },
     "tableType":"REALTIME",
-	"metadata": {
-		"streamType": "kafka",
-		"stream.kafka.consumer.type": "highLevel",
-		"stream.kafka.topic.name": "flights-realtime",
-		"stream.kafka.decoder.class.name": "highLevel",
-		"stream.kafka.zk.broker.url": "highLevel",
-		"stream.kafka.hlc.zk.connect.string": "highLevel",
-	}
+        "tenants" : {
+                "broker":"brokerOne",
+                "server":"serverOne"
+        },
+    "metadata": {
+    }
 }
+```
+
+First, we'll start a local instance of Kafka and start streaming data into it:
+
+```bash
+bin/pinot-admin.sh StartKafka &
+bin/pinot-admin.sh StreamAvroIntoKafka -avroFile flights-2014.avro -kafkaTopic flights-realtime &
+```
+
+Then, we'll create a realtime table, which will start consuming from the Kafka topic.
+
+```bash
+bin/pinot-admin.sh AddTable -filePath flights-definition-realtime.json
+```
+
+We can then query the table and see the events stream in:
+
+```
+{"traceInfo":{},"numDocsScanned":17,"aggregationResults":[{"function":"count_star","value":"17"}],"timeUsedMs":27,"segmentStatistics":[],"exceptions":[],"totalDocs":17}
 ```
 
 ## Run queries
@@ -358,5 +383,17 @@ are using Java, the Java Pinot Client API is the easiest to
 use. For other languages, there is a REST API and for testing purposes, it is possible to run queries using the command line or the data explorer.
 
 ```bash
+curl -X POST -d '{"pql":"select count(*) from flights"}' http://localhost:8099/query
+```
+
+```bash
 pinot-admin.sh PostQuery -query "select count(*) from flights"
+```
+
+```java
+ResultSetGroup resultSetGroup = connection.execute("select count(*) from foo");
+
+ResultSet resultSet = resultSetGroup.getResultSet(0);
+System.out.println("Number of records: " + resultSet.getInt(0));
+resultSet.close();
 ```
