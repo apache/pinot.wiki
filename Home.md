@@ -42,7 +42,7 @@ Pinot has following Roles/Components:
 
 Pinot leverages [Apache Helix](http://helix.apache.org) for cluster management. 
 
-For more information on Pinot Design and Architecture can be found [here](Architecture)
+For more information on Pinot Design and Architecture can be found [here](https://github.com/linkedin/pinot/wiki/Architecture)
 
 ***
 
@@ -105,7 +105,7 @@ select playerName,runs,homeRuns from baseballStats order by yearID limit 10
 
 ### Step 3: Pinot Data Explorer
 
-There are 3 ways to [interact](Pinot-Client-API) with Pinot - simple web interface, REST api and java client. Open your browser and go to http://localhost:9000/query and run any of the queries provided above. See [Pinot Query Syntax](Pinot-Query-Language-Examples) for more info. 
+There are 3 ways to [interact](https://github.com/linkedin/pinot/wiki/Pinot-Client-API) with Pinot - simple web interface, REST api and java client. Open your browser and go to http://localhost:9000/query and run any of the queries provided above. See [Pinot Query Syntax](https://github.com/linkedin/pinot/wiki/Pinot-Query-Language-Examples) for more info. 
 
 *** 
 ## Realtime quick start
@@ -133,7 +133,7 @@ Realtime quick start setup complete
 Starting meetup data stream and publishing to kafka
 ```
 
-We can now open Pinot Query Console at http://localhost:9000/query and run queries. Here are some sample queries
+Open Pinot Query Console at http://localhost:9000/query and run queries. Here are some sample queries
 
 ```sql
 /*Total number of documents in the table*/
@@ -159,4 +159,3 @@ At LinkedIn, it powers more than 50+ applications such as  Who Viewed My Profile
 - [How to use Pinot](https://github.com/linkedin/pinot/wiki/How-To-Use-Pinot)
 - [Design and Architecture](https://github.com/linkedin/pinot/wiki/Architecture)
 - [Pinot Administration](https://github.com/linkedin/pinot/wiki/Pinot-Administration)
-
