@@ -182,8 +182,7 @@ First, we'll create our offline table using the schema by uploading our schema
 onto the controller:
 
 ```bash
-bin/pinot-admin.sh AddSchema -schemaFile flights-schema.json \
-    -controllerHost localhost -controllerPort 9000
+bin/pinot-admin.sh AddSchema -schemaFile flights-schema.json
 ```
 
 Once our schema is uploaded, we need to create a table definition. The table definition contains all configuration for the table, such as which schema to use, for how long to keep data, how many replicas we want and how to assign segments to servers.
@@ -219,15 +218,13 @@ Once our schema is uploaded, we need to create a table definition. The table def
 After that, can create our table:
 
 ```bash
-bin/pinot-admin.sh AddTable -filePath flights-definition.json \
-    -controllerPort 9000
+bin/pinot-admin.sh AddTable -filePath flights-definition.json
 ```
 
 Once that is done, we can query our table, which should be empty:
 
 ```bash
-bin/pinot-admin.sh PostQuery -brokerPort 8099 \
-    -query "select count(*) from flights"
+bin/pinot-admin.sh PostQuery -query "select count(*) from flights"
 ```
 
 This should return an empty result set:
