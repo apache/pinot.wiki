@@ -1,3 +1,137 @@
+## REST API
+
+The Pinot REST API can be accessed by ```POST```ing a JSON object containing the parameter ```pql``` to the ```/query``` endpoint on a broker. Depending on the type of query, the results can take different shapes. For example, using curl:
+
+### Aggregation
+
+```bash
+curl -X POST -d '{"pql":"select count(*) from flights"}' http://localhost:8099/query
+```
+
+```
+{  
+   "traceInfo":{},
+   "numDocsScanned":17,
+   "aggregationResults":[  
+      {  
+         "function":"count_star",
+         "value":"17"
+      }
+   ],
+   "timeUsedMs":27,
+   "segmentStatistics":[],
+   "exceptions":[],
+   "totalDocs":17
+}
+```
+
+### Aggregation with grouping
+
+```bash
+curl -X POST -d '{"pql":"select count(*) from flights group by Carrier"}' http://localhost:8099/query
+```
+
+```
+{
+   "traceInfo":{},
+   "numDocsScanned":23,
+   "aggregationResults":[
+      {
+         "groupByResult":[
+            {
+               "value":"10",
+               "group":["AA"]
+            },
+            {
+               "value":"9",
+               "group":["VX"]
+            },
+            {
+               "value":"4",
+               "group":["WN"]
+            }
+         ],
+         "function":"count_star",
+         "groupByColumns":["Carrier"]
+      }
+   ],
+   "timeUsedMs":47,
+   "segmentStatistics":[],
+   "exceptions":[],
+   "totalDocs":23
+}
+```
+
+### Selection
+
+```bash
+curl -X POST -d '{"pql":"select * from flights limit 3"}' http://localhost:8099/query
+```
+
+```
+{
+   "selectionResults":{
+      "columns":[
+         "Cancelled",
+         "Carrier",
+         "DaysSinceEpoch",
+         "Delayed",
+         "Dest",
+         "DivAirports",
+         "Diverted",
+         "Month",
+         "Origin",
+         "Year"
+      ],
+      "results":[
+         [
+            "0",
+            "AA",
+            "16130",
+            "0",
+            "SFO",
+            [],
+            "0",
+            "3",
+            "LAX",
+            "2014"
+         ],
+         [
+            "0",
+            "AA",
+            "16130",
+            "0",
+            "LAX",
+            [],
+            "0",
+            "3",
+            "SFO",
+            "2014"
+         ],
+         [
+            "0",
+            "AA",
+            "16130",
+            "0",
+            "SFO",
+            [],
+            "0",
+            "3",
+            "LAX",
+            "2014"
+         ]
+      ]
+   },
+   "traceInfo":{},
+   "numDocsScanned":3,
+   "aggregationResults":[],
+   "timeUsedMs":10,
+   "segmentStatistics":[],
+   "exceptions":[],
+   "totalDocs":102
+}
+```
+
 ## Java
 
 The Pinot client API is similar to JDBC, although there are some differences, due to how Pinot behaves. For example, a query with multiple aggregation function will return one result set per aggregation function, as they are computed in parallel.
