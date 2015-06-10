@@ -58,7 +58,7 @@ cd pinot-distribution/target/pinot-0.016-pkg
 chmod +x bin/*.sh
 ```
 
-### Run
+### 2: Run
 
 We will load BaseBall stats from 1878 to 2013 into Pinot and run queries against it. There are 100000 records and 15 columns ([schema](https://github.com/linkedin/pinot/blob/master/pinot-tools/src/main/resources/sample_data/baseball.schema)) in this dataset.
 
