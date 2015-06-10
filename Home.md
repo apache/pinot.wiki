@@ -65,7 +65,7 @@ tar -xzf pinot-0.016-pkg.tar.gz
 
 ### Run
 
-We will load BaseBall stats from 1878 to 2013 into Pinot and run queries against it. The baseball data contains 100000 records and 15 columns ([schema file](https://github.com/linkedin/pinot/blob/master/pinot-tools/src/main/resources/sample_data/baseball.schema))
+We will load BaseBall stats from 1878 to 2013 into Pinot and run queries against it. The baseball data contains 100000 records and 15 columns ([schema](https://github.com/linkedin/pinot/blob/master/pinot-tools/src/main/resources/sample_data/baseball.schema))
 Execute the quick-start-offline.sh script in bin folder which performs the following:
 - Converts the Baseball data in CSV format into Pinot Index Segments.
 - Starts Pinot components, Zookeeper, Controller, Broker, Server.
