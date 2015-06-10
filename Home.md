@@ -41,16 +41,11 @@ Pinot has the following Roles/Components:
 
 Pinot leverages [Apache Helix](http://helix.apache.org) for cluster management. 
 
-![](image2014-11-12 19-54-12.png)
-
 For more information on Pinot Design and Architecture can be found [here](Architecture)
-
 
 ***
 
-## Quick Start
-
-In this quick start, we will load BaseBall stats from 1878 to 2013 into Pinot and run queries against it. The baseball data contains 100000 records and 15 columns ([schema file](https://github.com/linkedin/pinot/blob/master/pinot-tools/src/main/resources/sample_data/baseball.schema))
+## Quick Start 
 
 ### 1: Install Pinot
 
@@ -65,12 +60,13 @@ cd pinot-distribution/target/pinot-0.016-pkg
 #### Option B Download tarball
 ```
 wget [insert link here]
-tar -xzf pinot-*-pkg.tar.gz
+tar -xzf pinot-0.016-pkg.tar.gz
 ```
 
-### Step 2: Run quick start
+### Run
 
-Execute the quickstart.sh script in bin folder which performs the following:
+We will load BaseBall stats from 1878 to 2013 into Pinot and run queries against it. The baseball data contains 100000 records and 15 columns ([schema file](https://github.com/linkedin/pinot/blob/master/pinot-tools/src/main/resources/sample_data/baseball.schema))
+Execute the quick-start-offline.sh script in bin folder which performs the following:
 - Converts the Baseball data in CSV format into Pinot Index Segments.
 - Starts Pinot components, Zookeeper, Controller, Broker, Server.
 - Uploads the segment to Pinot
@@ -79,7 +75,7 @@ Execute the quickstart.sh script in bin folder which performs the following:
 bin/quick-start-offline.sh
 ```
 
-You should see the following output.
+We should see the following output.
 
 ```
 Deployed Zookeeper
@@ -93,34 +89,69 @@ Pushing segments to the controller
 At this point we can post queries. Here are some of the sample queries. 
 Sample queries:
 
+```sql
+/*Total number of documents in the table*/
+select count(*) from baseballStats limit 0
+
+/*Top 5 run scorers of all time*/ 
+select sum('runs') from baseballStats group by playerName top 5 limit 0
+
+/*Top 5 run scorers of the year 2000*/
+select sum('runs') from baseballStats where yearID=2000 group by playerName top 5 limit 0
+
+/*Top 10 run scorers after 2000*/
+select sum('runs') from baseballStats where yearID>=2000 group by playerName limit 0
+
+/*Select playerName,runs,homeRuns for 10 records from the table and order them by yearID*/
+select playerName,runs,homeRuns from baseballStats order by yearID limit 10
+
 ```
-Total number of documents in the table
-Query : select count(*) from baseballStats limit 0
-
-Top 5 run scorers of all time 
-Query : select sum('runs') from baseballStats group by playerName top 5 limit 0
-
-Top 5 run scorers of the year 2000
-Query : select sum('runs') from baseballStats where yearID=2000 group by playerName top 5 limit 0
-
-Top 10 run scorers after 2000
-Query : select sum('runs') from baseballStats where yearID>=2000 group by playerName limit 0
-
-Select playerName,runs,homeRuns for 10 records from the table and order them by yearID
-Query : select playerName,runs,homeRuns from baseballStats order by yearID limit 10
-
-```
-
 
 ### Step 3: Pinot Data Explorer
 
-Pinot comes with a simple web interface to query data in Pinot. Open your browser and go to http://localhost:9000/query and run any of the queries provided above. See [Pinot Query Syntax](Pinot-Query-Language-Examples) for more info
+There are 3 ways to [interact](Pinot-Client-API) with Pinot - simple web interface, REST api and java client. Open your browser and go to http://localhost:9000/query and run any of the queries provided above. See [Pinot Query Syntax](Pinot-Query-Language-Examples) for more info. 
 
 *** 
+## Realtime quick start
+
+There are two ways to ingest data into Pinot - batch and realtime. Previous baseball stats demonstrated ingestion in batch. Typically these batch jobs are run on Hadoop periodically (e.g every hour/day/week/month). Data freshness depends on the granularity of these jobs. 
+
+Lets look at an example where we ingest data in realtime. We will subscribe to meetup.com rsvp feed and index the rsvp events in real time. 
+Execute the quick-start-realtime.sh script in bin folder which performs the following:
+- start a kafka broker 
+- setup a meetup event listener that subscribes to meetup.com stream and publishes it to local kafka broker
+- start zookeeper, pinot controller, pinot broker, pinot-server.
+- configure the realtime source 
+
+```
+Starting Kafka
+Created topic "meetupRSVPEvents".
+Starting controller, server and broker
+Added schema and table
+Realtime quick start setup complete
+Starting meetup data stream and publishing to kafka
+```
+
+We can now open the Pinot Query Console at http://localhost:9000/query and run queries. Here are some of the sample queries
+
+```sql
+/*Total number of documents in the table*/
+select count(*) from meetupRsvp limit 0 
+
+/Top 10 cities with the most rsvp*/	
+select sum(rsvp_count) from meetupRsvp group by group_city top 10 limit 0 
+
+/*Show 10 most recent rsvps*/
+select * from meetupRsvp order by mtime limit 10 
+
+/*Show top 10 rsvp'ed events*/
+select sum(rsvp_count) from meetupRsvp group by event_name top 10 limit 0 //Show top 10 rsvp'ed events
+
+```
 
 ## Pinot usage
 
-At LinkedIn, it powers more than 50+ applications such as  Who Viewed My Profile, Who Viewed My Jobs and many more, with interactive-level response times.
+At LinkedIn, it powers more than 50+ applications such as  Who Viewed My Profile, Who Viewed My Jobs and many more, with interactive-level response times. Pinot ingests close to a Billion per day in real time and processes 100 million queries per day.
 
 ## Documentation
 - [How to use Pinot](https://github.com/linkedin/pinot/wiki/How-To-Use-Pinot)
