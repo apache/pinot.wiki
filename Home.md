@@ -146,7 +146,7 @@ select sum(rsvp_count) from meetupRsvp group by group_city top 10 limit 0
 select * from meetupRsvp order by mtime limit 10 
 
 /*Show top 10 rsvp'ed events*/
-select sum(rsvp_count) from meetupRsvp group by event_name top 10 limit 0 //Show top 10 rsvp'ed events
+select sum(rsvp_count) from meetupRsvp group by event_name top 10 limit 0 
 
 ```
 
