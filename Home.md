@@ -43,7 +43,7 @@ Pinot leverages [Apache Helix](http://helix.apache.org) for cluster management.
 
 ![](image2014-11-12 19-54-12.png)
 
-For more information on Pinot Design and Architecture can be found [here](/Architecture)
+For more information on Pinot Design and Architecture can be found [here](Architecture)
 
 
 ***
