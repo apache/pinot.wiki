@@ -1,6 +1,6 @@
 ## Introduction to Pinot
 
-Pinot is a distributed online analytics infrastructure. It provides a fast and efficient way to perform slicing and dicing on large scale multi dimensional time series data. It allows near real time ingestion of events through Kafka as well as batch processing through Hadoop and is designed to scale horizontally.
+Pinot is a realtime distributed OLAP datastore, which is used at LinkedIn to deliver scalable real time analytics with low latency. It can ingest data from offline data sources (such as Hadoop and flat files) as well as online sources (such as Kafka). Pinot is designed to scale horizontally.
 
 ## What is it for (and not)?
 
@@ -159,5 +159,4 @@ At LinkedIn, it powers more than 50+ applications such as  Who Viewed My Profile
 - [How to use Pinot](https://github.com/linkedin/pinot/wiki/How-To-Use-Pinot)
 - [Design and Architecture](https://github.com/linkedin/pinot/wiki/Architecture)
 - [Pinot Administration](https://github.com/linkedin/pinot/wiki/Pinot-Administration)
-
 
