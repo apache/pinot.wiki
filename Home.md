@@ -48,20 +48,14 @@ For more information on Pinot Design and Architecture can be found [here](Archit
 
 ## Quick Start 
 
-### 1: Install Pinot
+### 1: Build and install Pinot
 
-#### Option A: Build from code
 ```
 git clone https://github.com/linkedin/pinot.git
 cd pinot
 mvn install package  -DskipTests
 cd pinot-distribution/target/pinot-0.016-pkg
-```
-
-#### Option B Download tarball
-```
-wget [insert link here]
-tar -xzf pinot-0.016-pkg.tar.gz
+chmod +x bin/*.sh
 ```
 
 ### Run
