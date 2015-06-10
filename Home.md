@@ -8,13 +8,13 @@ Pinot is well suited for analytical use cases on immutable append-only data that
 
 ### Key Features
 
-- A column-oriented database with various compression schemes such as Run Length Encoding, FixedBit etc
-- Pluggable indexing technologies - Sorted Index, Bitmap Index, Posting List
+- A column-oriented database with various compression schemes such as Run Length, Fixed Bit Length
+- Pluggable indexing technologies - Sorted Index, Bitmap Index, Inverted Index
 - Ability to optimize query/execution plan based on query and segment metadata . 
 - Near real time ingestion from Kafka and batch ingestion from Hadoop
 - SQL like language that supports _selection, aggregation, filtering, group by, order by, distinct_ queries on fact data.
 - Support for multivalued fields
-- Horizontally scalable and Fault tolerant 
+- Horizontally scalable and fault tolerant 
 
 Because of the design choices we made to achieve these goals, there are certain limitations present in Pinot:
 
