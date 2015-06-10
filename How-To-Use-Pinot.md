@@ -382,13 +382,21 @@ There are several ways to run queries against Pinot. If you
 are using Java, the Java Pinot Client API is the easiest to
 use. For other languages, there is a REST API and for testing purposes, it is possible to run queries using the command line or the data explorer.
 
+Documentation for the REST API and the Java Client API is in the [Client API](Pinot-Client-API) wiki page. Here are some examples of each API:
+
+### REST API
+
 ```bash
 curl -X POST -d '{"pql":"select count(*) from flights"}' http://localhost:8099/query
 ```
 
+### Command line
+
 ```bash
 pinot-admin.sh PostQuery -query "select count(*) from flights"
 ```
+
+### Java client
 
 ```java
 ResultSetGroup resultSetGroup = connection.execute("select count(*) from foo");
