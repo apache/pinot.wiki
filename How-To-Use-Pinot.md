@@ -229,6 +229,10 @@ bin/pinot-admin.sh PostQuery -query "select count(*) from flights"
 
 This should return an empty result set:
 
+```
+PostQueryCommand - Result: {"traceInfo":{},"numDocsScanned":0,"aggregationResults":[{"function":"count_star","value":"0"}],"timeUsedMs":23,"segmentStatistics":[],"exceptions":[],"totalDocs":0}
+```
+
 #### Setting up the Hadoop workflow
 
 The offline workflow for Pinot is comprised of three parts:
@@ -380,7 +384,8 @@ We can then query the table and see the events stream in:
 
 There are several ways to run queries against Pinot. If you
 are using Java, the Java Pinot Client API is the easiest to
-use. For other languages, there is a REST API and for testing purposes, it is possible to run queries using the command line or the data explorer.
+use. For other languages, there is a REST API and for testing purposes, it is
+possible to run queries using the command line or the data explorer.
 
 Documentation for the REST API and the Java Client API is in the [Client API](Pinot-Client-API) wiki page. Here are some examples of each API:
 
@@ -405,3 +410,4 @@ ResultSet resultSet = resultSetGroup.getResultSet(0);
 System.out.println("Number of records: " + resultSet.getInt(0));
 resultSet.close();
 ```
+
