@@ -6,11 +6,16 @@ This document gives step-by-step instructions to get started using Pinot by:
 - configuring a Pinot cluster
 - setting up a data ingestion pipeline
 
-We'll do this using a sample dataset that contains all flights between San
+We'll do this using a [sample dataset](flights.tar.gz) that contains all flights between San
 Francisco and Los Angeles since 1987. Each flight contains information about its
 date, which carrier, origin and destination airport, a flag whether the flight
 has been delayed, cancelled or diverted and if diverted, the list of airports
 the flight got diverted to.
+
+The [sample dataset](flights.tar.gz) contains all the files mentioned in this
+walkthrough along with an adapted version of the
+[publicly available data](http://www.transtats.bts.gov/DatabaseInfo.asp?DB_ID=120&DB_URL=)
+from the [Bureau of Transportation Statistics](http://www.rita.dot.gov/bts/).
 
 ## Data modeling
 
