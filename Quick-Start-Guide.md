@@ -57,9 +57,9 @@ pinot-admin.sh CreateSegment \
 
 **Add Table**
 
-*  **Add Table:** The _AddTable_ command below creates a table of specified name at the specified controller. Use the -filePath option to specify the table configuration file in Json format. A sample table configuration file is provided towards the end of this article. The controller port must be the same as where _StartController_ command started the Pinot-Controller process.
+*  **Add Table:** The _AddTable_ command below creates a table of specified name at the specified controller. Use the -filePath option to specify the table configuration file in Json format. A sample table configuration file is provided towards the end of this article. The controller port must be the same as where _StartController_ command started the Pinot-Controller process. Specify the '-exec' option to execute the command. If not specified, it just prints the command to be executed without actually executing it.
 ```bash
-pinot-admin.sh AddTable -filePath ./data/table.json -controllerPort 9000
+pinot-admin.sh AddTable -filePath ./data/table.json -controllerPort 9000 -exec
 ```
 
 **Upload and query:**
