@@ -78,6 +78,10 @@ pinot-admin.sh PostQuery -brokerPort 8099 -query "select count(*) from myTable w
 ```bash
 pinot-admin.sh StopProcess -controller -server -broker
 ```
+* **Delete Cluster:** The _DeleteCluster_ command can be used to delete a previously created Helix cluster. The command errors out if it is unable to connect to the provided zkAddress, or if the provided cluster does not exist.
+
+```bash
+pinot-admin.sh DeleteCluster -clusterName pinotCluster -zkAddress localhost:2181
 
 **Using the pinot-admin.sh script:** The pinot-admin.sh script is built along with Pinot2_0 code, and is located at the following location.
 ```bash
