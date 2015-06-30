@@ -82,6 +82,7 @@ pinot-admin.sh StopProcess -controller -server -broker
 
 ```bash
 pinot-admin.sh DeleteCluster -clusterName pinotCluster -zkAddress localhost:2181
+```
 
 **Using the pinot-admin.sh script:** The pinot-admin.sh script is built along with Pinot2_0 code, and is located at the following location.
 ```bash
