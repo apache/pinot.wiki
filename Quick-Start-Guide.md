@@ -36,12 +36,12 @@ pinot-admin.sh StartServer \
 ```
 **Generating data and creating Pinot-segments:**
 
-* **Generate Data:** The _GenerateData_ command takes as input the number of records/files to generate, and the Pinot2_0 schema in JSON format. It then generates random data in AVRO format as per the specified options. Use the _<span class="confluence-link">-schemaAnnotation</span>_ (annotations in JSON) option to customize cardinality for dimensions and range for metric & time columns. Examples of schema file and annotation file are provided at the end of this article. If output directory exists, the command will error out. Provide a new directory name that does not exist, or use the _<span class="confluence-link">-overwrite</span>_ option to overwrite the existing data.
+* **Generate Data:** The _GenerateData_ command takes as input the number of records/files to generate, and the Pinot2_0 schema in JSON format. It then generates random data in AVRO format as per the specified options. Use the _<span class="confluence-link">-schemaAnnotationFile</span>_ (annotations in JSON) option to customize cardinality for dimensions and range for metric & time columns. Examples of schema file and annotation file are provided at the end of this article. If output directory exists, the command will error out. Provide a new directory name that does not exist, or use the _<span class="confluence-link">-overwrite</span>_ option to overwrite the existing data.
 ```bash
 pinot-admin.sh GenerateData \
     -numRecords 1000 \
     -numFiles 1 \
-    -schemaFile example.sch \
+    -schemaFile /tmp/example.sch \
     -outDir PinotData
 ```
 
@@ -66,12 +66,12 @@ pinot-admin.sh AddTable -filePath ./data/table.json -controllerPort 9000 -exec
 
 * **Upload Segment:** The _UploadSegment_ command below specifies the Pinot-Controller to upload data (pinot-segments), which in turn uploads the data into Pinot-Server. The controller port must be the same where _StartController_ command started the Pinot-Controller process. The segment directory must be the same where the _CreateSegment_ command created the data segments.
 ```bash
-pinot-admin.sh UploadSegment -controllerPort 9000 -segmentDir PinotSegment
+pinot-admin.sh UploadSegment -controllerPort 9000 -segmentDir /tmp/PinotSeg
 ```
 
 * **Query Data:** After performing the steps above. The data is now loaded into Pinot2_0 and is ready to be queried. The following example queries the number of records where the _age_ column has value > 20:
 ```bash
-pinot-admin.sh PostQuery -brokerPort 8099 -query "select count(*) from myTable where age > 20"
+pinot-admin.sh PostQuery -brokerPort 8099 -query "select count(*) from 'myTable' where age > 20"
 ```
 
 * **Stop process:** The _StopProcess_ command can be used to stop one or more processes started in step 1a-d. In the following example, the controller, server and broker are all being stopped at once.
