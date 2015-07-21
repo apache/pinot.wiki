@@ -187,7 +187,7 @@ First, we'll create our offline table using the schema by uploading our schema
 onto the controller:
 
 ```bash
-bin/pinot-admin.sh AddSchema -schemaFile flights-schema.json
+bin/pinot-admin.sh AddSchema -schemaFile flights-schema.json -exec
 ```
 
 Once our schema is uploaded, we need to create a table definition. The table definition contains all configuration for the table, such as which schema to use, for how long to keep data, how many replicas we want and how to assign segments to servers.
