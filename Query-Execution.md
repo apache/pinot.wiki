@@ -126,55 +126,28 @@ Call nextBlock() to get ProjectionBlock.
 
 As MProjectionOperator is reused across multiple computation operators, ProjectionBlock provides APIs for aggregation and selection operators to get needed data blocks:
 
-<div class="code panel pdl" style="border-width: 1px;">
+```
+    Block getBlock(String column);
+    Block getDocIdSetBlock();
+```
 
-<div class="codeContent panelContent pdl"><script type="syntaxhighlighter" class="theme: Confluence; brush: java; gutter: false"><![CDATA[ Block getBlock(String column); Block getDocIdSetBlock();]]></script></div>
+##### MAggregationOperator
+Take ProjectionOperator and a list of Aggregation Function Operators.
+Take ProjectionOperator and a list of Aggregation Function Operators.
+Call nextBlock() to kick off each AggregationFunctionOperator's nextBlock() and then merge to existed aggregation results.
 
-</div>
+##### BAggregationFunctionOperator
+Take MProjectionOperator and an Aggregation Function Info as Input.</span></div>
+Call nextBlock() to iterator on the block and do iterator and return an aggregated result.
 
-##### <span style="font-size: 10.0pt;line-height: 13.0pt;">MAggregationOperator</span>
+##### MSelectionOnlyOperator
+Take Selection query and MProjectionOperator as input.
+Call nextBlock() to take matched docIds and collect rows into a collection of Serializable[].
+Based on the query, we only scan limit number of documents, then return.  
 
-<div><span style="font-size: 10.0pt;line-height: 13.0pt;">Take ProjectionOperator and a list of Aggregation Function Operators.</span></div>
-
-<div><span style="font-size: 10.0pt;line-height: 13.0pt;"><span>Call nextBlock() to kick off each AggregationFunctionOperator's nextBlock() and then merge to existed aggregation results.</span></span></div>
-
-##### <span style="font-size: 10.0pt;line-height: 13.0pt;">BAggregationFunctionOperator</span>
-
-<div><span style="font-size: 10.0pt;line-height: 13.0pt;"><span style="font-size: 10.0pt;line-height: 13.0pt;"></span></span>
-
-<div><span>Take MProjectionOperator and an Aggregation Function Info as Input.</span></div>
-
-<div>Call nextBlock() to iterator on the block and do iterator and return an aggregated result.</div>
-
-<div>
-
-##### <span style="font-size: 10.0pt;line-height: 13.0pt;"><span>MSelectionOnlyOperator</span>  
-</span>
-
-</div>
-
-</div>
-
-<div><span style="font-size: 10.0pt;line-height: 13.0pt;"><span>Take Selection query and MProjectionOperator as input.</span></span></div>
-
-<div><span style="font-size: 10.0pt;line-height: 13.0pt;"><span>Call nextBlock() to take matched docIds and collect rows into a collection of Serializable[].</span></span></div>
-
-<div><span style="font-size: 10.0pt;line-height: 13.0pt;"><span>Based on the query, we only scan limit number of documents, then return.  
-</span></span></div>
-
-<div><span style="font-size: 10.0pt;line-height: 13.0pt;"><span style="font-size: 10.0pt;line-height: 13.0pt;"></span></span>
-
-##### <span><span>MSelectionOrderByOperator</span></span>
-
-<span style="font-size: 10.0pt;line-height: 13.0pt;"><span style="font-size: 10.0pt;line-height: 13.0pt;"></span></span>
-
-<div><span><span>Take Selection query and MProjectionOperator as input.</span></span></div>
-
-<span style="font-size: 10.0pt;line-height: 13.0pt;"><span style="font-size: 10.0pt;line-height: 13.0pt;"></span></span>
-
-<div><span><span>Call nextBlock() to iterate on each data block, collect matched docIds and put them into a priority queue of <span><span>Serializable[]</span> </span>to maintain the top X events based on ordering.</span></span></div>
-
-</div>
+##### MSelectionOrderByOperator
+Take Selection query and MProjectionOperator as input.
+Call nextBlock() to iterate on each data block, collect matched docIds and put them into a priority queue of Serializable[] to maintain the top X events based on ordering.
 
 ##### <span style="font-size: 10.0pt;line-height: 13.0pt;">MAggregationGroupByOperator</span>
 
