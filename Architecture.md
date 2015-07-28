@@ -396,17 +396,17 @@ Currently we generate one dictionary per segment, in future we will explore the 
 
 ###### Forward Index (.sv.sorted.fwd)
 
-<div>
 
 <div>Forward Index store the column value(single or multi) for a given document. Forward Indices are stored in a format that allows constant time look up given a document id. During query processing, the filter phase returns a bunch of document ids. In order to fetch the raw value corresponding a specific document Forward Index is used.</div>
 
-<div>****Single Value Sorted Forward Index (.sv.sorted.fwd)****</div>
+###### Single Value Sorted Forward Index (.sv.sorted.fwd)
 
-Its well known that sorting the columnar data on any column will dramatically speed up query execution. Most use cases chose one of the columns as their leading key. During index creation, Pinot sorts the data in every segment based on this leading key. Sorting the data allows us to significantly reduce the number size of the column. Lets say that there are 100 million rows in the segment and number of unique leading keys is only 1 million. Instead of storing 100 million values, we can simply store the start and end doc id for every unique leading key.
+
+<div>Its well known that sorting the columnar data on any column will dramatically speed up query execution. Most use cases chose one of the columns as their leading key. During index creation, Pinot sorts the data in every segment based on this leading key. Sorting the data allows us to significantly reduce the number size of the column. Lets say that there are 100 million rows in the segment and number of unique leading keys is only 1 million. Instead of storing 100 million values, we can simply store the start and end doc id for every unique leading key.</div>
 
 ![](image2015-5-19 0-29-34.png)
 
-<div>**Single Value unsorted Forward Index (.sv.unsorted.fwd)**</div>
+###### Single Value unsorted Forward Index (.sv.unsorted.fwd)
 
 If the values in a column are not sorted, we have the following possible optimizations
 
@@ -415,7 +415,7 @@ If the values in a column are not sorted, we have the following possible optimiz
 
 In the current version of Pinot, we only apply dictionary encoding that allows us to compress the data using Fixed bit encoding. In subsequent versions, we will evaluate other compression techniques such as snappy etc. While these compression techniques save space, there is additional over head to decompress them on the fly. The challenge here is to get the right trade off between compressing the data and query latency
 
-<div>**Multi Value Forward Index (.sv.sorted.fwd)**</div>
+###### Multi Value Forward Index (.sv.sorted.fwd)
 
 </div>
 
