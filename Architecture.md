@@ -36,7 +36,7 @@ Pinot index segments are created on Hadoop. Clients provide the input data to Pi
 
 ##### Segment creation on Hadoop
 
-Pinot team provides the library to generate the segments. Pinot expects the input data to be stored in HDFS. Data on HDFS is divided into splits of 256/512 MB splits. Pinot Index Creation Job will launch one mapper for each split and generate the new segments. In some cases, irrespective of the number of splits and data size, clients require fixed number of segments generated on a daily basis. This can be achieved by partitioning the data based on a leading key and using a fixed number of partitions. For additional information on How to configure the Hadoop pipeline to generate Pinot Index Segments see here [Hadoop Workflow](Hadoop)
+Pinot team provides the library to generate the segments. Pinot expects the input data to be stored in HDFS. Data on HDFS is divided into splits of 256/512 MB splits. Pinot Index Creation Job will launch one mapper for each split and generate the new segments. In some cases, irrespective of the number of splits and data size, clients require fixed number of segments generated on a daily basis. This can be achieved by partitioning the data based on a leading key and using a fixed number of partitions. For additional information on how to generate Pinot Index Segments see here [Offline Index Creation] (Offline-Index-Creation)
 
 ##### Segment move from HDFS to NFS
 
