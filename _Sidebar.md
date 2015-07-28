@@ -22,3 +22,4 @@
 - [Multitenancy](Multitenancy)
 - [Architecture](Architecture)
 - [Query Execution](Query-Execution)
+- [Pinot Core Concepts and Terminology] (Pinot Core Concepts and Terminology)
