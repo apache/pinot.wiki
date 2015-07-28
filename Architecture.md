@@ -82,7 +82,7 @@ Helix divides nodes into 3 logical components based on their responsibilities:
 2.  **Spectator**: The nodes that simply observe the current state of each Participant and routes requests accordingly. Routers, for example, need to know the instance on which a partition is hosted and its state in order to route the request to the appropriate endpoint
 3.  **Controller**: The node that observes and controls the Participant nodes. It is responsible for coordinating all transitions in the cluster and ensuring that state constraints are satisfied while maintaining cluster stability
 
-<div>Pinot Terminology and its mapping to Helix Concepts. See [Pinot core concepts and terminology](/wiki/cf/display/PRT/Pinot+core+concepts+and+terminology) for additional information.</div>
+Pinot Terminology and its mapping to Helix Concepts. See [Pinot Core Concepts and Terminology] (Pinot-Core-Concepts-and-Terminology)
 
 *   **Pinot Segment:** This is modeled as **_Helix Partition_**. Each Pinot Segment can have multiple copies referred to as Replicas.
 *   **Pinot Table**: Multiple Pinot segment are grouped into a logical entity referred to as Pinot Table. All segments belonging to a Pinot Table have the same schema.
@@ -123,7 +123,8 @@ Columnar formats definitely have their down sides, creating efficient columnar f
 
 #### Anatomy of Index Segment
 
-Pinot splits the entire data into multiple segments for manageability and efficiency. See [Pinot core concepts and terminology](/wiki/cf/display/PRT/Pinot+core+concepts+and+terminology) for more info. As described in previous section, raw data is split into columnar data. This section describes the columnar data format for each of the possible data types.
+Pinot splits the entire data into multiple segments for manageability and efficiency. See [Pinot Core Concepts and Terminology] Pinot-Core-Concepts-and-Terminology)
+ for more info. As described in previous section, raw data is split into columnar data. This section describes the columnar data format for each of the possible data types.
 
 ##### Segment Entities
 
