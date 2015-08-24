@@ -2,7 +2,43 @@ Pinot uses Kafka for directly ingesting data streams. We use Kafka's High Level 
 
 ### How to Configure :
 
-While creating a new resource you have to specify the resourceType as REALTIME and also provide other metadata such as topicName, schema to index, message decoder class name etc. You can find a sample realtime create request [here](/wiki/cf/display/PRT/Setup+and+On+boarding+new+usecase).
+While creating a new resource you have to specify the resourceType as REALTIME and also provide other metadata such as topicName, schema to index, message decoder class name etc. You can find a sample realtime table config below.
+
+```javascript
+{
+    "tableName":"RealtimeTable",
+    "segmentsConfig": {
+        "retentionTimeUnit":"DAYS",
+        "retentionTimeValue":"5",
+        "segmentPushFrequency":"daily",
+        "segmentPushType":"APPEND",
+        "replication": "3",
+        "schemaName": "realtimeEvents",
+        "timeColumnName": "hoursSinceEpoch",
+        "timeType": "HOURS",
+        "segmentAssignmentStrategy": "BalanceNumSegmentAssignmentStrategy"
+    },
+    "tableIndexConfig": {
+        "invertedIndexColumns": [],
+        "loadMode": "HEAP",
+        "lazyLoad": "false",
+        "streamConfigs": {
+            "streamType": "kafka",
+            "stream.kafka.consumer.type": "highLevel",
+            "stream.kafka.topic.name": RealtimeEvent",
+            "stream.kafka.decoder.class.name": "com.linkedin.pinot.core.realtime.impl.kafka.KafkaAvroMessageDecoder",
+            "stream.kafka.zk.broker.url": "",
+            "stream.kafka.hlc.zk.connect.string": "",
+            "stream.kafka.decoder.prop.schema.registry.rest.url": ""
+        }
+    },
+    "tenants": {
+        "broker":"myBroker",
+        "server":"myServer"
+    },
+    "tableType":"REALTIME",
+}
+```
 
 ### How it works :
 
