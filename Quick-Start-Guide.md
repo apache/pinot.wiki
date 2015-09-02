@@ -84,6 +84,12 @@ pinot-admin.sh StopProcess -controller -server -broker
 pinot-admin.sh DeleteCluster -clusterName pinotCluster -zkAddress localhost:2181
 ```
 
+* **Show Cluster Info:** The _ShowClusterInfo_ command can be used to print the cluster info in Zookeeper. The command errors out if it is unable to connect to the provided zkAddress, or if the provided cluster does not exist. You can (optionally) specify the table names or tag names to print the info for.
+
+```bash
+pinot-admin.sh ShowClusterInfo -clusterName pinotCluster -zkAddress localhost:2181
+```
+
 **Using the pinot-admin.sh script:** The pinot-admin.sh script is built along with Pinot2_0 code, and is located at the following location.
 ```bash
 pinot-tools/target/pinot-tools-pkg/bin/pinot-admin.sh
