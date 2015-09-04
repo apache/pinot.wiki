@@ -4,6 +4,8 @@ The Pinot Quickstart console provides a shell interface (pinot-admin) to perform
 
 The pinot-admin console only supports localhost currently. Help on using the pinot-admin.sh script is listed towards the end of this article.
 
+**Note:** To overwrite the default JVM arguments used by pinot-admin script, set the environment variable JAVA_OPTS to appropriate value.
+
 **Starting the processes:**
 * **Start Zookeeper****:** The _StartZookeeper_ command below will start the Zookeeper process on localhost at port 2181\. Use the -zkPort (and other options) to start the process on a different port (and of other customizations). It is not mandatory to use the pinot-admin script to launch Zookeeper, it can be launched via other available options (eg zkServer.sh in Zookeeper installation). Regardless of the way of launching Zookeeper, it is important to note the port number at which it is being launched, as it is needed in the steps below.
 
