@@ -10,10 +10,10 @@
 
 Pinot 2.0 is built using Maven.
 
-1.  Check out the project from gitli (**TODO** Point to open source repository once open sourced)
+1.  Check out the project from Github
 
 ```bash
-git clone git@gitli.corp.linkedin.com:pinot/pinot2_0.git
+git clone https://github.com/linkedin/pinot.git
 ```
 
 2.  Compile the project using Maven
