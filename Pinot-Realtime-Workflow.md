@@ -25,7 +25,7 @@ While creating a new resource you have to specify the resourceType as REALTIME a
         "streamConfigs": {
             "streamType": "kafka",
             "stream.kafka.consumer.type": "highLevel",
-            "stream.kafka.topic.name": RealtimeEvent",
+            "stream.kafka.topic.name": "RealtimeEvent",
             "stream.kafka.decoder.class.name": "com.linkedin.pinot.core.realtime.impl.kafka.KafkaAvroMessageDecoder",
             "stream.kafka.zk.broker.url": "",
             "stream.kafka.hlc.zk.connect.string": "",
