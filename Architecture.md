@@ -123,7 +123,7 @@ Columnar formats definitely have their down sides, creating efficient columnar f
 
 #### Anatomy of Index Segment
 
-Pinot splits the entire data into multiple segments for manageability and efficiency. See [Pinot Core Concepts and Terminology] Pinot-Core-Concepts-and-Terminology)
+Pinot splits the entire data into multiple segments for manageability and efficiency. See [Pinot Core Concepts and Terminology](Pinot-Core-Concepts-and-Terminology)
  for more info. As described in previous section, raw data is split into columnar data. This section describes the columnar data format for each of the possible data types.
 
 ##### Segment Entities
