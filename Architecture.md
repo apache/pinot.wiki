@@ -415,7 +415,7 @@ If the values in a column are not sorted, we have the following possible optimiz
 
 In the current version of Pinot, we only apply dictionary encoding that allows us to compress the data using Fixed bit encoding. In subsequent versions, we will evaluate other compression techniques such as snappy etc. While these compression techniques save space, there is additional over head to decompress them on the fly. The challenge here is to get the right trade off between compressing the data and query latency
 
-###### Multi Value Forward Index (.sv.sorted.fwd)
+###### Multi Value Forward Index (.mv.fwd)
 
 </div>
 
