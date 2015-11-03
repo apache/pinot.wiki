@@ -62,7 +62,7 @@ curl -F <schemaName>=@<SCHEMA_PATH> http://localhost:9000/schema
 
 Here is a sample schema file
 
-```json
+```javascript
 {
   "name": "SamplePinotSchema",
   "version": "1.0", // should be incrementing number, will be rejected if there is a schema present with a number greater than or equal to this
