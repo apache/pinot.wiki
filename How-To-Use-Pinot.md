@@ -373,7 +373,7 @@ bin/pinot-admin.sh StartKafka &
 bin/pinot-admin.sh StreamAvroIntoKafka -avroFile flights-2014.avro -kafkaTopic flights-realtime &
 ```
 
-Then, we'll create a realtime table, which will start consuming from the Kafka topic.
+This will stream one event per second from the Avro file to the Kafka topic. Then, we'll create a realtime table, which will start consuming from the Kafka topic.
 
 ```bash
 bin/pinot-admin.sh AddTable -filePath flights-definition-realtime.json
@@ -384,6 +384,8 @@ We can then query the table and see the events stream in:
 ```
 {"traceInfo":{},"numDocsScanned":17,"aggregationResults":[{"function":"count_star","value":"17"}],"timeUsedMs":27,"segmentStatistics":[],"exceptions":[],"totalDocs":17}
 ```
+
+Repeating the query multiple times should show the events slowly being streamed into the table.
 
 ## Run queries
 
