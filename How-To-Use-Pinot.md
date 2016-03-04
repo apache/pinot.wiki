@@ -223,7 +223,7 @@ Once our schema is uploaded, we need to create a table definition. The table def
 After that, can create our table:
 
 ```bash
-bin/pinot-admin.sh AddTable -filePath flights-definition.json
+bin/pinot-admin.sh AddTable -filePath flights-definition.json -exec
 ```
 
 Once that is done, we can query our table, which should be empty:
