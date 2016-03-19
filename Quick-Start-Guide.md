@@ -56,6 +56,31 @@ pinot-admin.sh CreateSegment \
     -segmentName mySegment \
     -outDir /tmp/PinotSeg
 ```
+* **Star Tree Segments:** Pinot now offers special a indexing scheme for fast aggregations called as Star Tree. The data is represented in a tree structure where level in the tree splits that data on a particular dimension. Each level also contains a node called star node that contains all columns other than columns the data is already split on so far (including the current level). All metric columns in the star node are aggregated using remaining dimension columns as the keys. To generate segments in this format, use the CreateSegment command with the following options.
+
+```bash
+    -enableStarTreeIndex true \
+    -starTreeIndexSpecFile <specFile>
+```
+
+* The index spec file (optional) can be used to configure various parameters that are used in star tree segment generation:
+    - maxLeafRecords: A node at any level would not be split further if it has less than maxLeafRecords records.
+    - dimensionsSplitOrder: The order in which dimension columns are picked to split the data.
+    - skipStarNodeCreationForDimensions: Star Node would not be created for these dimensions.
+    - skipMaterializationForDimensions: These dimensions would not be materialized.
+    - skipMaterializationCardinalityThreshold: If dimensions are specified via skipMaterializationForDimensions, all dimensions with cardinality greater that skipMaterializationCardinalityThreshold will be skipped from materialization.
+
+A sample spec file is provided below.
+
+```json
+{
+  "maxLeafRecords" : 10000,
+  "dimensionsSplitOrder" : [ "dim1", "dim2", "dim3", "dim4", "dim5" ],
+  "skipStarNodeCreationForDimensions" : [ "dim5", "dim4" ],
+  "skipMaterializationForDimensions" : [ "dim6" ],
+  "skipMaterializationCardinalityThreshold" : 10000
+}
+```
 
 **Add Table**
 
