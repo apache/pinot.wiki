@@ -67,7 +67,7 @@ pinot-admin.sh CreateSegment \
     * maxLeafRecords( default 100k): A node at any level would not be split further if it has less than maxLeafRecords records.
     * dimensionsSplitOrder: The order in which dimension columns are picked to split the data. Default order is computed by sorting the dimensions in decreasing order of their cardinality
     * skipStarNodeCreationForDimensions: When data is split on these dimensions, star node creation is skipped. Default is empty.
-    * skipMaterializationForDimensions: When data is materialized, the dimensions are removed. Dy default, all high cardinality (>10000) dimensions are removed while materializing.
+    * skipMaterializationForDimensions: When data is materialized, the dimensions are removed. By default, all high cardinality (>10000) dimensions are removed while materializing.
     * skipMaterializationCardinalityThreshold: Another way to set the threshold for high cardinality which is 10000 by default. All dimensions with cardinality greater than skipMaterializationCardinalityThreshold will be skipped from materialization.Default value is 10000
 
 A sample spec file is provided below.
