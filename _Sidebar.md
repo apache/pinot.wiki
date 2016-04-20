@@ -7,10 +7,10 @@
 - [Hadoop](Offline-Index-Creation)
 - [Converting Data](Creating-Pinot-Segments-from-CSV-JSON)
 - [Realtime](Pinot-Realtime-Workflow)
-- [Management REST API](Management-REST-API)
 
 #### Pinot Administration
 - [Pinot Ops](Quick-Start-Guide)
+- [Management REST API](Management-REST-API)
 
 #### Contributor
 
