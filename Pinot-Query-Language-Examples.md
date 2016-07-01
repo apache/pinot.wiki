@@ -33,7 +33,7 @@ SELECT <outputColumn> (, outputColumn)*
   (WHERE ... | GROUP BY ... | ORDER BY ... | TOP ... | LIMIT ...)*
 ```
 
-`outputColumn` can be `*` to project all columns, a list of columns (`foo, bar, baz`) and aggregation functions (`min(foo), max(bar), avg(baz)`). Supported aggregations are `min`, `max`, `sum`, `count`, `countDistinct` and `avg`.
+`outputColumn` can be `*` to project all columns, a list of columns (`foo, bar, baz`) and aggregation functions (`min(foo), max(bar), avg(baz)`). Supported aggregations are `min`, `max`, `sum`, `count`, `distinctCount` and `avg`.
 
 ### WHERE
 
