@@ -24,4 +24,3 @@
 - [Architecture](Architecture)
 - [Query Execution](Query-Execution)
 - [Pinot Core Concepts and Terminology] (Pinot-Core-Concepts-and-Terminology)
-- [Low Level Kafka Consumer] (Low-Level-Kafka-Consumer.md)
