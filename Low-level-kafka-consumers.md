@@ -14,6 +14,14 @@ We will change the broker to introduce a new routing strategy that prefers ONLIN
 
 The protocol and setup described in the following sections has been validated to work with the code in the branch LLConsumerPrototype
 
+### Design Modifications
+
+The following modifications have not made it to the pictures yet.
+
+#### Commit failure on the server side
+
+When the server experiences a commit failure, it needs to go to to the HOLDING state, and not re-try the commit. Perhaps, in the implementation, it can retry commit once and then go to the HOLDING state. This is because it is possible that the failure is due to a controller switch-over. In that case, the new controller can start afresh with the HOLDING states.
+
 ## Zookeeper setup
 
 ![](zk-setup.png)
