@@ -1,7 +1,5 @@
 ## Basic idea
 
-![](image2014-11-12 19-54-12.png)
-
 When the controller creates a new segment for a partition, it puts in the start offset, and an end-criteria (to stop consuming) for the segment in the metadata. The controller appends the new partition to the REALTIME resource’s IDEALSTATE, setting it to ONLINE for the servers that are supposed to consume that partition (as indicated by the appropriate entry in KAFKA_PARTITIONS entry).
 
 As a first implementation, the end-criteria in the metadata points to the table config. It can be used at some point if we want to implement a more fancy end-criteria, perhaps based on traffic or other conditions, something that varies on a per-segment basis. Resolved.
@@ -14,24 +12,46 @@ The segments in the server go through a CONSUMING state before they go to ONLINE
 
 We will change the broker to introduce a new routing strategy that prefers ONLINE to CONSUMING segments, and ensures that there is at most one segment in CONSUMING state on a per partition basis in the segments that a query is to be routed to.
 
+The protocol and setup described in the following sections has been validated to work with the code in the branch LLConsumerPrototype
+
 ## Zookeeper setup
+
+![](zk-setup.png)
 
 ## Server-side Helix State Machine
 
+![](segment-helix-fsm.png)
+
 ## Server-side Parition consumer state machine
+
+![](segment-consumer-fsm.png)
 
 ## Scenarios
 
 ### Segment Creation
 
+![](segment-creation.png)
+
 ### Happy path commit 1
+
+![](commit-happy-path-1.png)
 
 ### Happy path commit 2
 
+![](commit-happy-path-2.png)
+
 ### Delayed Server
+
+![](delayed-server.png)
 
 ### Committer failure
 
-### Controler failure during commit
+![](committer-failed.png)
+
+### Controller failure during commit
+
+![](controller-failed.png)
 
 ### Multiple failures
+
+![](multiple-server-failure.png)
