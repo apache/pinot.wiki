@@ -22,9 +22,13 @@ The protocol and setup described in the following sections has been validated to
 
 ![](segment-helix-fsm.png)
 
-## Server-side Parition consumer state machine
+## Server-side Partition consumer state machine
 
 ![](segment-consumer-fsm.png)
+
+## Controller-side Segment completion state machine
+
+![](controller-segment-completion.png)
 
 ## Scenarios
 
