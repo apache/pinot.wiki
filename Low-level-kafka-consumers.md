@@ -24,6 +24,10 @@ The protocol and setup described in the following sections has been validated to
 
 ## Server-side Partition consumer state machine
 
+![](ServerSegmentCompletion.dot.png)
+
+### Server-side control flow
+
 ![](segment-consumer-fsm.png)
 
 ## Controller-side Segment completion state machine
