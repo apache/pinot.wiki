@@ -16,7 +16,7 @@ The _xform_ operator takes following inputs:
 1. An expression tree capturing _functions_ and the _columns_ they are applied on. The figure below shows one such tree for expression: `f1(f2(col1, col2), col3)`
 2. A set of document Id's on which to perform the _xform_.
 
-![expressiontree](https://cloud.githubusercontent.com/assets/12615885/18767500/5e122488-80d4-11e6-8b8f-2015bd88f345.jpg)
+![](expressionTree.jpg)
 
 The _xform_ produces the following output:
 
@@ -32,9 +32,6 @@ The PQL parser is already capable of parsing expressions in the _selection_, _ag
 `select f1(f2(col1, col2), col3) from myTable where (col4 = 'x') group by f3(col5, f4(col6, col7))`
 
 ![](parseTree.png)
-
-![parsetree](https://cloud.githubusercontent.com/assets/12615885/18768906/66958024-80dd-11e6-8549-1549254ac8c7.png)
-
 
 **BrokerRequest:**
 We convert the Parse Tree from the parser into what we refer to as _BrokerRequest_, which captures the parse tree along with other information and is serialized from Pinot broker to server.
@@ -55,6 +52,7 @@ In the [query planning](https://github.com/linkedin/pinot/wiki/Query-Execution) 
 A new _TransformPlanNode_ class will be implemented that implements the _PlanNode_ interface.
 The query planning phase will be enhanced to include new _xform_ plan nodes if the _BrokerRequest_ contains _expressions_ for _selection_, _aggregation_ & _group by_. These plan nodes will get hooked up appropriately during planning phase.
 
+![](planNode.png)
 
 **Query Execution:**
 In the query execution phase, the _run_ method for _TransformPlanNode_ will return a new _TransformOperator_. This operator is responsible for applying a transformation to a given set of documents, as specified by the _expression_ in the query. The output _block_ of this operator will be fed into other operators as per the query plan.
