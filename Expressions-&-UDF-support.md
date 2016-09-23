@@ -57,7 +57,7 @@ The query planning phase will be enhanced to include new _xform_ plan nodes if t
 **Query Execution:**
 In the query execution phase, the _run_ method for _TransformPlanNode_ will return a new _TransformOperator_. This operator is responsible for applying a transformation to a given set of documents, as specified by the _expression_ in the query. The output _block_ of this operator will be fed into other operators as per the query plan.
 
-** UDF's:**
+**UDF's:**
 The functions in _expressions_ can either be built-in functions in Pinot, or they can be user-defined. There are a couple of approaches for supporting hooking up of UDF's into Pinot:
 
 1. If the function is generic enough and reusable by more than one clients, it might be better to include it as part of Pinot code base. In this case, the process for users would be to file a pull-request, which would then be reviewed and become part of Pinot code base.
@@ -76,3 +76,12 @@ Given that this proposal requires modifying _BrokerRequest_, we are exposed to b
 2. This will warrant the following sequencing:
    * Broker upgraded before server.
    * New queries containing _expressions_ should be sent only after both broker and server are upgraded.
+
+**Limitations:**
+We see the following limitations in functionality currently:
+
+1. Nesting of _aggregation_ functions is not supported in the expression tree. This is because the number of documents after _aggregation_ is reduced. In the expression below, _sum_ of _col2_ would yield one value, whereas _xform1_ one _col1 would yield the same number of documents as in the input.
+
+`sum(xform1(col1), sum(col2))`
+
+2. The current parser does not support precedence/associativity of operators, it just builds parse tree from left to right. Addressing this is outside of the scope of this project. Once the parser is enhanced to support this, _expression_ evaluation within query execution would work correctly without any code changes required.
