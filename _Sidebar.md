@@ -25,4 +25,4 @@
 - [Query Execution](Query-Execution)
 - [Pinot Core Concepts and Terminology] (Pinot-Core-Concepts-and-Terminology)
 - [Low level kafka Consumers] (Low-level-kafka-consumers)
-- [Expressons & UDF Support] (Expressions-&-UDF-support)
+- [Expressions & UDF Support] (Expressions-&-UDF-support)
