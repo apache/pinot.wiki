@@ -55,12 +55,25 @@ A new _TransformPlanNode_ class will be implemented that implements the _PlanNod
 The query planning phase will be enhanced to include new _xform_ plan nodes if the _BrokerRequest_ contains _expressions_ for _selection_, _aggregation_ & _group by_. These plan nodes will get hooked up appropriately during planning phase.
 
 
-
-
 **Query Execution:**
-
+In the query execution phase, the _run_ method for _TransformPlanNode_ will return a new _TransformOperator_. This operator is responsible for applying a transformation to a given set of documents, as specified by the _expression_ in the query. The output _block_ of this operator will be fed into other operators as per the query plan.
 
 ** UDF's:**
+The functions in _expressions_ can either be built-in functions in Pinot, or they can be user-defined. There are a couple of approaches for supporting hooking up of UDF's into Pinot:
+
+1. If the function is generic enough and reusable by more than one clients, it might be better to include it as part of Pinot code base. In this case, the process for users would be to file a pull-request, which would then be reviewed and become part of Pinot code base.
+
+2. Dynamic loading of user-defined functions:
+  * Users can specify jars containing their UDF's in the class path.
+  * List of UDF's can be specified in server config, and the server can ensure that it can find and load classes for each UDF specified in the config. This allows for a one-time static checking of availability of all specified UDF's.
+  * Alternatively, the server may do a dynamic check for each query to ensure all UDF's specified in the query are available and can be loaded.
 
 
 **Backward compatibility:**
+Given that this proposal requires modifying _BrokerRequest_, we are exposed to backward compatibility issues where  different versions of broker and server are running (one with the new feature and another without). We propose to address this as follows:
+
+1. The changes to _BrokerRequest_ to include _expressions_ instead of _columns_ would only take effect if a query containing _expression_ is received. For the query just contains _columns_ instead of _expressions_, we fall be to existing behavior and send the _columns_ as they are being sent in the current design (ie not as a special case of an _expresion_).
+
+2. This will warrant the following sequencing:
+   * Broker upgraded before server.
+   * New queries containing _expressions_ should be sent only after both broker and server are upgraded.
