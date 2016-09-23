@@ -52,7 +52,7 @@ In the [query planning](https://github.com/linkedin/pinot/wiki/Query-Execution) 
 A new _TransformPlanNode_ class will be implemented that implements the _PlanNode_ interface.
 The query planning phase will be enhanced to include new _xform_ plan nodes if the _BrokerRequest_ contains _expressions_ for _selection_, _aggregation_ & _group by_. These plan nodes will get hooked up appropriately during planning phase.
 
-![](planNode.png)
+![](PlanNode.png)
 
 **Query Execution:**
 In the query execution phase, the _run_ method for _TransformPlanNode_ will return a new _TransformOperator_. This operator is responsible for applying a transformation to a given set of documents, as specified by the _expression_ in the query. The output _block_ of this operator will be fed into other operators as per the query plan.
