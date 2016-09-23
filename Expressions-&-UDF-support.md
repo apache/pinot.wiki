@@ -31,6 +31,7 @@ The PQL parser is already capable of parsing expressions in the _selection_, _ag
 
 `select f1(f2(col1, col2), col3) from myTable where (col4 = 'x') group by f3(col5, f4(col6, col7))`
 
+![](parseTree.png)
 
 ![parsetree](https://cloud.githubusercontent.com/assets/12615885/18768906/66958024-80dd-11e6-8549-1549254ac8c7.png)
 
