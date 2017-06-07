@@ -1,6 +1,6 @@
 ### High Level Architecture
 
-![](image2014-11-12 19-54-12.png)
+[[image2014-11-12 19-54-12.png]]
 
 Goal of Pinot is to provide analytics on any given data set. The input data set may exists either in Hadoop or Kafka. At LinkedIn, most tracking data is published into Kafka and it eventually moves to Hadoop via ETL process. In order to provides fast analytics, Pinot organizes the data into columnar format and make use of various indexing technologies such as bitmap, inverted index etc. Data on Hadoop is converted into Index Segment via Map reduce jobs. Index segments are then pushed to Pinot cluster. Pinot servers load these index segments and serve user queries. The freshness of data depends on the frequency at which Map Reduce jobs are run on Hadoop. This typically takes few hours. Most applications are not sensitive to the freshness of the data and live with few hours to a days lag. However, some use cases such as Who Viewed My Profile(WVMP) require analytics in near real time. In order to support such use cases, Pinot has the ability to directly consume from Kafka and generate index segments on the fly.
 
@@ -8,57 +8,57 @@ Goal of Pinot is to provide analytics on any given data set. The input data set 
 
 #### Hadoop (Historical)
 
-![](image2014-11-12 20-59-50.png)
+[[image2014-11-12 20-59-50.png]]
 
-Input data on HDFS can be in any format such as AVRO, CSV, JSON etc. Pinot supports query within a single table schema. If the fields to be queried are distributed across multiple data sets, clients have to join the data sets into one prior to creating Pinot Index Segments. Pinot Index Segments will be created on the joined data set. After the indexes are generated on Hadoop, we push the data to online serving cluster. Pinot Server nodes load the indexes and are ready to serve queries. Index segments are automatically deleted after a pre-configured retention period.
+Input data on HDFS can be in any format such as AVRO, CSV, JSON etc. Pinot supports query within a single table schema. If the fields to be queried are distributed across multiple data sets, clients have to join the data sets into one prior to creating Pinot Index Segments. Pinot Index Segments will be created on the joined dataset. After the indexes are generated on Hadoop, we push the data to the online serving cluster. Pinot Server nodes load the indexes and are ready to serve queries. Index segments are automatically deleted after a pre-configured retention period.
 
 #### Realtime
 
-![](image2014-11-13 11-22-57.png)
+[[image2014-11-13 11-22-57.png]]
 
-Real time flow is slightly different from the Hadoop flow. Real time nodes directly listens to Kafka stream and generate the index segments in memory and flushes them to disk periodically. Queries go over the inflight data in memory as well the segments persisted to disk. The realtime nodes are configured with a much shorter retention period such as 3 days. The idea is that data from Kafka is pushed to Hadoop where the Index Segments are generated and pushed to Historical nodes before the retention period.
+Real-time flow is slightly different from the Hadoop flow. Real-time nodes directly listen to Kafka stream and generate the index segments in memory and flush them to disk periodically. Queries go over the in-flight data in memory as well the segments persisted to disk. The real-time nodes are configured with a much shorter retention period such as 3 days. The idea is that data from Kafka is pushed to Hadoop where the Index Segments are generated and pushed to Historical nodes before the retention period.
 
 #### Query routing
 
-From a user point of view all queries are sent at Pinot Broker. User does not have to worry about the real time and historical nodes. Pinot Broker is smart enough to query realtime and historical nodes separately and merge the results before sending back the response. For example, lets say user queries **select count(*) from table where time > T** time stamp, Pinot understands that time is a special dimension and breaks the query appropriately between realtime and historical. If the historical nodes have data until the previous day(T1), then broker generates two separate queries #1 **select count(*) from table where time > T and time < T1** #2**.** **select count(*) from table where time > T1.** Broker sends query #1 to Historical Node and #2 to Realtime Node.The reason for selecting historical cluster for most of the days is to get better query latency. The data in Hadoop is generally aggregated on a daily basis where as in real time cluster it is aggregated only for a given minute/hour range. Hadoop allows us to apply sophisticated optimization techniques during segment generation which improves the query performance.
+From a user point of view, all queries are sent at Pinot Broker. The user does not have to worry about the real time and historical nodes. Pinot Broker is smart enough to query realtime and historical nodes separately and merge the results before sending back the response. For example, let's say user queries **select count(*) from table where time > T** time stamp, Pinot understands that time is a special dimension and breaks the query appropriately between realtime and historical. If the historical nodes have data until the previous day(T1), then broker generates two separate queries #1 **select count(*) from table where time > T and time < T1** #2**.** **select count(*) from table where time > T1.** Broker sends query #1 to Historical Node and #2 to Realtime Node.The reason for selecting the historical cluster for most of the days is to get better query latency. The data in Hadoop is generally aggregated on a daily basis where as in real time cluster it is aggregated only for a given minute/hour range. Hadoop allows us to apply sophisticated optimization techniques during segment generation which improves the query performance.
 
 ### Pinot Components Architecture
 
-![](image2014-11-13 11-21-7.png)
+[[image2014-11-13 11-21-7.png]]
 
 #### Historical Node
 
-![](image2015-5-12 7-24-58.png)
+[[image2015-5-12 7-24-58.png]]
 
 ##### Data Preparation
 
-Pinot index segments are created on Hadoop. Clients provide the input data to Pinot segment creation job. Pinot expects the input data to be pre joined as needed. Typically users run joins/decoration jobs as part of this step. The data can be of any format such as AVRO, CSV, JSON.
+Pinot index segments are created on Hadoop. Clients provide the input data to Pinot segment creation job. Pinot expects the input data to be pre-joined as needed. Typically users run joins/decoration jobs as part of this step. The data can be of any format such as AVRO, CSV, JSON.
 
 ##### Segment creation on Hadoop
 
-Pinot team provides the library to generate the segments. Pinot expects the input data to be stored in HDFS. Data on HDFS is divided into splits of 256/512 MB splits. Pinot Index Creation Job will launch one mapper for each split and generate the new segments. In some cases, irrespective of the number of splits and data size, clients require fixed number of segments generated on a daily basis. This can be achieved by partitioning the data based on a leading key and using a fixed number of partitions. For additional information on how to generate Pinot Index Segments see here [Offline Index Creation] (Offline-Index-Creation)
+Pinot team provides the library for generating the segments. Pinot expects the input data to be stored in HDFS. Data on HDFS is divided into splits of 256/512 MB splits. Pinot Index Creation Job will launch one mapper for each split and generate the new segments. In some cases, irrespective of the number of splits and data size, clients require fixed number of segments generated on a daily basis. This can be achieved by partitioning the data based on a leading key and using a fixed number of partitions. For additional information on how to generate Pinot Index Segments see here [Offline Index Creation] (Offline-Index-Creation)
 
 ##### Segment move from HDFS to NFS
 
-After Pinot segments are generated on Hadoop, they need to be transferred over to online serving cluster. This is done via Hadoop server push job provided by Pinot team. This job is non map reduce java job that runs on the Hadoop gateway machine via azkaban. It reads the data file from HDFS and performs a send file HTTP POST on one of the end points exposed by the Pinot Controllers. The files are then saved to NFS directories mounted on the controller nodes.
+After Pinot segments are generated on Hadoop, they need to be transferred over to online serving cluster. This is done via Hadoop server push job provided by Pinot. This job is non map reduce java job that runs on the Hadoop gateway machine via azkaban. It reads the data file from HDFS and performs a send file HTTP POST on one of the endpoints exposed by the Pinot Controllers. The files are then saved to NFS directories mounted on the controller nodes.
 
-After saving the segment to NFS, controller assigns the segment to one of the pinot servers. The assignment of segment to pinot server is maintained and managed by Helix.
+After saving the segment to NFS, controller assigns the segment to one of the pinot servers. The assignment of a segment to Pinot server is maintained and managed by Helix.
 
 ##### Segment move from NFS to Historical Node
 
-Segment to Pinot server assignment is stored in Helix Idealstate. Helix monitors the liveness of a server, when the server starts up, Helix will notify the pinot server about this segment. The metadata about this segment contains the uri to fetch the segment and is stored in Helix Property Store backed by Zookeeper. Pinot server downloads the segment file from the controller and extracts its content on the local disk.
+The segment to Pinot server assignment is stored in Helix Idealstate. Helix monitors the liveness of a server, when the server starts up, Helix will notify the pinot server about this segment. The metadata about this segment contains the URI to fetch the segment and is stored in Helix Property Store backed by Zookeeper. Pinot server downloads the segment file from the controller and extracts its content on the local disk.
 
 ##### Segment Loading
 
-The untarred segments consists of metadata along with forward index and inverted index(if enabled) for each column. Based on the load mode (memory, mmap) the index segment is either loaded into memory or mmapped by the server. This happens as part of OFFLINE-ONLINE transition triggered through Helix. Once the transition is completed successfully, the broker is notified via Helix that it is ready to be served. Pinot Broker will start routing queries to the server hosting the new segment.
+The untarred segments consist of metadata along with forward index and inverted index(if enabled) for each column. Based on the load mode (memory, mmap) the index segment is either loaded into memory or mmapped by the server. This happens as part of OFFLINE-ONLINE transition triggered through Helix. Once the transition is completed successfully, the broker is notified via Helix that it is ready to be served. Pinot Broker will start routing queries to the server hosting the new segment.
 
 ##### Segment Expiry
 
-<div>Most of data in Pinot are time partitioned and retention is configured on a per use case basis (This can be days, months, years). Pinot controller has background cleaner thread referred to as deletion controller thread that looks at the segment metadata and deletes the expired segments from the NFS and also updates the IdealState in Helix accordingly. Helix notifies each the current owner of expired segment of the deletion via ONLINE-OFFLINE transition followed by a OFFLINE-DROPPED transition. ONLINE-OFFLINE transition will first take the segment OFFLINE (not query'able any more) and OFFLINE-DROPPED transition will delete the data from the local disk.</div>
+<div>Most of the data in Pinot are time partitioned and retention is configured on a per use case basis (This can be days, months, years). Pinot controller has background cleaner thread referred to as deletion controller thread that looks at the segment metadata and deletes the expired segments from the NFS and also updates the IdealState in Helix accordingly. Helix notifies each the current owner of expired segment of the deletion via ONLINE-OFFLINE transition followed by a OFFLINE-DROPPED transition. ONLINE-OFFLINE transition will first take the segment OFFLINE (not query'able anymore) and OFFLINE-DROPPED transition will delete the data from the local disk.</div>
 
 #### Real time Node
 
-![](image2015-5-13 15-2-9.png)
+[[image2015-5-13 15-2-9.png]]
 
 ##### Kafka consumption
 
@@ -89,7 +89,8 @@ Pinot Terminology and its mapping to Helix Concepts. See [Pinot Core Concepts an
 *   **Pinot Server**: This is modeled as a _**Helix Participant**_. Pinot Server host the segments (Helix Partition) belonging to one or more Pinot Table (Helix Resource).
 *   **Pinot Broker**: This is modeled as a **Helix Spectator** that observes the cluster for changes in the state of segments and Pinot Server. In order support Multi tenancy in Pinot Brokers, Pinot Brokers are also modeled as Helix Participants.
 
-##### ![](image2015-5-17 13-32-28.png)
+##### 
+[[image2015-5-17 13-32-28.png]]
 
 <span style="line-height: 1.4285715;">**Zookeeper**: Zookeeper is used to store the state of the cluster. Its also used to store configuration needed for Helix and Pinot. Only dynamic configuration that is specific to a use case such as table schema, number of segments and other metadata is stored in Zookeeper. Zookeeper is also used by Helix Controller to communicate with the PARTICIPANT and SPECTATORS. Zookeeper is strongly consistent and fault tolerant. We typically run 3 or5 Zookeeper in production. Only one Zookeeper ensemble is shared across all Pinot Clusters.</span>
 
@@ -113,7 +114,7 @@ The responsibility of Broker is to route a given query to appropriate Pinot Serv
 
 ### Pinot Index Segment
 
-![](image2015-5-17 17-59-10.png)
+[[image2015-5-17 17-59-10.png]]
 
 Pinot Index Segment is the columnar representation of the raw data. The raw data is generally represented in a row oriented format which can be AVRO, JSON, CSV etc. Converting row oriented format into columnar can reduce storage space and allow fast scan for specific columns. Row oriented format is efficient when query is either updating or reading a specific row in the data. This is typically the case with OLTP use cases where relational databases such as Oracle, MySQL etc is used. Columnar databases on the other hand is efficient and faster when query needs to go over many rows to produce the result, which is typical in Analytics use cases. The difference is speed is magnified when number of rows goes into thousands and millions.
 
@@ -136,7 +137,7 @@ Pinot splits the entire data into multiple segments for manageability and effici
 
 ###### Segment Metadata (metadata.properties)
 
-This files contains metadata about the segment such as
+This file contains metadata about the segment such as
 
 <div class="table-wrap">
 
@@ -392,7 +393,7 @@ While dictionary encoding saves space, it introduces additional look up cost dur
 
 Dictionary does allow us to speed up the query processing, since dictionary allows us to know all the unique values for a column in a segment. We can skip the processing of a segment during predicate evaluation if the RHS of the predicate is absent in the dictionary.
 
-Currently we generate one dictionary per segment, in future we will explore the idea of maintaining a global dictionary across all segments. This will further reduce the dictionary over head and allows us convert look ups on dictionary into hash map look ups.
+Currently, we generate one dictionary per segment, in future, we will explore the idea of maintaining a global dictionary across all segments. This will further reduce the dictionary over head and allows us convert look ups on dictionary into hash map look ups.
 
 ###### Forward Index (.sv.sorted.fwd)
 
@@ -404,7 +405,7 @@ Currently we generate one dictionary per segment, in future we will explore the 
 
 <div>Its well known that sorting the columnar data on any column will dramatically speed up query execution. Most use cases chose one of the columns as their leading key. During index creation, Pinot sorts the data in every segment based on this leading key. Sorting the data allows us to significantly reduce the number size of the column. Lets say that there are 100 million rows in the segment and number of unique leading keys is only 1 million. Instead of storing 100 million values, we can simply store the start and end doc id for every unique leading key.</div>
 
-![](image2015-5-19 0-29-34.png)
+[[image2015-5-19 0-29-34.png]]
 
 ###### Single Value unsorted Forward Index (.sv.unsorted.fwd)
 
@@ -413,19 +414,19 @@ If the values in a column are not sorted, we have the following possible optimiz
 1.  Dictionary encoding if feasible. See previous section on when we apply dictionary encoding
 2.  <span style="line-height: 1.4285715;">Snappy or LZO or LZ4 or ZLIB compression</span>
 
-In the current version of Pinot, we only apply dictionary encoding that allows us to compress the data using Fixed bit encoding. In subsequent versions, we will evaluate other compression techniques such as snappy etc. While these compression techniques save space, there is additional over head to decompress them on the fly. The challenge here is to get the right trade off between compressing the data and query latency
+In the current version of Pinot, we only apply dictionary encoding that allows us to compress the data using Fixed bit encoding. In subsequent versions, we will evaluate other compression techniques such as snappy etc. While these compression techniques save space, there is additional over head to decompress them on the fly. The challenge here is to get the right trade-off between compressing the data and query latency
 
 ###### Multi Value Forward Index (.mv.fwd)
 
 </div>
 
-In some cases the columns are multi valued such as skill sets of a member. While dictionary encoding can be applied to multi value columns, forward index is as straight forward as in single value use case since the number of values per column can be arbitrary. The challenge here is to retrieve the values corresponding to a given document id without scanning the entire data. In order to achieve that, we create an a<span style="line-height: 1.4285715;">dditional Header section that stores the start, end offset for each document followed by a data section where the encoded values are stored in a linear fashion. This is described in the picture below. The header section needs additional storage space. If the over head becomes significant, we resort to skip list based implementation which is similar to the previous idea but instead of maintaining start and end offset for every doc id, we maintain the start, end offset for every N documents (chunk). Retrieving a value requires us to first locate the chunk and then perform a linear scan within the chunk to locate the values. An additional bitmap is maintained to mark the start offset and end offset for doc id.</span>
+In some cases, the columns are multi-valued such as skill sets of a member. While dictionary encoding can be applied to multi value columns, forward index is as straight forward as in single value use case since the number of values per column can be arbitrary. The challenge here is to retrieve the values corresponding to a given document id without scanning the entire data. In order to achieve that, we create an a<span style="line-height: 1.4285715;">dditional Header section that stores the start, end offset for each document followed by a data section where the encoded values are stored in a linear fashion. This is described in the picture below. The header section needs additional storage space. If the over head becomes significant, we resort to skip list based implementation which is similar to the previous idea but instead of maintaining start and end offset for every doc id, we maintain the start, end offset for every N documents (chunk). Retrieving a value requires us to first locate the chunk and then perform a linear scan within the chunk to locate the values. An additional bitmap is maintained to mark the start offset and end offset for doc id.</span>
 
 <span style="line-height: 1.4285715;">![](image2015-5-19 0-58-54.png)
 
 ### Query Processing
 
-![](image2015-5-19 1-28-35.png)
+[[image2015-5-19 1-28-35.png]]
 
 Query Execution Phases
 
