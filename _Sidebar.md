@@ -3,7 +3,7 @@
 #### Pinot Documentation
 - [How to use Pinot](How-To-Use-Pinot)
 - [Client API](Pinot-Client-API)
-- [PQL](Pinot-Query-Language-Examples)
+- [PQL](Pinot-Query-Language)
 - [Hadoop](Offline-Index-Creation)
 - [Converting Data](Creating-Pinot-Segments-from-CSV-JSON)
 - [Realtime](Pinot-Realtime-Workflow)
