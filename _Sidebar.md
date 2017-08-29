@@ -26,3 +26,4 @@
 - [Pinot Core Concepts and Terminology](Pinot-Core-Concepts-and-Terminology)
 - [Low level kafka Consumers](Low-level-kafka-consumers)
 - [Expressions & UDF Support](Expressions-&-UDF-support)
+- [Schema Timespec Refactor] [Schema-Timespec-Refactor
