@@ -7,7 +7,6 @@
 - [Hadoop](Offline-Index-Creation)
 - [Converting Data](Creating-Pinot-Segments-from-CSV-JSON)
 - [Realtime](Pinot-Realtime-Workflow)
-- [SegmentFetcher] (Pinot-Segment-Fetcher-Configuration)
 
 #### Pinot Administration
 - [Pinot Ops](Quick-Start-Guide)
