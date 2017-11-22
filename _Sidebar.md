@@ -28,4 +28,4 @@
 - [Low level kafka Consumers](Low-level-kafka-consumers)
 - [Expressions & UDF Support](Expressions-&-UDF-support)
 - [Schema Timespec Refactor](Schema-TimeSpec-Refactoring)
-- [Partition Aware Query Routing](Partition-Aware-Query-Routing.md)
+- [Partition Aware Query Routing](Partition-Aware-Query-Routing)
