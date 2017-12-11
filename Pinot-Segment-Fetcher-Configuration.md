@@ -12,6 +12,7 @@ The first two options should be supported out of the box with pinot package. As 
 # HDFS segment fetcher configs
 In your Pinot controller/server configuration, you will need to provide the following configs:
 * **pinot.controller.segment.fetcher.hdfs.hadoop.conf.path=`<file path to hadoop conf folde>`**
+
 or
 * **pinot.server.segment.fetcher.hdfs.hadoop.conf.path=`<file path to hadoop conf folde>`**
 
@@ -19,6 +20,7 @@ This path should point the local folder containing core-site.xml and hdfs-site.x
 
 * **pinot.controller.segment.fetcher.hdfs.hadoop.kerberos.principle=`<your kerberos principe>`**
 * **pinot.controller.segment.fetcher.hdfs.hadoop.kerberos.keytab=`<your kerberos keytab>`**
+
 or
 * **pinot.server.segment.fetcher.hdfs.hadoop.kerberos.principle=`<your kerberos principe>`**
 * **pinot.server.segment.fetcher.hdfs.hadoop.kerberos.keytab=`<your kerberos keytab>`**
@@ -38,6 +40,7 @@ For example, the following curl requests to Controller will notify it to downloa
 You can also implement your own segment fetchers for other file systems and load into Pinot system with an external jar. All you need to do is to implement a class that extends the interface of [SegmentFetcher](https://github.com/linkedin/pinot/blob/master/pinot-common/src/main/java/com/linkedin/pinot/common/segment/fetcher/SegmentFetcher.java) and provides config to Pinot Controller and Server as follows:
 
 * **pinot.controller.segment.fetcher.`<protocol>`.class =`<class path to your implementation>`**
+
 or
 * **pinot.server.segment.fetcher.`<protocol>`.class =`<class path to your implementation>`**
 
