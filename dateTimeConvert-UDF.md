@@ -24,10 +24,12 @@ where,<br>
 `
 <br><br>
 where,<br>
-time size - size of the time unit eg: 1, 10<br>
-time unit - eg: HOURS, DAYS<br>
-time format - EPOCH or SIMPLE_DATE_FORMAT<br>
-pattern - this is defined in case of time format = SIMPLE_DATE_FORMAT. eg: yyyyMMdd<br>
+**time size** - size of the time unit eg: 1, 10<br>
+**time unit** - eg: HOURS, DAYS<br>
+**time format** - EPOCH or SIMPLE_DATE_FORMAT<br>
+**pattern** - this is defined in case of time format = SIMPLE_DATE_FORMAT. eg: yyyyMMdd. A specific timezone can be passed using tz(timezone). eg: yyyyMMdd tz(IST).<br>
+**timezone** - can be expressed as long form tz(Asia/Kolkata), or short form tz(IST) or in terms of GMT tz(GMT+0530). If no timezone is provided, the default is UTC. <br>
+**It is recommended to use long form timezone, as short forms are ambiguous with daylight savings (eg: PDT works during daylight savings, and PST otherwise)**
 <br><br>
 **Granularity** is expressed as follows:<br><br>
 `
@@ -61,5 +63,13 @@ dateTimeConvert(Date, '1:MILLISECONDS:EPOCH', '5:MINUTES:EPOCH', '5:MINUTES')
 dateTimeConvert(Date, '1:DAYS:SIMPLE_DATE_FORMAT:yyyy/MM/dd', '1:WEEKS:EPOCH', '1:WEEKS')
 `
 <br><br>The outputFormat can accept time units like WEEKS, MONTHS, YEARS along with java TimeUnit
-
-
+<br><br>
+6) To convert a time column "Date", which is in millisSinceEpoch, to simple date format yyyyMdd in timezone PST,:<br><br>
+`
+dateTimeConvert(Date, '1:MILLISECONDS:EPOCH', '1:DAYS:SIMPLE_DATE_FORMAT:yyyyMMdd tz(America/Los_Angeles)', '1:DAYS')
+`
+<br><br>
+6) To convert a time column "Date", which is in simple date format yyyyMMddHH in timezone IST, to hoursSinceEpoch , and bucket it to 1 days granularity:<br><br>
+`
+dateTimeConvert(Date, '1:HOURS:SIMPLE_DATE_FORMAT:yyyyMMddHH tz(IST)', '1:HOURS:EPOCH', '1:HOURS')
+`
