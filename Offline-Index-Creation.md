@@ -43,10 +43,12 @@ push.to.port=8888
 ## Index file creation
 
 The Pinot Hadoop module contains a job that you can incorporate into your
-workflow to generate Pinot indices. To run it through the command line:
+workflow to generate Pinot indices. Note that this will only create data for you. 
+In order to have this data on your cluster, you want to also run the SegmentTarPush
+job, details below. To run SegmentCreation through the command line:
 
 ```bash
-hadoop jar  pinot-hadoop-1.0-SNAPSHOT.jar SegmentCreation job.properties
+hadoop jar pinot-hadoop-0.016.jar com.linkedin.pinot.hadoop.PinotHadoopJobLauncher SegmentCreation job.properties
 ```
 
 ## Index file push
@@ -55,5 +57,5 @@ This job takes generated Pinot index files from an input directory and pushes
 them to a Pinot controller node.
 
 ```bash
-hadoop jar  pinot-hadoop-1.0-SNAPSHOT.jar SegmentTarPush job.properties
+hadoop jar pinot-hadoop-0.016.jar com.linkedin.pinot.hadoop.PinotHadoopJobLauncher SegmentTarPush job.properties
 ```
