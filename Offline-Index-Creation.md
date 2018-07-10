@@ -48,7 +48,8 @@ In order to have this data on your cluster, you want to also run the SegmentTarP
 job, details below. To run SegmentCreation through the command line:
 
 ```bash
-hadoop jar pinot-hadoop-0.016.jar com.linkedin.pinot.hadoop.PinotHadoopJobLauncher SegmentCreation job.properties
+mvn -DskipTests -Pbuild-shaded-jar install package
+hadoop jar pinot-hadoop-0.016-shaded.jar com.linkedin.pinot.hadoop.PinotHadoopJobLauncher SegmentCreation job.properties
 ```
 
 ## Index file push
@@ -57,5 +58,6 @@ This job takes generated Pinot index files from an input directory and pushes
 them to a Pinot controller node.
 
 ```bash
-hadoop jar pinot-hadoop-0.016.jar com.linkedin.pinot.hadoop.PinotHadoopJobLauncher SegmentTarPush job.properties
+mvn -DskipTests -Pbuild-shaded-jar install package
+hadoop jar pinot-hadoop-0.016-shaded.jar com.linkedin.pinot.hadoop.PinotHadoopJobLauncher SegmentTarPush job.properties
 ```
