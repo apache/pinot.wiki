@@ -49,7 +49,8 @@ job, details below. To run SegmentCreation through the command line:
 
 ```bash
 export MAVEN_OPTS=-Xss2m
-hadoop jar pinot-hadoop-0.016-jar-with-dependencies.jar com.linkedin.pinot.hadoop.PinotHadoopJobLauncher SegmentCreation job.properties
+mvn clean install -DskipTests -Pbuild-shaded-jar
+hadoop jar pinot-hadoop-0.016-shaded.jar SegmentCreation job.properties
 ```
 
 ## Index file push
@@ -59,5 +60,6 @@ them to a Pinot controller node.
 
 ```bash
 export MAVEN_OPTS=-Xss2m
-hadoop jar pinot-hadoop-0.016-jar-with-dependencies.jar com.linkedin.pinot.hadoop.PinotHadoopJobLauncher SegmentTarPush job.properties
+mvn clean install -DskipTests -Pbuild-shaded-jar
+hadoop jar pinot-hadoop-0.016-shaded.jar SegmentTarPush job.properties
 ```
