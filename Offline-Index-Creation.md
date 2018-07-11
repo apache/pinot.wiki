@@ -48,7 +48,6 @@ In order to have this data on your cluster, you want to also run the SegmentTarP
 job, details below. To run SegmentCreation through the command line:
 
 ```bash
-export MAVEN_OPTS=-Xss2m
 mvn clean install -DskipTests -Pbuild-shaded-jar
 hadoop jar pinot-hadoop-0.016-shaded.jar SegmentCreation job.properties
 ```
@@ -59,7 +58,6 @@ This job takes generated Pinot index files from an input directory and pushes
 them to a Pinot controller node.
 
 ```bash
-export MAVEN_OPTS=-Xss2m
 mvn clean install -DskipTests -Pbuild-shaded-jar
 hadoop jar pinot-hadoop-0.016-shaded.jar SegmentTarPush job.properties
 ```
