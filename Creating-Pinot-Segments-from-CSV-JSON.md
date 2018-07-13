@@ -13,13 +13,9 @@ This document describes steps required for creating Pinot2_0 segments from stand
         A detailed description of this follows below.  
 
 3.  Run the pinot-admin command to generate the segments. The command can be invoked as follows. Options within "[ ]" are optional. For -format, the default value is AVRO.
-
-    <div class="code panel pdl" style="border-width: 1px;">
-
-    <div class="codeContent panelContent pdl"><script type="syntaxhighlighter" class="theme: Confluence; brush: java; gutter: false"><![CDATA[pinot-tools/target/pinot-tools-pkg/bin/pinot-admin.sh CreateSegment -dataDir &lt;input_data_dir&gt; [-format [CSV/JSON/AVRO]] [-recordReaderConfigFile &lt;csv_config_file&gt;] -resourceName &lt;resource_name&gt; -segmentName &lt;segment_name&gt; -schemaFile &lt;input_schema_file&gt; -outDir &lt;output_data_dir&gt; [-overwrite]]]></script></div>
-
-    </div>
-
+```
+pinot-tools/target/pinot-tools-pkg/bin/pinot-admin.sh CreateSegment -dataDir <input_data_dir> [-format [CSV/JSON/AVRO]] [-recordReaderConfigFile <csv_config_file>] -resourceName <resource_name> -segmentName <segment_name> -schemaFile <input_schema_file> -outDir <output_data_dir> [-overwrite]]]
+```
 4.  CSV Reader config file: To configure various parameters for CSV a config file in JSON format can be provided. This file is optional, and when not provided, default values used for these parameters are described below.  
 
     1.  CsvFileFormat: Specifiy one of the following. Default is EXCEL.  
