@@ -53,7 +53,7 @@ For more information on Pinot Design and Architecture can be found [here](https:
 ```
 git clone https://github.com/linkedin/pinot.git
 cd pinot
-mvn install package  -DskipTests
+mvn install package  -DskipTests -Pbuild-shaded-jar
 cd pinot-distribution/target/pinot-0.016-pkg
 chmod +x bin/*.sh
 ```
