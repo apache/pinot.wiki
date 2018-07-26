@@ -108,7 +108,7 @@ Call nextBlock() to get an already merged IntermediateResultBlock.
 
 <div>DocIdSet block will be backed by bitmap or array.</div>
 
-<div>Based on the filter query, a tree structure will be constructed. All the non-leaf nodes will be *AndOperator or *Operator. All the leaf nodes will be predicate operator.</div>
+<div>Based on the filter query, a tree structure will be constructed. All the non-leaf nodes will be AndOperator or OrOperator. All the leaf nodes will be predicate operator.</div>
 
 ##### BDocIdSetOperator
 
