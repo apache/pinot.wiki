@@ -133,7 +133,6 @@ As MProjectionOperator is reused across multiple computation operators, Projecti
 
 ##### MAggregationOperator
 Take ProjectionOperator and a list of Aggregation Function Operators.
-Take ProjectionOperator and a list of Aggregation Function Operators.
 Call nextBlock() to kick off each AggregationFunctionOperator's nextBlock() and then merge to existed aggregation results.
 
 ##### BAggregationFunctionOperator
