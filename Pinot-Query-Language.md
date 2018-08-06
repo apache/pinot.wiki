@@ -1,44 +1,44 @@
 # Similar to SQL
 The Pinot Query Language (PQL) is very similar to standard SQL:
 ```sql
-SELECT COUNT(*) FROM mytable
+SELECT COUNT(*) FROM myTable
 ```
 
-## PQL supports the following operations
+## Supported Operations
 ### Aggregation
 ```sql
-SELECT COUNT(*), MAX(foo), SUM(bar) FROM mytable
+SELECT COUNT(*), MAX(foo), SUM(bar) FROM myTable
 ```
-### Grouping on aggregation
+### Grouping on Aggregation
 ```sql
-SELECT MIN(foo), MAX(foo), SUM(foo), AVG(foo) FROM mytable
+SELECT MIN(foo), MAX(foo), SUM(foo), AVG(foo) FROM myTable
   GROUP BY bar, baz
   TOP 50
 ```
 ### Filtering
 ```sql
-SELECT COUNT(*) FROM mytable
+SELECT COUNT(*) FROM myTable
   WHERE foo = 'foo'
   AND bar BETWEEN 1 AND 20
   OR (baz < 42 AND quux IN ('hello', 'goodbye') AND quuux NOT IN (42, 69))
 ```
-### Selection (projection)
+### Selection (Projection)
 ```sql
-SELECT * FROM mytable
+SELECT * FROM myTable
   WHERE quux < 5
   LIMIT 50
 ```
-### Ordering on selection
+### Ordering on Selection
 ```sql
-SELECT foo, bar FROM mytable
+SELECT foo, bar FROM myTable
   WHERE baz > 20
   ORDER BY bar DESC
   LIMIT 100
 ```
-### Pagination on selection
+### Pagination on Selection
 Note: results might not be consistent if column ordered by has same value in multiple rows.
 ```sql
-SELECT foo, bar FROM mytable
+SELECT foo, bar FROM myTable
   WHERE baz > 20
   ORDER BY bar DESC
   LIMIT 50, 100
@@ -52,8 +52,8 @@ There's no `JOIN` in PQL.
 ## Grouping
 ### Use `TOP` instead of `LIMIT` for truncation
 `LIMIT n` has no effect in grouping queries, should use `TOP n` instead. If no `TOP n` defined, PQL will use `TOP 10` as default truncation setting.
-### No need to select the columns to group by with
-The following two queries are both supported in PQL, where the non-aggregate columns are ignored.
+### No need to select the columns to group with
+The following two queries are both supported in PQL, where the non-aggregation columns are ignored.
 ```sql
 SELECT MIN(foo), MAX(foo), SUM(foo), AVG(foo) FROM mytable
   GROUP BY bar, baz
@@ -67,16 +67,16 @@ The results will always order by the aggregated value itself.
 ### Results equivalent to grouping on each aggregation
 The results for query:
 ```sql
-SELECT MIN(foo), MAX(foo) FROM mytable
+SELECT MIN(foo), MAX(foo) FROM myTable
   GROUP BY bar
   TOP 50
 ```
 will be the same as the combining results from the following queries:
 ```sql
-SELECT MIN(foo) FROM mytable
+SELECT MIN(foo) FROM myTable
   GROUP BY bar
   TOP 50
-SELECT MAX(foo) FROM mytable
+SELECT MAX(foo) FROM myTable
   GROUP BY bar
   TOP 50
 ```
@@ -127,3 +127,19 @@ The `TOP n` clause causes the _n_ largest group results to be returned. If not s
 ### LIMIT
 The `LIMIT n` clause causes the selection results to contain at most _n_ results.
 The `LIMIT a, b` clause paginate the selection results from the _a_ th results and return at most _b_ results.
+
+## UDF in Aggregation and Grouping
+In aggregation and grouping, each column can be replaced with a UDF (User-Defined Function) on one or multiple columns.
+For example, the following query will calculate the maximum value of column `foo` divided by column `bar` grouping on the column `time` converted form time unit `MILLISECONDS` to `SECONDS`:
+```sql
+SELECT MAX(DIV(foo, bar) FROM myTable
+  GROUP BY TIMECONVERT(time, 'MILLISECONDS', 'SECONDS')
+```
+### Native UDFs
+* `ADD`: sum of at least two values
+* `SUB`: difference between two values
+* `MULT`: product of at least two values
+* `DIV`: quotient of two values
+* `TIMECONVERT`: takes 3 arguments, converts the value into another time unit. E.g. `TIMECONVERT(time, 'MILLISECONDS', 'SECONDS')`
+* `DATETIMECONVERT`: takes 4 arguments, converts the value into another date time format, and buckets time based on the given time granularity. E.g. `DATETIMECONVERT(date, '1:MILLISECONDS:EPOCH', '1:SECONDS:EPOCH', '15:MINUTES')`
+* `VALUEIN`: takes at least 2 arguments, where the first argument is a multi-valued column, and the following arguments are constant values. The UDF will filter the value from the multi-valued column with the given constant values. The `VALUEIN` UDF is especially useful when the same multi-valued column is both filtering column and grouping column. E.g. `VALUEIN(mvColumn, 3, 5, 15)`
