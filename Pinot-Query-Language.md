@@ -128,18 +128,18 @@ The `TOP n` clause causes the _n_ largest group results to be returned. If not s
 The `LIMIT n` clause causes the selection results to contain at most _n_ results.
 The `LIMIT a, b` clause paginate the selection results from the _a_ th results and return at most _b_ results.
 
-## UDF in Aggregation and Grouping
-In aggregation and grouping, each column can be replaced with a UDF (User-Defined Function) on one or multiple columns.
+## Transform Function in Aggregation and Grouping
+In aggregation and grouping, each column can be transformed from one or multiple columns.
 For example, the following query will calculate the maximum value of column `foo` divided by column `bar` grouping on the column `time` converted form time unit `MILLISECONDS` to `SECONDS`:
 ```sql
 SELECT MAX(DIV(foo, bar) FROM myTable
   GROUP BY TIMECONVERT(time, 'MILLISECONDS', 'SECONDS')
 ```
-### Native UDFs
+### Supported transform functions
 * `ADD`: sum of at least two values
 * `SUB`: difference between two values
 * `MULT`: product of at least two values
 * `DIV`: quotient of two values
 * `TIMECONVERT`: takes 3 arguments, converts the value into another time unit. E.g. `TIMECONVERT(time, 'MILLISECONDS', 'SECONDS')`
 * `DATETIMECONVERT`: takes 4 arguments, converts the value into another date time format, and buckets time based on the given time granularity. E.g. `DATETIMECONVERT(date, '1:MILLISECONDS:EPOCH', '1:SECONDS:EPOCH', '15:MINUTES')`
-* `VALUEIN`: takes at least 2 arguments, where the first argument is a multi-valued column, and the following arguments are constant values. The UDF will filter the value from the multi-valued column with the given constant values. The `VALUEIN` UDF is especially useful when the same multi-valued column is both filtering column and grouping column. E.g. `VALUEIN(mvColumn, 3, 5, 15)`
+* `VALUEIN`: takes at least 2 arguments, where the first argument is a multi-valued column, and the following arguments are constant values. The transform function will filter the value from the multi-valued column with the given constant values. The `VALUEIN` transform function is especially useful when the same multi-valued column is both filtering column and grouping column. E.g. `VALUEIN(mvColumn, 3, 5, 15)`
