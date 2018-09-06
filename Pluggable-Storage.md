@@ -6,10 +6,10 @@ controller.storage.factory.class.${YOUR_URI_SCHEME} to the full path of the FS c
 For filesystem specific configs, you can pass in the following with either the "controller" prefix or the "server" prefix, depending on where they are being configured.
 
 AzurePinotFS requires the following configs:
-  account
-  authendpoint
-  clientid
-  clientsecret
+  azure.account
+  azure.authendpoint
+  azure.clientid
+  azure.clientsecret
 
 HadoopPinotFS requires the following configs:
   hadoop.kerberos.principle
