@@ -1,8 +1,8 @@
-## Basic idea
+## Brief design
 
 When the controller creates a new segment for a partition, it puts in the start offset, and an end-criteria (to stop consuming) for the segment in the metadata. The controller appends the new partition to the REALTIME resource’s IDEALSTATE, setting it to ONLINE for the servers that are supposed to consume that partition (as indicated by the appropriate entry in KAFKA_PARTITIONS entry).
 
-As a first implementation, the end-criteria in the metadata points to the table config. It can be used at some point if we want to implement a more fancy end-criteria, perhaps based on traffic or other conditions, something that varies on a per-segment basis.
+As a first implementation, the end-criteria in the metadata points to the table config. It can be used at some point if we want to implement a more fancy end-criteria, perhaps based on traffic or other conditions, something that varies on a per-segment basis. The end-criteria could be number of rows, or time. If number of rows is specified, then the controller divides the specified number by the number of segments (of that table) on the same server, and sets the appropriate row threshold in the segment metadata. The consuming server simply obeys what is in segment metadata for row threshold.
 
 The servers consume events until the end criteria is met. At this time, the servers inform the controller that they are done consuming. 
 
@@ -10,9 +10,9 @@ The controller picks the server that is farthest ahead, and asks other servers t
 
 The segments in the server go through a CONSUMING state before they go to ONLINE state. The CONSUMING state indicates that the segment is not yet committed.
 
-We will change the broker to introduce a new routing strategy that prefers ONLINE to CONSUMING segments, and ensures that there is at most one segment in CONSUMING state on a per partition basis in the segments that a query is to be routed to.
+We change the broker to introduce a new routing strategy that prefers ONLINE to CONSUMING segments, and ensures that there is at most one segment in CONSUMING state on a per partition basis in the segments that a query is to be routed to.
 
-The protocol and setup described in the following sections has been validated to work with the code in the branch LLConsumerPrototype
+The protocol and setup described in the following sections:
 
 ## Zookeeper setup
 
