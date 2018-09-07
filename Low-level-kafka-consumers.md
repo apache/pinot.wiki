@@ -61,54 +61,56 @@ Configure two consumers but keep routing to be KafkaHighLevel
 If it is all right to take a down time, then the easiest way is to disable the table, do the last step of the previous migration steps, and restart the table once the consumption has caught
 up.
 
+## Detailed LLC design
+
 The protocol and setup described in the following sections:
 
-## Zookeeper setup
+### Zookeeper setup
 
 ![](zk-setup.png)
 
-## Server-side Helix State Machine
+### Server-side Helix State Machine
 
 ![](segment-helix-fsm.png)
 
-## Server-side Partition consumer state machine
+### Server-side Partition consumer state machine
 
 ![](ServerSegmentCompletion.dot.png)
 
-### Server-side control flow
+#### Server-side control flow
 
 ![](segment-consumer-fsm.png)
 
-## Controller-side Segment completion state machine
+### Controller-side Segment completion state machine
 
 ![](controller-segment-completion.png)
 
-## Scenarios
+### Scenarios
 
-### Segment Creation
+#### Segment Creation
 
 ![](segment-creation.png)
 
-### Happy path commit 1
+#### Happy path commit 1
 
 ![](commit-happy-path-1.png)
 
-### Happy path commit 2
+#### Happy path commit 2
 
 ![](commit-happy-path-2.png)
 
-### Delayed Server
+#### Delayed Server
 
 ![](delayed-server.png)
 
-### Committer failure
+#### Committer failure
 
 ![](committer-failed.png)
 
-### Controller failure during commit
+#### Controller failure during commit
 
 ![](controller-failed.png)
 
-### Multiple failures
+#### Multiple failures
 
 ![](multiple-server-failure.png)
