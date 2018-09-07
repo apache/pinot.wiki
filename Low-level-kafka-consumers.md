@@ -9,9 +9,9 @@
 ## Motivation
 The HighLevel kafka consumer has the following properties:
 * Each Kafka consumer needs to consume from all partitions. So, if we run one consumer in a host, we are limited by the capacity of that host to consume all partitions of the topic, no matter what the ingestion rate is.
-** Kafka provides a way by which multiple hosts can consume the same topic (and Pinot supports that as well), with each host receiving a subset of the messages. However in this mode Kafka could duplicate rows that across the machines when the machines go down and come back up. Pinot cannot afford that.
+    Kafka provides a way by which multiple hosts can consume the same topic (and Pinot supports that as well), with each host receiving a subset of the messages. However in this mode Kafka could duplicate rows that across the machines when the machines go down and come back up. Pinot cannot afford that.
 * A Kafka consumer has no control over the messages that are received. As a result, the consumers may have more or less same segments, but not exactly the same. This makes capacity expansion etc.operationally heavy (e.g. start a consumer and wait 5 days before enabling it to serve queries). Having equivalent segments allows us to store the segments in the controller (like the offline segments) and download them onto a new server during capacity expansion, drastically reducing the operational time and effort.
-* If we have common realtime segments across servers, it allows the brokers to use different routing algorithms (like we do with offline segments). Otherwise, the broker needs to route a query to exactly one realtime server so that we do not see duplicate data in results.
+    If we have common realtime segments across servers, it allows the brokers to use different routing algorithms (like we do with offline segments). Otherwise, the broker needs to route a query to exactly one realtime server so that we do not see duplicate data in results.
 
 ## Brief design
 
