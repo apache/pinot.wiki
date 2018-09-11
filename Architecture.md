@@ -102,7 +102,7 @@ Pinot Terminology and its mapping to Helix Concepts. See [Pinot Core Concepts an
 
 <span style="line-height: 1.4285715;"></span>**Helix Controller:** As explained in previous section all Pinot Admin commands simply get translated into Helix Admin Commands. The Helix commands in turn update the metadata stored in Zookeeper. Helix Controller acts as the brain of the system and translates all metadata changes into a set of actions and is responsible for the execution of these actions on the respective participants. This is achieved via State Transitions. See [Helix Architecture](http://helix.apache.org/Architecture.html) for additional info. Helix Controller is also responsible for monitoring the Pinot Servers. If a Pinot Server start up or goes down, Helix Controller detects it and updates the external view accordingly. Pinot Broker observes these changes and updates the routing table dynamically (this feature is provided by Helix library). All queries are routed as per this routing table.
 
-See [Multi tenancy in Pinot 2.0](/wiki/Multitenancy#multi-tenancy-in-pinot-20) for more info on how Multi tenancy is solved in Pinot 2.0.
+See [Multi tenancy in Pinot 2.0](https://github.com/linkedin/pinot/wiki/Multitenancy#multi-tenancy-in-pinot-20) for more info on how Multi tenancy is solved in Pinot 2.0.
 
 #### Broker Node
 
