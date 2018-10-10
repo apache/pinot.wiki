@@ -1,15 +1,16 @@
-Pinot supports different kinds of storage; eg: NFS, HDFS, Azure. In order to get this working with your cluster, you will need to configure the following.
+Pinot supports different kinds of storage; eg: NFS, HDFS, ADL. In order to get this working with your cluster, you will need to configure the following.
 
 In your controller and server configs, please set the FS class you would like to support.
-controller.storage.factory.class.${YOUR_URI_SCHEME} to the full path of the FS class you would like to include
+pinot.controller.storage.factory.class.${YOUR_URI_SCHEME} to the full path of the FS class you would like to include
 
-For filesystem specific configs, you can pass in the following with either the "controller" prefix or the "server" prefix, depending on where they are being configured.
+For filesystem specific configs, you can pass in the following with either the pinot.controller prefix or the pinot.server prefix.
 
+All the following configs need to be prefixed with storage.factory.
 AzurePinotFS requires the following configs:
-  azure.account,
-  azure.authendpoint,
-  azure.clientid,
-  azure.clientsecret
+  adl.accountId,
+  adl.authEndpoint,
+  adl.clientId,
+  adl.clientSecret
 
 HadoopPinotFS requires the following configs:
   hadoop.kerberos.principle,
