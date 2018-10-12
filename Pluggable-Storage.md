@@ -11,9 +11,12 @@ AzurePinotFS requires the following configs:
   adl.authEndpoint,
   adl.clientId,
   adl.clientSecret
+  segment.fetcher.protocols : adl
+
 
 HadoopPinotFS requires the following configs:
   hadoop.kerberos.principle,
   hadoop.kerberos.keytab,
   hadoop.conf.path
+  segment.fetcher.protocols : hdfs
 
