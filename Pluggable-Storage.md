@@ -7,16 +7,16 @@ For filesystem specific configs, you can pass in the following with either the p
 
 All the following configs need to be prefixed with storage.factory.
 AzurePinotFS requires the following configs:
-  adl.accountId,
-  adl.authEndpoint,
-  adl.clientId,
-  adl.clientSecret
-  segment.fetcher.protocols : adl
+>   adl.accountId,
+>   adl.authEndpoint,
+>   adl.clientId,
+>   adl.clientSecret
+>   segment.fetcher.protocols : adl
 
 
 HadoopPinotFS requires the following configs:
-  hadoop.kerberos.principle,
-  hadoop.kerberos.keytab,
-  hadoop.conf.path
-  segment.fetcher.protocols : hdfs
+>   hadoop.kerberos.principle,
+>   hadoop.kerberos.keytab,
+>   hadoop.conf.path
+>   segment.fetcher.protocols : hdfs
 
