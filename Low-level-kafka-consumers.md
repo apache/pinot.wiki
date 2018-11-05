@@ -22,7 +22,7 @@ When a table is created, the controller determines the number of partitions for 
 * Table Idealstate is set with these segment names and the appropriate server instances thay are hosted. The state is set to CONSUMING
 * Depending on the number of replicas set, each partition could be consumed in multiple servers.
 
-When a server completes consuming the segment and reaches the end-criteria (either time or number of rows as per segment metadata), the server goes through a segment completion protocol sequence (described in diagrams below). The controller orchestrates all the replicas to reach the same consumption level, and allows one replca to "commit" a segment. The "commit" step invoves:
+When a server completes consuming the segment and reaches the end-criteria (either time or number of rows as per segment metadata), the server goes through a segment completion protocol sequence (described in diagrams below). The controller orchestrates all the replicas to reach the same consumption level, and allows one replica to "commit" a segment. The "commit" step involves:
 * The server uploads the completed segment to the controller
 * The controller updates that segments metadata to mark it completed, writes the end offset, end time, etc. in the metadata
 * The controller creates a new segment for the same partition (e.g. "myTable__6__1__20180801T1805Z") and sets the metadata exactly like before, with the consumption offsets adjusted to reflect the end offset of the previous segmentSeqNumber.
