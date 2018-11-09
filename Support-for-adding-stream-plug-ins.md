@@ -1,5 +1,3 @@
-# Support for adding stream plug-ins
-
 Prior to commit [4f34f8](https://github.com/linkedin/pinot/commit/4f34f839ea1e10c99fad67778b8cdcdf07ecd4d6), Pinot was only able to support reading from [Kafka](https://kafka.apache.org/documentation/) stream. 
 <br>Pinot now enables its users to write plug-ins to read from pub-sub streams
 other than Kafka. (Please refer to Issue [#2583](https://github.com/linkedin/pinot/issues/2583))
