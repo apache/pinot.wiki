@@ -17,7 +17,7 @@ Image place holder
 
 
 <br>The stream should provide the following guarantees:
-* Exactly once delivery (unless restarting from a checkpoint).
+* Exactly once delivery (unless restarting from a checkpoint) for each consumer of the stream.
 * (Optionally) support mechanism to split events (in some arbitrary fashion) so that each event in the stream is delivered exactly to one host out of set of hosts.
 * Provide ways to save a checkpoint for the data consumed so far. If the stream is partitioned, then this checkpoint is a vector of checkpoints for events consumed from individual partitions.
 * The checkpoints should be recorded only when Pinot makes a call to do so.
