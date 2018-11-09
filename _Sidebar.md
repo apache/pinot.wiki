@@ -8,6 +8,7 @@
 - [Converting Data](Creating-Pinot-Segments-from-CSV-JSON)
 - [Realtime](Pinot-Realtime-Workflow)
 - [Segment Fetcher](Pinot-Segment-Fetcher-Configuration)
+- [Pluggable Streams in Realtime](Pluggable-Streams-in-Realtime)
 
 #### Pinot Administration
 - [Pinot Ops](Quick-Start-Guide)
