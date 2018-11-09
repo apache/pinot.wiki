@@ -1,4 +1,4 @@
-Prior to commit [4f34f8](https://github.com/linkedin/pinot/commit/4f34f839ea1e10c99fad67778b8cdcdf07ecd4d6), Pinot was only able to support reading from [Kafka](https://kafka.apache.org/documentation/) stream. 
+Prior to commit [ba9f2d](https://github.com/linkedin/pinot/commit/ba9f2ddfc0faa42fadc2cc48df1d77fec6b174fb), Pinot was only able to support reading from [Kafka](https://kafka.apache.org/documentation/) stream. 
 <br>Pinot now enables its users to write plug-ins to read from pub-sub streams
 other than Kafka. (Please refer to Issue [#2583](https://github.com/linkedin/pinot/issues/2583))
 <br>Some of the streams for which plug-ins can be added are:
@@ -13,10 +13,10 @@ You may encounter some limitations either in Pinot or in the stream system while
 ## Pinot Stream Consumers
 Pinot consumes rows from event streams and serves queries on the data consumed. Rows may be consumed either at stream level (also referred to as high level) or at partition level (also referred to as low level).
 
-Image place holder
+<img src="https://github.com/linkedin/pinot/wiki/High-level-stream.png" alt="Stream Level Consumer" width="500" height="300">
+<br>Stream Level Consumer
 
-
-<br>The stream should provide the following guarantees:
+<br><br>The stream should provide the following guarantees:
 * Exactly once delivery (unless restarting from a checkpoint) for each consumer of the stream.
 * (Optionally) support mechanism to split events (in some arbitrary fashion) so that each event in the stream is delivered exactly to one host out of set of hosts.
 * Provide ways to save a checkpoint for the data consumed so far. If the stream is partitioned, then this checkpoint is a vector of checkpoints for events consumed from individual partitions.
@@ -26,8 +26,10 @@ Image place holder
   * earliest available data
   * last saved checkpoint
 
+<img src="https://github.com/linkedin/pinot/wiki/Low-level-stream.png" alt="Partition Level Consumer" width="500" height="300">
+<br>Partition Level Consumer
 
-<br>While consuming rows at a partition level, the stream should support the following
+<br><br>While consuming rows at a partition level, the stream should support the following
 properties:
 * Stream should provide a mechanism to get the current number of partitions.
 * Each event in a partition should have a unique offset that is not more than 64 bits long.
