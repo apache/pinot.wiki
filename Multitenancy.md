@@ -202,7 +202,7 @@ Sample Curl request
 
 <div class="message-content">
 
-curl -i -X POST -H 'Content-Type: application/json' -d '{"requestType":"create", "resourceName":"XLNT","tableName":"T1", "timeColumnName":"daysSinceEpoch", "timeType":"daysSinceEpoch","numberOfDataInstances":4,"numberOfCopies":2,"retentionTimeUnit":"DAYS", "retentionTimeValue":"700","pushFrequency":"daily", "brokerTagName":"XLNT", "numberOfBrokerInstances":1, "segmentAssignmentStrategy":"BalanceNumSegmentAssignmentStrategy", "resourceType":"OFFLINE", "metadata":{"[d2.name](http://d2.name)":"xlntBetaPinot"}}' <span class="nolink">[http://lva1-pinot-controller-vip-1.corp.linkedin.com:11984/dataresources](http://lva1-pinot-controller-vip-1.corp.linkedin.com:11984/dataresources)</span>
+curl -i -X POST -H 'Content-Type: application/json' -d '{"requestType":"create", "resourceName":"XLNT","tableName":"T1", "timeColumnName":"daysSinceEpoch", "timeType":"daysSinceEpoch","numberOfDataInstances":4,"numberOfCopies":2,"retentionTimeUnit":"DAYS", "retentionTimeValue":"700","pushFrequency":"daily", "brokerTagName":"XLNT", "numberOfBrokerInstances":1, "segmentAssignmentStrategy":"BalanceNumSegmentAssignmentStrategy", "resourceType":"OFFLINE", "metadata":{"[d2.name](http://d2.name)":"xlntBetaPinot"}}' <span class="nolink">[http://lva1-pinot-controller-vip-1.corp.linkedin.com:11984/dataresources](http://CONTROLLER-HOST:PORT/dataresources)</span>
 
 <div><span class="nolink">  
 </span></div>
@@ -359,7 +359,7 @@ Sample Curl request
 
 <div class="message-content">
 
-curl -i -X PUT -H 'Content-Type: application/json' -d '{"requestType":"addTableToResource","resourceName":"XLNT","tableName":"T1", "resourceType":"OFFLINE", "metadata":{}}' <span class="nolink">[http://lva1-pinot-controller-vip-1.corp.linkedin.com:11984/dataresources](http://lva1-pinot-controller-vip-1.corp.linkedin.com:11984/dataresources)</span>
+curl -i -X PUT -H 'Content-Type: application/json' -d '{"requestType":"addTableToResource","resourceName":"XLNT","tableName":"T1", "resourceType":"OFFLINE", "metadata":{}}' <span class="nolink">[http://lva1-pinot-controller-vip-1.corp.linkedin.com:11984/dataresources](http://CONTROLLER-HOST:PORT/dataresources)</span>
 
 <div><span class="nolink">  
 </span></div>
