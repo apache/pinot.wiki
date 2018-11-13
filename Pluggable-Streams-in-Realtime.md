@@ -5,8 +5,8 @@ other than Kafka. (Please refer to Issue [#2583](https://github.com/linkedin/pin
 * [Amazon kinesis](https://docs.aws.amazon.com/streams/latest/dev/building-enhanced-consumers-kcl.html)
 * [Azure Event Hubs](https://docs.microsoft.com/en-us/azure/event-hubs/event-hubs-java-get-started-receive-eph)
 * [LogDevice](https://code.fb.com/core-data/logdevice-a-distributed-data-store-for-logs/)
-* [Pulsar](http://pravega.io/docs/latest/javadoc/)
-* [Pravega](https://pulsar.apache.org/docs/en/client-libraries-java/)
+* [Pravega](http://pravega.io/docs/latest/javadoc/)
+* [Pulsar](https://pulsar.apache.org/docs/en/client-libraries-java/)
 
 You may encounter some limitations either in Pinot or in the stream system while developing plug-ins. Please feel free to get in touch with us when you start writing a stream plug-in, and we can help you out. We are open to receiving PRs in order to improve these abstractions if they do not work for a certain stream implementation.
 
