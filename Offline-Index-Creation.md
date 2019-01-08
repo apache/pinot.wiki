@@ -61,3 +61,6 @@ them to a Pinot controller node.
 mvn clean install -DskipTests -Pbuild-shaded-jar
 hadoop jar pinot-hadoop-0.016-shaded.jar SegmentTarPush job.properties
 ```
+
+## FAQ
+If you get "Unable to create segments: Exception in thread "main" java.lang.ClassNotFoundException" please refer to the instructions above.
