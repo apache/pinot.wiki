@@ -2,7 +2,7 @@ Pinot uses Kafka for directly ingesting data streams. We use Kafka's High Level 
 
 ### How to Configure :
 
-While creating a new resource you have to specify the resourceType as REALTIME and also provide other metadata such as topicName, schema to index, message decoder class name etc. You can find a sample realtime table config below.
+While creating a new resource you have to specify the resourceType as REALTIME and also provide other metadata such as topic name, schema to index, message decoder class name etc. You can find a sample realtime table config below.
 
 ```javascript
 {
@@ -33,8 +33,8 @@ While creating a new resource you have to specify the resourceType as REALTIME a
         }
     },
     "tenants": {
-        "broker":"myBroker",
-        "server":"myServer"
+        "broker":"DefaultTenant_BROKER",
+        "server":"DefaultTenant_SERVER"
     },
     "tableType":"REALTIME",
 }
@@ -42,4 +42,4 @@ While creating a new resource you have to specify the resourceType as REALTIME a
 
 ### How it works :
 
-When pinot controller receives a request to create a new Realtime Resource, it will allocate instance to this realtime resource, and create a realtime segment and mark it as online, the instances then start consuming kafka events while making them available for searching instantly, once the threshold is reached in terms of number of events or segment size, the instance notifies the controller at which point controller assigns a new realtime segment to this instance.
+When pinot controller receives a request to create a new Realtime Resource, it will allocate instance to this realtime resource, and create a realtime segment and mark it as online, the instances then start consuming Kafka events while making them available for searching instantly. Once the threshold is reached in terms of number of events or segment size, the instance notifies the controller at which point controller assigns a new realtime segment to this instance.
