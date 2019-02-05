@@ -85,7 +85,7 @@ where we don't put the results for the same group together.
 # PQL Specification
 
 ## SELECT
-The select statement is as follows
+The select statement is as follows:
 ```sql
 SELECT <outputColumn> (, outputColumn)*
   FROM <tableName>
@@ -126,11 +126,11 @@ The `ORDER BY` clause orders selection results by a list of columns. PQL support
 The `TOP n` clause causes the _n_ largest group results to be returned. If not specified, the top 10 groups are returned.
 ### LIMIT
 The `LIMIT n` clause causes the selection results to contain at most _n_ results.
-The `LIMIT a, b` clause paginate the selection results from the _a_ th results and return at most _b_ results.
+The `LIMIT a, b` clause paginates the selection results from the _a_ th results and return at most _b_ results.
 
 ## Transform Function in Aggregation and Grouping
 In aggregation and grouping, each column can be transformed from one or multiple columns.
-For example, the following query will calculate the maximum value of column `foo` divided by column `bar` grouping on the column `time` converted form time unit `MILLISECONDS` to `SECONDS`:
+For example, the following query will calculate the maximum value of column `foo` divided by column `bar` grouping on the column `time` converted from time unit `MILLISECONDS` to `SECONDS`:
 ```sql
 SELECT MAX(DIV(foo, bar) FROM myTable
   GROUP BY TIMECONVERT(time, 'MILLISECONDS', 'SECONDS')
