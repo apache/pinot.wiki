@@ -2,7 +2,8 @@
 
 Pinot index files can be created offline on Hadoop, then pushed onto a production cluster. Because index generation does not happen on the Pinot nodes serving traffic, this means that these nodes can continue to serve traffic without impacting performance while data is being indexed. The index files are then pushed onto the Pinot cluster, where the files are distributed and loaded by the server nodes with minimal performance impact.
 
-![Offline Pinot workflow](Pinot - Offline-only flow.png)
+### Offline Pinot workflow
+[[Pinot - Offline-only flow.png]]
 
 To create index files in an offline fashion, a Hadoop workflow must be created to complete the following steps:
 
