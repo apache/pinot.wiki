@@ -128,6 +128,8 @@ Pinot splits the entire data into multiple segments for manageability and effici
  for more info. As described in previous section, raw data is split into columnar data. This section describes the columnar data format for each of the possible data types.
 
 ##### Segment Entities
+Pinot now supports two versions of segments, i.e v1 and v3. They're almost the same, except that v1 segment contains multiple files for different indexing information, while v3 segment has only one file containing all the indexing information.
+
 ###### Segment Metadata (metadata.properties)
 
 This file contains metadata about the segment such as
@@ -402,21 +404,25 @@ Currently, we generate one dictionary per segment, in future, we will explore th
 
 ###### Single Value unsorted Forward Index (.sv.unsorted.fwd)
 
-If the values in a column are not sorted, we have the following possible optimizations:
+<div>If the values in a column are not sorted, we have the following possible optimizations:
 
 1.  Dictionary encoding if feasible. See previous section on when we apply dictionary encoding
 2.  <span style="line-height: 1.4285715;">Snappy or LZO or LZ4 or ZLIB compression</span>
 
 In the current version of Pinot, we only apply dictionary encoding that allows us to compress the data using Fixed bit encoding. In subsequent versions, we will evaluate other compression techniques such as snappy etc. While these compression techniques save space, there is additional over head to decompress them on the fly. The challenge here is to get the right trade-off between compressing the data and query latency.
+</div>
 
 ###### Multi Value Forward Index (.mv.fwd)
 
-</div>
-
-In some cases, the columns are multi-valued such as skill sets of a member. While dictionary encoding can be applied to multi value columns, forward index is as straight forward as in single value use case since the number of values per column can be arbitrary. The challenge here is to retrieve the values corresponding to a given document id without scanning the entire data. In order to achieve that, we create an a<span style="line-height: 1.4285715;">dditional Header section that stores the start, end offset for each document followed by a data section where the encoded values are stored in a linear fashion. This is described in the picture below. The header section needs additional storage space. If the over head becomes significant, we resort to skip list based implementation which is similar to the previous idea but instead of maintaining start and end offset for every doc id, we maintain the start, end offset for every N documents (chunk). Retrieving a value requires us to first locate the chunk and then perform a linear scan within the chunk to locate the values. An additional bitmap is maintained to mark the start offset and end offset for doc id.</span>
+<div>In some cases, the columns are multi-valued such as skill sets of a member. While dictionary encoding can be applied to multi value columns, forward index is as straight forward as in single value use case since the number of values per column can be arbitrary. The challenge here is to retrieve the values corresponding to a given document id without scanning the entire data. In order to achieve that, we create an a<span style="line-height: 1.4285715;">dditional Header section that stores the start, end offset for each document followed by a data section where the encoded values are stored in a linear fashion. This is described in the picture below. The header section needs additional storage space. If the over head becomes significant, we resort to skip list based implementation which is similar to the previous idea but instead of maintaining start and end offset for every doc id, we maintain the start, end offset for every N documents (chunk). Retrieving a value requires us to first locate the chunk and then perform a linear scan within the chunk to locate the values. An additional bitmap is maintained to mark the start offset and end offset for doc id.</span>
 
 <span style="line-height: 1.4285715;">
 [[image2015-5-19 0-58-54.png]]
+</div>
+
+###### V3 Segment Index (index_map)
+<div> There's only one file for indexing information in V3 format segments. The benefit of using V3 segment is to reduce the number of files open.
+</div>
 
 ### Query Processing
 
