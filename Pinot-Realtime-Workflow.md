@@ -8,6 +8,7 @@ While creating a new resource you have to specify the resourceType as REALTIME a
 {
     "tableName":"RealtimeTable",
     "segmentsConfig": {
+        "replicasPerPartition":"1",
         "retentionTimeUnit":"DAYS",
         "retentionTimeValue":"5",
         "segmentPushFrequency":"daily",
