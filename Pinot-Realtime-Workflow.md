@@ -37,6 +37,7 @@ While creating a new resource you have to specify the resourceType as REALTIME a
         "server":"DefaultTenant_SERVER"
     },
     "tableType":"REALTIME",
+    "metadata":{}
 }
 ```
 
